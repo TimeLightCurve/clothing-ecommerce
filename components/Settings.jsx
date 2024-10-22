@@ -31,7 +31,7 @@ const Settings = () => {
   const [preferencesChanged, setPreferencesChanged] = useState(false);
 
   useEffect(() => {
-    try {
+    // try {
       const fetchUserData = async () => {
         const res = await axios.get("/api/user-data");
         const userData = res.data;
@@ -41,9 +41,9 @@ const Settings = () => {
           phone: userData.phone || "",
         });
       };
-    } catch (error) {
-      console.log(error);
-    }
+    // } catch (error) {
+    //   console.log(error);
+    // }
     fetchUserData();
   }, []);
 
