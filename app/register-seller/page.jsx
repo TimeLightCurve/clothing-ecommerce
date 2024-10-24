@@ -3,7 +3,17 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import axios from 'axios'
 import { motion } from 'framer-motion'
-import { AlertCircle, LandPlot, Mail, MapPin, Milestone, User, MapPinHouse, Store, CreditCard } from 'lucide-react'
+import {
+  AlertCircle,
+  CreditCard,
+  LandPlot,
+  Mail,
+  MapPin,
+  MapPinHouse,
+  Milestone,
+  Store,
+  User,
+} from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
@@ -40,8 +50,8 @@ const AnimatedBackground = () => {
         height="100%"
         fill="url(#grad1)"
       />
-      {[...Array(20)].map((_, i) => {
-        ;<motion.circle
+      {[...Array(20)].map((_, i) => (
+        <motion.circle
           key={i}
           r={Math.random() * 20 + 10}
           fill="#fff"
@@ -60,7 +70,7 @@ const AnimatedBackground = () => {
             repeatType: 'reverse',
           }}
         />
-      })}
+      ))}
     </svg>
   )
 }
@@ -70,7 +80,9 @@ const RegisterSeller = () => {
   const { data: session, status } = useSession()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [user, setUser] = useState({
+  const id = session?.user?._id
+  const [seller, setSeller] = useState({
+    user: id,
     name: '',
     email: '',
     city: '',
@@ -84,7 +96,7 @@ const RegisterSeller = () => {
   //handle the input changes aka when a user is typing something
   const handleInputChange = (event) => {
     const { name, value } = event.target
-    setUser((prevInfo) => ({ ...prevInfo, [name]: value }))
+    setSeller((prevInfo) => ({ ...prevInfo, [name]: value }))
   }
 
   //handle the submit form
@@ -94,26 +106,40 @@ const RegisterSeller = () => {
     setError('')
 
     try {
-      if (!user.name || !user.email) {
+      if (!seller.name || !seller.email) {
         setError('Please fill in all the fields!')
         return
       }
 
       const emailRegex = /^([a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$/
 
-      if (!emailRegex.test(user.email)) {
+      if (!emailRegex.test(seller.email)) {
         setError('Please provide a email adress!')
         return
       }
 
-      //register the user
+      //register the seller
 
-      const res = await axios.post('/api/register', {
-        name: user.name,
-        email: user.email,
+      const putRes = await axios.put('/api/registerSeller', {
+        email: seller.email,
       })
 
-      if (res.status === 200 || res.status === 201) {
+      const postRes = await axios.post('/api/registerSeller', {
+        user: seller.user,
+        name: seller.name,
+        email: seller.email,
+        city: seller.city,
+        postalCode: seller.postalCode,
+        streetAddress: seller.streetAddress,
+        country: seller.country,
+        storeName: seller.storeName,
+        ibanNumber: seller.ibanNumber,
+      })
+
+      if (
+        (putRes.status === 200 && postRes.status === 200) ||
+        (putRes.status === 201 && postRes.status === 201)
+      ) {
         console.log('Seller registered successfully!')
 
         // if (signInResult.error) {
@@ -131,7 +157,7 @@ const RegisterSeller = () => {
   }
 
   //   useEffect(() => {
-  //     if (status === 'authenticated' && session?.user) {
+  //     if (status === 'authenticated' && session?.seller) {
   //       router.push('/')
   //     }
   //   }, [status, session, router])
@@ -166,15 +192,15 @@ const RegisterSeller = () => {
               htmlFor="name"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Full Name
+              Full Name on Card
             </label>
             <div className="relative">
               <Input
                 type="text"
                 name="name"
                 id="name"
-                placeholder={session?.user?.name || 'John Doe'}
-                value={user.name}
+                placeholder={session?.seller?.name || 'John Doe'}
+                value={seller.name}
                 onChange={handleInputChange}
                 className="pl-10 w-full"
                 required
@@ -191,15 +217,15 @@ const RegisterSeller = () => {
               htmlFor="email"
               className="block text-sm font-medium text-gray-700 mb-1"
             >
-              Email Address
+              Recipient Email
             </label>
             <div className="relative">
               <Input
                 type="email"
                 name="email"
                 id="email"
-                placeholder={session?.user?.email || 'you@example.com'}
-                value={user.email}
+                placeholder={session?.seller?.email || 'you@example.com'}
+                value={seller.email}
                 onChange={handleInputChange}
                 className="pl-10 w-full"
                 required
@@ -225,7 +251,7 @@ const RegisterSeller = () => {
                   name="city"
                   id="city"
                   placeholder="Los Angeles"
-                  value={user.city}
+                  value={seller.city}
                   onChange={handleInputChange}
                   className="pl-10 pr-10 w-full"
                   required
@@ -249,7 +275,7 @@ const RegisterSeller = () => {
                   name="postalCode"
                   id="postalCode"
                   placeholder=""
-                  value={user.postalCode}
+                  value={seller.postalCode}
                   onChange={handleInputChange}
                   className="pl-10 pr-10 w-full"
                   required
@@ -273,7 +299,7 @@ const RegisterSeller = () => {
                   name="streetAddress"
                   id="streetAddress"
                   placeholder=""
-                  value={user.streetAddress}
+                  value={seller.streetAddress}
                   onChange={handleInputChange}
                   className="pl-10 pr-10 w-full"
                   required
@@ -297,7 +323,7 @@ const RegisterSeller = () => {
                   name="country"
                   id="country"
                   placeholder=""
-                  value={user.country}
+                  value={seller.country}
                   onChange={handleInputChange}
                   className="pl-10 pr-10 w-full"
                   required
@@ -321,7 +347,7 @@ const RegisterSeller = () => {
                   name="storeName"
                   id="storeName"
                   placeholder=""
-                  value={user.storeName}
+                  value={seller.storeName}
                   onChange={handleInputChange}
                   className="pl-10 pr-10 w-full"
                   required
@@ -345,7 +371,7 @@ const RegisterSeller = () => {
                   name="ibanNumber"
                   id="ibanNumber"
                   placeholder=""
-                  value={user.ibanNumber}
+                  value={seller.ibanNumber}
                   onChange={handleInputChange}
                   className="pl-10 pr-10 w-full"
                   required
