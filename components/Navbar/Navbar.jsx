@@ -1,117 +1,124 @@
-"use client";
-import React, { useEffect, useState } from "react";
-import { useSession } from "next-auth/react";
-import axios from "axios";
-import { useRouter } from "next/navigation";
-import Image from "next/image";
-import { Menu, X } from "lucide-react";
-import CartIcon from "../CartIcon";
-import SearchDrawer from "./SearchDrawer";
-import ProductDrawer from "./ProductDrawer";
-import AdminDrawer from "./AdminDrawer";
-import MobileMenu from "./MobileMenu";
-import NavbarLinks from "./NavbarLinks";
-import UserSection from "./UserSection";
-import { Input } from "../ui/input";
+'use client'
+import axios from 'axios'
+import { Menu, X } from 'lucide-react'
+import { useSession } from 'next-auth/react'
+import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import CartIcon from '../CartIcon'
+import { Input } from '../ui/input'
+import AdminDrawer from './AdminDrawer'
+import MobileMenu from './MobileMenu'
+import NavbarLinks from './NavbarLinks'
+import ProductDrawer from './ProductDrawer'
+import SearchDrawer from './SearchDrawer'
+import SellerDrawer from './SellerDrawer'
+import UserSection from './UserSection'
 
 const Navbar = () => {
-  const router = useRouter();
-  const { data: session } = useSession();
-  const [isOpen, setIsOpen] = useState(false);
-  const [productOpen, setProductOpen] = useState(false);
-  const [admin, setAdmin] = useState(false);
-  const [adminPanelMob, setAdminPanelMob] = useState(false);
-  const [productModile, setProductModile] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [category, setCategory] = useState("Rolex");
-  const [searchTerm, setSearchTerm] = useState({ search: "" });
-  const [resultArr, setResultArr] = useState([]);
+  const router = useRouter()
+  const { data: session } = useSession()
+  const [isOpen, setIsOpen] = useState(false)
+  const [productOpen, setProductOpen] = useState(false)
+  const [admin, setAdmin] = useState(false)
+  const [seller, setSeller] = useState(false)
+  const [adminPanelMob, setAdminPanelMob] = useState(false)
+  const [productModile, setProductModile] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [category, setCategory] = useState('Rolex')
+  const [searchTerm, setSearchTerm] = useState({ search: '' })
+  const [resultArr, setResultArr] = useState([])
 
-  const firstTwelveItems = resultArr.slice(0, 12);
-  const [isSearching, setIsSearching] = useState(false);
-  const user = session?.user;
+  const firstTwelveItems = resultArr.slice(0, 12)
+  const [isSearching, setIsSearching] = useState(false)
+  const user = session?.user
 
   const handleMenuOpen = () => {
-    setIsOpen(!isOpen);
-  };
+    setIsOpen(!isOpen)
+  }
 
-  console.log(session?.user);
-  
+  console.log(session?.user)
 
   const setProductModile1 = () => {
-    setProductModile(!productModile);
-  };
+    setProductModile(!productModile)
+  }
 
   const setAdminPanelMobile = () => {
-    setAdminPanelMob(!adminPanelMob);
-  };
+    setAdminPanelMob(!adminPanelMob)
+  }
 
   const setMenuClose = () => {
-    setIsOpen(!isOpen);
-  };
+    setIsOpen(!isOpen)
+  }
 
   const handleSearchClick = () => {
-    setSearchOpen(true);
-    setProductOpen(false);
-  };
+    setSearchOpen(true)
+    setProductOpen(false)
+  }
 
   function debounce(func, timeout = 1000) {
-    let timer;
+    let timer
     return (...args) => {
-      clearTimeout(timer);
+      clearTimeout(timer)
       timer = setTimeout(() => {
-        func.apply(this, args);
-      }, timeout);
-    };
+        func.apply(this, args)
+      }, timeout)
+    }
   }
 
   const debounceSearch = debounce((currentSearchTerm) => {
-    handleSubmit(currentSearchTerm);
-  });
+    handleSubmit(currentSearchTerm)
+  })
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setSearchTerm((prevState) => ({ ...prevState, [name]: value }));
-    debounceSearch(value);
-  };
+    const { name, value } = e.target
+    setSearchTerm((prevState) => ({ ...prevState, [name]: value }))
+    debounceSearch(value)
+  }
 
   const handleSubmit = async (search) => {
-    if (!search) return;
-    setIsSearching(true);
+    if (!search) return
+    setIsSearching(true)
     try {
-      const res = await axios.get(`/api/products/${search}`);
-      setIsSearching(false);
+      const res = await axios.get(`/api/products/${search}`)
+      setIsSearching(false)
       if (res.status === 200) {
-        setResultArr(res.data);
+        setResultArr(res.data)
       }
     } catch (error) {
-      setIsSearching(false);
-      console.log(error);
+      setIsSearching(false)
+      console.log(error)
     }
-  };
+  }
 
   const handleSearchClose = () => {
-    setSearchOpen(false);
-    setIsOpen(false);
-  };
+    setSearchOpen(false)
+    setIsOpen(false)
+  }
 
   useEffect(() => {
-    if (searchTerm.search !== "") {
-      handleSubmit(searchTerm.search);
+    if (searchTerm.search !== '') {
+      handleSubmit(searchTerm.search)
     }
-    if (searchTerm.search === "") {
-      setResultArr([]);
+    if (searchTerm.search === '') {
+      setResultArr([])
     }
-  }, [searchTerm]);
+  }, [searchTerm])
 
   return (
     <div className="z-40">
       <div className="w-full bg-slate-50 h-14">
         <div className="pl-2 pt-2 md:hidden">
           {isOpen ? (
-            <X onClick={handleMenuOpen} size={40} />
+            <X
+              onClick={handleMenuOpen}
+              size={40}
+            />
           ) : (
-            <Menu onClick={handleMenuOpen} size={40} />
+            <Menu
+              onClick={handleMenuOpen}
+              size={40}
+            />
           )}
         </div>
         <div className="hidden md:flex justify-between">
@@ -132,7 +139,7 @@ const Navbar = () => {
           <div className="mt-[-17px] flex ml-4">
             <Image
               alt="s"
-              onClick={() => router.push("/")}
+              onClick={() => router.push('/')}
               src="/logo1.png"
               width={65}
               height={35}
@@ -148,12 +155,23 @@ const Navbar = () => {
             session={session}
             setProductOpen={setProductOpen}
             setAdmin={setAdmin}
+            setSeller={setSeller}
           />
           <div className="z-40">
             <CartIcon />
           </div>
           <UserSection session={session} />
         </div>
+      </div>
+      <div
+        onMouseEnter={() => setSeller(true)}
+        onMouseLeave={() => setSeller(false)}
+      >
+        <SellerDrawer
+          seller={seller}
+          category={category}
+          setCategory={setCategory}
+        />
       </div>
       <div
         onMouseEnter={() => setAdmin(true)}
@@ -183,7 +201,7 @@ const Navbar = () => {
         adminPanelMob={adminPanelMob}
       />
     </div>
-  );
-};
+  )
+}
 
-export default Navbar;
+export default Navbar

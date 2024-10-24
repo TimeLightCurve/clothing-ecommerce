@@ -17,6 +17,10 @@ const userSchema = new mongoose.Schema({
     type: Boolean,
     default: false,
   },
+  seller: {
+    type:Boolean,
+    default:false,
+  },
   profileImage: {
     type: String,
     default:

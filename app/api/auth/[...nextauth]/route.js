@@ -1,61 +1,58 @@
-import connect from "@/utils/config/dbConnection";
-import User from "@/utils/models/User.js";
-import NextAuth from "next-auth";
-import CredentialsProvider from "next-auth/providers/credentials";
-import GoogleProvider from "next-auth/providers/google";
-import bcryptjs from "bcryptjs";
+import connect from '@/utils/config/dbConnection'
+import User from '@/utils/models/User.js'
+import bcryptjs from 'bcryptjs'
+import NextAuth from 'next-auth'
+import CredentialsProvider from 'next-auth/providers/credentials'
+import GoogleProvider from 'next-auth/providers/google'
 
 const DEFAULT_PROFILE_IMAGE =
-  "https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png";
+  'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png'
 
 async function createUser(email, password, name) {
-  const hashedPassword = await bcryptjs.hash(password, 10);
+  const hashedPassword = await bcryptjs.hash(password, 10)
   const newUser = new User({
     email,
     password: hashedPassword,
     name,
     profileImage: DEFAULT_PROFILE_IMAGE,
-  });
-  return await newUser.save();
+  })
+  return await newUser.save()
 }
 
 export const authOptions = {
   providers: [
     CredentialsProvider({
-      name: "credentials",
+      name: 'credentials',
       credentials: {},
       async authorize(credentials) {
-        const { email, password, name, isRegistering } = credentials;
+        const { email, password, name, isRegistering } = credentials
         try {
-          await connect();
-          let user = await User.findOne({ email });
+          await connect()
+          let user = await User.findOne({ email })
           if (isRegistering) {
             if (user) {
-              throw new Error("User is already registered");
+              throw new Error('User is already registered')
             }
-            user = await createUser(email, password, name);
+            user = await createUser(email, password, name)
           } else {
             if (!user) {
-              return null;
+              return null
             }
-            const passwordMatch = await bcryptjs.compare(
-              password,
-              user.password
-            );
+            const passwordMatch = await bcryptjs.compare(password, user.password)
             if (!passwordMatch) {
-              return null;
+              return null
             }
           }
 
           //ensure user has profile image
           if (!user.profileImage) {
-            user.profileImage = DEFAULT_PROFILE_IMAGE;
-            await user.save();
+            user.profileImage = DEFAULT_PROFILE_IMAGE
+            await user.save()
           }
-          return user;
+          return user
         } catch (error) {
-          console.log("Error at api/nextauth:", error);
-          return null;
+          console.log('Error at api/nextauth:', error)
+          return null
         }
       },
     }),
@@ -65,82 +62,82 @@ export const authOptions = {
     }),
   ],
   session: {
-    strategy: "jwt",
+    strategy: 'jwt',
   },
 
   callbacks: {
     async signIn({ user, account }) {
-      if (account.provider === "google") {
+      if (account.provider === 'google') {
         try {
-          const { email, name, image } = user;
-          await connect();
-          let foundUser = await User.findOne({ email });
+          const { email, name, image } = user
+          await connect()
+          let foundUser = await User.findOne({ email })
 
           if (!foundUser) {
             const newUser = new User({
               email,
               name,
               profileImage: image || DEFAULT_PROFILE_IMAGE,
-            });
-            foundUser = await newUser.save();
-          } else if (
-            !foundUser.profileImage ||
-            foundUser.profileImage === DEFAULT_PROFILE_IMAGE
-          ) {
-            foundUser.profileImage = image || DEFAULT_PROFILE_IMAGE;
-            await foundUser.save();
+            })
+            foundUser = await newUser.save()
+          } else if (!foundUser.profileImage || foundUser.profileImage === DEFAULT_PROFILE_IMAGE) {
+            foundUser.profileImage = image || DEFAULT_PROFILE_IMAGE
+            await foundUser.save()
           }
 
-          user._id = foundUser._id.toString();
-          user.email = foundUser.email;
-          user.name = foundUser.name;
-          user.notificationPreferences = foundUser.notificationPreferences;
-          user.admin = foundUser.admin;
-          user.profileImage = foundUser.profileImage;
+          user._id = foundUser._id.toString()
+          user.email = foundUser.email
+          user.name = foundUser.name
+          user.notificationPreferences = foundUser.notificationPreferences
+          user.admin = foundUser.admin
+          user.seller = foundUser.seller
+          user.profileImage = foundUser.profileImage
 
-          console.log("User that logged in:", user);
+          console.log('User that logged in:', user)
 
-          return true;
+          return true
         } catch (error) {
-          console.log(error);
-          return false;
+          console.log(error)
+          return false
         }
       }
-      return true;
+      return true
     },
     async jwt({ token, user, trigger, session }) {
       if (user) {
-        token._id = user._id.toString();
-        token.email = user.email;
-        token.name = user.name;
-        token.notificationPreferences = user.notificationPreferences;
-        token.admin = user.admin;
-        token.profileImage = user.profileImage;
+        token._id = user._id.toString()
+        token.email = user.email
+        token.name = user.name
+        token.notificationPreferences = user.notificationPreferences
+        token.admin = user.admin
+        token.seller = user.seller
+        token.profileImage = user.profileImage
       }
-      if (trigger === "update" && session) {
-        token.name = session.user.name;
-        token.email = session.user.email;
-        token.profileImage = session.user.profileImage || DEFAULT_PROFILE_IMAGE;
+      if (trigger === 'update' && session) {
+        token.name = session.user.name
+        token.email = session.user.email
+        token.profileImage = session.user.profileImage || DEFAULT_PROFILE_IMAGE
       }
-      return token;
+      return token
     },
     async session({ session, token }) {
       if (session.user) {
-        session.user._id = token._id.toString();
-        session.user.email = token.email;
-        session.user.name = token.name;
-        session.user.notificationPreferences = token.notificationPreferences;
-        session.user.admin = token.admin;
-        session.user.profileImage = token.profileImage;
+        session.user._id = token._id.toString()
+        session.user.email = token.email
+        session.user.name = token.name
+        session.user.notificationPreferences = token.notificationPreferences
+        session.user.admin = token.admin
+        session.user.seller = token.seller
+        session.user.profileImage = token.profileImage
       }
-      return session;
+      return session
     },
   },
   secret: process.env.NEXTAUTH_SECRET,
   pages: {
-    signIn: "/"
-  }
-};
+    signIn: '/',
+  },
+}
 
-const handler = NextAuth(authOptions);
-export {handler as GET, handler as POST};
+const handler = NextAuth(authOptions)
+export { handler as GET, handler as POST }
