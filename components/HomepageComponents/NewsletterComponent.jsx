@@ -48,7 +48,7 @@ const NewsletterComponent = () => {
         >
           <Image
             src={Watch}
-            alt="Luxury Watch"
+            alt="Energy Stones"
             className="w-full h-auto rounded-lg shadow-lg"
           />
         </motion.div>

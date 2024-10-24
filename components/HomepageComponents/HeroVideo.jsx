@@ -61,7 +61,7 @@ const WatchHero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          Discover our exquisite collection of watches that blend style,
+          Discover our exquisite collection of stones that blend style,
           precision, and craftsmanship.
         </motion.p>
         <motion.p
@@ -85,7 +85,7 @@ const WatchHero = () => {
           </Link>
           <Link href="/products/brand/rolex">
             <button className="bg-transparent border-2 border-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-black transition duration-300">
-              View All Watches
+              View All Stones
             </button>
           </Link>
         </motion.div>

@@ -25,7 +25,7 @@ const WatchOfTheMonth = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          WATCH OF THE MONTH
+          Stones OF THE MONTH
         </motion.h3>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">

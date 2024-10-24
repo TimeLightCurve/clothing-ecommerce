@@ -59,7 +59,7 @@ const MobileMenu = ({
             <div className="bg-white pt-2">
               <div className="flex justify-between">
                 <h2 className="text-2xl text-slate-800 font-bold mb-4">
-                  Search Watches
+                  Search Stones
                 </h2>
                 <Button
                   onClick={handleSearchClick}
@@ -77,7 +77,7 @@ const MobileMenu = ({
                   id="search"
                   value={searchTerm.search}
                   onChange={handleChange}
-                  placeholder="Search for watches..."
+                  placeholder="Search for stones..."
                   className="w-full pl-10 pr-4 py-2 rounded-full text-lg"
                   autoComplete="off"
                 />

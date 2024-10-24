@@ -14,7 +14,7 @@ const reviews = [
   {
     id: 1,
     rating: 5,
-    text: "The 2 watches (Seiko Panerai Luminor and Seiko Datejust) are great! The finishing and the quality of the watches are really high. The communication with the seller was impeccable and the support too. I'll buy for sure other watches from Moddy's.",
+    text: "The 2 stones (Seiko Panerai Luminor and Seiko Datejust) are great! The finishing and the quality of the stones are really high. The communication with the seller was impeccable and the support too. I'll buy for sure other stones from Moddy's.",
     author: "Giovanni",
     date: "Mar 20, 2024",
     customerImage: customerImage1,
@@ -23,7 +23,7 @@ const reviews = [
   {
     id: 2,
     rating: 4,
-    text: "Everything, from communication, shipment and support, Seikomoddys went over and beyond to make sure I was happy. The watch looks amazing, even better than expected. When it came to adjust the bracelet with the provided tools, they even supported me with a video back to back, to identify my error. Highly recommended them!",
+    text: "Everything, from communication, shipment and support, Seikomoddys went over and beyond to make sure I was happy. The stone looks amazing, even better than expected. When it came to adjust the bracelet with the provided tools, they even supported me with a video back to back, to identify my error. Highly recommended them!",
     author: "Ferid Ben Othman",
     date: "Sep 11, 2023",
     customerImage: customerImage2,
@@ -32,7 +32,7 @@ const reviews = [
   {
     id: 3,
     rating: 5,
-    text: "I couldn't be happier with my custom Seiko from Moddys. The craftsmanship is outstanding, and the NH35 automatic movement ensures precision. The watch was assembled with such attention to detail, using high-end materials. It's truly a unique piece that stands out. Highly recommend!",
+    text: "I couldn't be happier with my custom Seiko from Moddys. The craftsmanship is outstanding, and the NH35 automatic movement ensures precision. The stone was assembled with such attention to detail, using high-end materials. It's truly a unique piece that stands out. Highly recommend!",
     author: "Muhammad Hussain",
     date: "Nov 3, 2023",
     customerImage: customerImage3,

@@ -13,22 +13,22 @@ const Footer = () => {
   const socialLinks = [
     {
       Icon: FaFacebookF,
-      href: "https://facebook.com/yourwatchbrand",
+      href: "https://facebook.com/yourstonebrand",
       color: "blue",
     },
     {
       Icon: FaTwitter,
-      href: "https://twitter.com/yourwatchbrand",
+      href: "https://twitter.com/yourstonebrand",
       color: "blue",
     },
     {
       Icon: FaInstagram,
-      href: "https://instagram.com/yourwatchbrand",
+      href: "https://instagram.com/yourstonebrand",
       color: "blue",
     },
     {
       Icon: FaLinkedinIn,
-      href: "https://linkedin.com/company/yourwatchbrand",
+      href: "https://linkedin.com/company/yourstonebrand",
       color: "blue",
     },
 
@@ -134,7 +134,7 @@ const Footer = () => {
             ))}
           </div>
           <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} EcommWatch. All rights reserved.
+            © {new Date().getFullYear()} EcommStone. All rights reserved.
           </p>
         </div>
       </div>

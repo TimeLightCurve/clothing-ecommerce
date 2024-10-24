@@ -11,7 +11,7 @@ const playfair = Playfair_Display({subsets:["latin"]})
 
 export const metadata = {
   title: "EcommerceApp",
-  description: "Ecommerce Store that sells Watches!",
+  description: "Ecommerce Store that sells Stones!",
 };
 
 export default function RootLayout({ children }) {

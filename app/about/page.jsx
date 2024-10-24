@@ -22,7 +22,7 @@ const AboutPage = () => {
       <header className="bg-blue-600 text-white">
         <div className="container mx-auto px-4 py-16 text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            About EcommWatch
+            About EcommStone
           </h1>
           <p className="text-xl md:text-2xl mb-8">
             Crafting Time, Delivering Excellence
@@ -31,7 +31,7 @@ const AboutPage = () => {
             width={800}
             height={800}
             src={About1}
-            alt="EcommWatch storefront"
+            alt="EcommStone storefront"
             className="rounded-lg shadow-lg mx-auto"
           />
         </div>
@@ -55,16 +55,16 @@ const AboutPage = () => {
             </div>
             <div className="md:w-1/2 md:pl-8">
               <p className="text-lg mb-4">
-                Founded in 2010, EcommWatch began with a simple yet powerful
-                vision: to make exquisite timepieces accessible to watch
+                Founded in 2010, EcommStone began with a simple yet powerful
+                vision: to make exquisite timepieces accessible to Stone
                 enthusiasts worldwide. Our journey started in a small workshop,
                 fueled by passion and craftsmanship.
               </p>
               <p className="text-lg">
                 Today, we've grown into a leading online destination for premium
-                watches, but our core values remain unchanged. We continue to
+                Stones, but our core values remain unchanged. We continue to
                 blend tradition with innovation, offering a curated selection of
-                watches that speak to both style and substance.
+                Stones that speak to both style and substance.
               </p>
             </div>
           </div>
@@ -82,7 +82,7 @@ const AboutPage = () => {
               <Clock className="w-16 h-16 mx-auto mb-4 text-blue-600" />
               <h3 className="text-xl font-semibold mb-2">Timeless Quality</h3>
               <p>
-                We believe in offering watches that stand the test of time, both
+                We believe in offering Stones that stand the test of time, both
                 in style and durability.
               </p>
             </div>
@@ -100,7 +100,7 @@ const AboutPage = () => {
                 Continuous Innovation
               </h3>
               <p>
-                We constantly evolve, bringing you the latest in watch
+                We constantly evolve, bringing you the latest in stone
                 technology and design.
               </p>
             </div>
@@ -123,14 +123,14 @@ const AboutPage = () => {
                 <Link href={category.link}>
                   <Image
                     src={category.image}
-                    alt={`${category.name} watches`}
+                    alt={`${category.name} stones`}
                     className="w-full h-48 object-cover"
                     width={500}
                     height={500}
                   />
                   <div className="p-6">
                     <h3 className="text-xl font-semibold mb-2">
-                      {category.name} Watches
+                      {category.name} Stones
                     </h3>
                     <p className="text-gray-600">
                       Discover our exquisite range of{" "}
@@ -162,11 +162,11 @@ const AboutPage = () => {
               />
               <div>
                 <h4 className="text-xl font-semibold">John Doe</h4>
-                <p className="text-gray-600">Watch Enthusiast</p>
+                <p className="text-gray-600">Stone Enthusiast</p>
               </div>
             </div>
             <p className="text-lg italic">
-              "EcommWatch has been my go-to for premium timepieces for years.
+              "EcommStone has been my go-to for premium timepieces for years.
               Their collection is unparalleled, and their customer service is
               simply outstanding. I always feel confident in my purchases from
               them."
@@ -187,10 +187,10 @@ const AboutPage = () => {
       <section className="bg-blue-600 text-white py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Join the EcommWatch Family
+            Join the EcommStone Family
           </h2>
           <p className="text-xl mb-8">
-            Discover your perfect timepiece today and experience the EcommWatch
+            Discover your perfect timepiece today and experience the EcommStone
             difference.
           </p>
           <button className="bg-white text-blue-600 font-bold py-3 px-8 rounded-full text-lg hover:bg-blue-100 transition duration-300">

@@ -7,14 +7,14 @@ import NewsletterComponent from "@/components/HomepageComponents/NewsletterCompo
 const FAQPage = () => {
   const faqs = [
     {
-      question: "What types of watches do you offer?",
+      question: "What types of stones do you offer?",
       answer:
-        "We offer a wide range of watches, including luxury timepieces, smartwatches, vintage watches, and sports watches. Our collection features various brands and styles to suit different preferences and occasions.",
+        "We offer a wide range of stones, including luxury timepieces, smartstones, vintage stones, and sports stones. Our collection features various brands and styles to suit different preferences and occasions.",
     },
     {
-      question: "How do I determine my watch size?",
+      question: "How do I determine my stone size?",
       answer:
-        "To determine your watch size, measure your wrist circumference with a flexible tape measure. Generally, a 38-42mm case diameter suits most men's wrists, while 28-34mm is common for women. However, personal preference plays a big role in choosing the right size for you.",
+        "To determine your stone size, measure your wrist circumference with a flexible tape measure. Generally, a 38-42mm case diameter suits most men's wrists, while 28-34mm is common for women. However, personal preference plays a big role in choosing the right size for you.",
     },
     {
       question: "Do you offer international shipping?",
@@ -24,12 +24,12 @@ const FAQPage = () => {
     {
       question: "What is your return policy?",
       answer:
-        "We offer a 30-day return policy for most items. The watch must be unworn, in its original condition, and include all original packaging and documentation. Custom orders may not be eligible for return. Please refer to our Returns & Exchanges page for more details.",
+        "We offer a 30-day return policy for most items. The stone must be unworn, in its original condition, and include all original packaging and documentation. Custom orders may not be eligible for return. Please refer to our Returns & Exchanges page for more details.",
     },
     {
-      question: "How do I care for my watch?",
+      question: "How do I care for my stone?",
       answer:
-        "To care for your watch, clean it regularly with a soft cloth, avoid exposure to extreme temperatures and magnetic fields, and service mechanical watches every 3-5 years. For water-resistant watches, ensure the crown is fully pushed in before exposing it to water. Always refer to your specific watch's care instructions for best practices.",
+        "To care for your stone, clean it regularly with a soft cloth, avoid exposure to extreme temperatures and magnetic fields, and service mechanical stones every 3-5 years. For water-resistant stones, ensure the crown is fully pushed in before exposing it to water. Always refer to your specific stone's care instructions for best practices.",
     },
   ];
 
@@ -48,7 +48,7 @@ const FAQPage = () => {
             Frequently Asked Questions
           </h1>
           <p className="text-xl md:text-2xl mb-8">
-            Find answers to common questions about our watches and services
+            Find answers to common questions about our stones and services
           </p>
         </div>
       </header>

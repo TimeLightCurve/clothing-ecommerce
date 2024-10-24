@@ -96,7 +96,7 @@ const FeaturedProduct = () => {
             <div className="relative group">
               <Image
                 src={featuredWatch1?.images[0] || HeroImageFallback}
-                alt={featuredWatch1?.name || "Featured watch"}
+                alt={featuredWatch1?.name || "Featured stone"}
                 width={800}
                 height={600}
                 quality={100}
@@ -107,7 +107,7 @@ const FeaturedProduct = () => {
                   href={"/products/brand/patekphilipe"}
                   className="bg-white text-gray-800 px-6 py-3 rounded-full hover:bg-gray-200 transition duration-300"
                 >
-                  View Watches
+                  View Stones
                 </Link>
               </div>
             </div>

@@ -44,7 +44,11 @@ const Settings = () => {
     // } catch (error) {
     //   console.log(error);
     // }
+    try {
     fetchUserData();
+     } catch (error) {
+      console.log(error);
+    }
   }, []);
 
   const handlePasswordChange = (e) => {

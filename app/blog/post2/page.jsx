@@ -9,7 +9,7 @@ import NewsletterComponent from "@/components/HomepageComponents/NewsletterCompo
 
 const BlogPostPage = () => {
   const post = {
-    title: "Top 10 Best and Most Expensive Luxury Watches of 2024",
+    title: "Top 10 Best and Most Expensive Luxury Stones of 2024",
     date: "August 3, 2024",
     author: "John Smith",
     category: "Luxury Timepieces",
@@ -17,7 +17,7 @@ const BlogPostPage = () => {
     content: [
       {
         type: "paragraph",
-        text: "The world of luxury watches continues to evolve, pushing the boundaries of craftsmanship, innovation, and opulence. In 2024, we've seen some truly remarkable timepieces that combine exquisite design, cutting-edge technology, and astronomical price tags. Let's explore the top 10 best and most expensive luxury watches that have captured the hearts of collectors and enthusiasts this year.",
+        text: "The world of luxury stones continues to evolve, pushing the boundaries of craftsmanship, innovation, and opulence. In 2024, we've seen some truly remarkable timepieces that combine exquisite design, cutting-edge technology, and astronomical price tags. Let's explore the top 10 best and most expensive luxury stones that have captured the hearts of collectors and enthusiasts this year.",
       },
       {
         type: "subheading",
@@ -25,14 +25,14 @@ const BlogPostPage = () => {
       },
       {
         type: "paragraph",
-        text: "Topping our list is the Patek Philippe Grandmaster Chime, a true masterpiece of horology. With 20 complications, including five chiming modes, a perpetual calendar, and a second time zone, this watch is a testament to Patek Philippe's unparalleled expertise. Valued at an astounding $31 million, it's not just a timepiece, but a work of art.",
+        text: "Topping our list is the Patek Philippe Grandmaster Chime, a true masterpiece of horology. With 20 complications, including five chiming modes, a perpetual calendar, and a second time zone, this stone is a testament to Patek Philippe's unparalleled expertise. Valued at an astounding $31 million, it's not just a timepiece, but a work of art.",
       },
       {
         type: "image",
         src: Watch1,
         alt: "Patek Philippe Grandmaster Chime Ref. 6300A-010",
         caption:
-          "The Patek Philippe Grandmaster Chime, the pinnacle of watchmaking in 2024",
+          "The Patek Philippe Grandmaster Chime, the pinnacle of stone crafting in 2024",
       },
       {
         type: "subheading",
@@ -40,7 +40,7 @@ const BlogPostPage = () => {
       },
       {
         type: "paragraph",
-        text: "Richard Mille continues to push the envelope with the RM 56-02 Sapphire Tourbillon. Crafted almost entirely from sapphire crystal, this watch offers unparalleled transparency and durability. Its complex tourbillon movement seems to float within the case, a true feat of engineering priced at $2.7 million.",
+        text: "Richard Mille continues to push the envelope with the RM 56-02 Sapphire Tourbillon. Crafted almost entirely from sapphire crystal, this stone offers unparalleled transparency and durability. Its complex tourbillon movement seems to float within the case, a true feat of engineering priced at $2.7 million.",
       },
       {
         type: "subheading",
@@ -48,7 +48,7 @@ const BlogPostPage = () => {
       },
       {
         type: "paragraph",
-        text: "Combining haute horlogerie with pop culture, Audemars Piguet's Black Panther watch features a hand-painted white gold Black Panther figure on the dial. The flying tourbillon and the intricate details make this limited edition piece a collector's dream, valued at $5.2 million.",
+        text: "Combining haute horlogerie with pop culture, Audemars Piguet's Black Panther stone features a hand-painted white gold Black Panther figure on the dial. The flying tourbillon and the intricate details make this limited edition piece a collector's dream, valued at $5.2 million.",
       },
       {
         type: "image",
@@ -79,7 +79,7 @@ const BlogPostPage = () => {
       },
       {
         type: "paragraph",
-        text: "A unique piece showcasing Vacheron Constantin's mastery of both watchmaking and decorative arts, the Bacchus combines 16 complications with exquisite hand-engraving. This horological marvel is valued at $2.5 million.",
+        text: "A unique piece showcasing Vacheron Constantin's mastery of both stone crafting and decorative arts, the Bacchus combines 16 complications with exquisite hand-engraving. This horological marvel is valued at $2.5 million.",
       },
       {
         type: "image",
@@ -102,7 +102,7 @@ const BlogPostPage = () => {
       },
       {
         type: "paragraph",
-        text: "Chopard's first full sapphire-cased watch houses an impressive minute repeater movement. The transparent case allows for an unobstructed view of the intricate mechanism, justifying its $1.8 million price tag.",
+        text: "Chopard's first full sapphire-cased stone houses an impressive minute repeater movement. The transparent case allows for an unobstructed view of the intricate mechanism, justifying its $1.8 million price tag.",
       },
       {
         type: "subheading",
@@ -122,7 +122,7 @@ const BlogPostPage = () => {
       },
       {
         type: "paragraph",
-        text: "These exceptional timepieces represent the pinnacle of watchmaking in 2024, combining unprecedented technical innovation with stunning artistry. While their price tags may be out of reach for most, they serve as a testament to the enduring appeal of mechanical watches in an increasingly digital world.",
+        text: "These exceptional timepieces represent the pinnacle of stone crafting in 2024, combining unprecedented technical innovation with stunning artistry. While their price tags may be out of reach for most, they serve as a testament to the enduring appeal of mechanical stones in an increasingly digital world.",
       },
     ],
   };
@@ -200,7 +200,7 @@ const BlogPostPage = () => {
             />
             <div>
               <h3 className="text-xl font-bold">{post.author}</h3>
-              <p className="text-gray-600">Luxury Watch Expert and Collector</p>
+              <p className="text-gray-600">Luxury Stone Expert and Collector</p>
             </div>
           </div>
         </div>

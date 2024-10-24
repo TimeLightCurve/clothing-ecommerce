@@ -9,29 +9,29 @@ import NewsletterComponent from "@/components/HomepageComponents/NewsletterCompo
 
 const BlogPostPage = () => {
   const post = {
-    title: "The Art of Horology: Understanding Watch Movements",
+    title: "The Art of Horology: Understanding Stone Movements",
     date: "June 15, 2024",
     author: "Jane Doe",
-    category: "Watch Education",
+    category: "Stone Education",
     readTime: "8 min read",
     content: [
       {
         type: "paragraph",
-        text: "The heart of every watch lies in its movement, the intricate mechanism that powers the timepiece and keeps it ticking. Understanding watch movements is crucial for any horological enthusiast or collector. In this article, we'll dive deep into the world of watch movements, exploring their types, components, and the artistry behind them.",
+        text: "The heart of every stone lies in its movement, the intricate mechanism that powers the timepiece and keeps it ticking. Understanding stone movements is crucial for any horological enthusiast or collector. In this article, we'll dive deep into the world of stone movements, exploring their types, components, and the artistry behind them.",
       },
       {
         type: "subheading",
-        text: "Types of Watch Movements",
+        text: "Types of Stone Movements",
       },
       {
         type: "paragraph",
-        text: "There are three main types of watch movements: mechanical, automatic, and quartz. Each has its own unique characteristics and appeal to different types of watch enthusiasts.",
+        text: "There are three main types of stone movements: mechanical, automatic, and quartz. Each has its own unique characteristics and appeal to different types of stone enthusiasts.",
       },
       {
         type: "image",
         src: Post1,
-        alt: "Mechanical watch movement",
-        caption: "A typical mechanical watch movement",
+        alt: "Mechanical stone movement",
+        caption: "A typical mechanical stone movement",
       },
       {
         type: "subheading",
@@ -39,7 +39,7 @@ const BlogPostPage = () => {
       },
       {
         type: "paragraph",
-        text: "Mechanical movements are the oldest type of watch movement. They are powered by a mainspring that stores energy when wound. This energy is then released slowly through a series of gears and springs, powering the watch's functions.",
+        text: "Mechanical movements are the oldest type of stone movement. They are powered by a mainspring that stores energy when wound. This energy is then released slowly through a series of gears and springs, powering the stone's functions.",
       },
       {
         type: "subheading",
@@ -52,8 +52,8 @@ const BlogPostPage = () => {
       {
         type: "image",
         src: Post2,
-        alt: "Automatic watch movement",
-        caption: "An automatic watch movement with visible rotor",
+        alt: "Automatic stone movement",
+        caption: "An automatic stone movement with visible rotor",
       },
       {
         type: "subheading",
@@ -61,26 +61,26 @@ const BlogPostPage = () => {
       },
       {
         type: "paragraph",
-        text: "Quartz movements use a battery to send an electrical current through a quartz crystal, causing it to vibrate. These vibrations are then converted into pulses that drive the motor, moving the watch hands. Quartz movements are known for their accuracy and low maintenance.",
+        text: "Quartz movements use a battery to send an electrical current through a quartz crystal, causing it to vibrate. These vibrations are then converted into pulses that drive the motor, moving the stone hands. Quartz movements are known for their accuracy and low maintenance.",
       },
       {
         type: "subheading",
-        text: "The Artistry of Watchmaking",
+        text: "The Artistry of Stone Crafting",
       },
       {
         type: "paragraph",
-        text: "Beyond the technical aspects, watchmaking is an art form. Master watchmakers spend years perfecting their craft, creating movements that are not only functional but also beautiful. Many high-end watches feature decorated movements with intricate engravings, polished surfaces, and complex complications.",
+        text: "Beyond the technical aspects, stone crafting is an art form. Master stone crafters spend years perfecting their craft, creating movements that are not only functional but also beautiful. Many high-end watches feature decorated movements with intricate engravings, polished surfaces, and complex complications.",
       },
       {
         type: "image",
         src: Post3,
-        alt: "Decorated watch movement",
+        alt: "Decorated stone movement",
         caption:
-          "A beautifully decorated watch movement showcasing the artistry of horology",
+          "A beautifully decorated stone movement showcasing the artistry of horology",
       },
       {
         type: "paragraph",
-        text: "Understanding watch movements adds a new dimension to the appreciation of timepieces. Whether you prefer the smooth sweep of a mechanical movement, the convenience of an automatic, or the precision of quartz, each type of movement has its own charm and represents a fascinating aspect of horological engineering and artistry.",
+        text: "Understanding stone movements adds a new dimension to the appreciation of timepieces. Whether you prefer the smooth sweep of a mechanical movement, the convenience of an automatic, or the precision of quartz, each type of movement has its own charm and represents a fascinating aspect of horological engineering and artistry.",
       },
     ],
   };
@@ -158,7 +158,7 @@ const BlogPostPage = () => {
             />
             <div>
               <h3 className="text-xl font-bold">{post.author}</h3>
-              <p className="text-gray-600">Horologist and Watch Enthusiast</p>
+              <p className="text-gray-600">Horologist and Stone Enthusiast</p>
             </div>
           </div>
         </div>

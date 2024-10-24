@@ -258,7 +258,7 @@ const EditProduct = ({ params }) => {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Watch Condition
+                Stone Condition
               </label>
               <select
                 name="condition"

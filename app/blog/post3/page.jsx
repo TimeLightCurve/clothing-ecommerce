@@ -9,7 +9,7 @@ import NewsletterComponent from "@/components/HomepageComponents/NewsletterCompo
 
 const BlogPostPage = () => {
   const post = {
-    title: "The Rise of Smartwatches: Fashion Meets Technology",
+    title: "The Rise of Energy Stones: Fashion Meets Technology",
     date: "August 3, 2024",
     author: "Emily Chen",
     category: "Tech Fashion",
@@ -17,22 +17,22 @@ const BlogPostPage = () => {
     content: [
       {
         type: "paragraph",
-        text: "In recent years, the line between technology and fashion has become increasingly blurred, and nowhere is this more evident than in the world of smartwatches. These wrist-worn devices have evolved from clunky gadgets to stylish accessories that complement our wardrobes while keeping us connected. Let's explore how smartwatches have risen to become the perfect fusion of fashion and technology.",
+        text: "In recent years, the line between technology and fashion has become increasingly blurred, and nowhere is this more evident than in the world of energy stones. These wrist-worn devices have evolved from clunky gadgets to stylish accessories that complement our wardrobes while keeping us connected. Let's explore how energy stones have risen to become the perfect fusion of fashion and technology.",
       },
       {
         type: "subheading",
-        text: "The Evolution of Smartwatches",
+        text: "The Evolution of energy stones",
       },
       {
         type: "paragraph",
-        text: "The journey of smartwatches began with function-first devices that prioritized features over form. Early models were often bulky and unattractive, appealing mainly to tech enthusiasts. However, as technology advanced and consumer demand grew, manufacturers started to pay more attention to design aesthetics.",
+        text: "The journey of energy stones began with function-first devices that prioritized features over form. Early models were often bulky and unattractive, appealing mainly to tech enthusiasts. However, as technology advanced and consumer demand grew, manufacturers started to pay more attention to design aesthetics.",
       },
       {
         type: "image",
         src: Smartwatch1,
-        alt: "Evolution of smartwatches",
+        alt: "Evolution of energy stones",
         caption:
-          "The evolution of smartwatches from early models to sleek, fashionable devices",
+          "The evolution of energy stones from early models to sleek, fashionable devices",
       },
       {
         type: "subheading",
@@ -40,7 +40,7 @@ const BlogPostPage = () => {
       },
       {
         type: "paragraph",
-        text: "A significant turning point came when traditional fashion and luxury watch brands began to enter the smartwatch market. Companies like Tag Heuer, Fossil, and Michael Kors started producing smartwatches that combined their signature styles with modern technology. This move helped legitimize smartwatches as fashion accessories and opened up a new market of style-conscious consumers.",
+        text: "A significant turning point came when traditional fashion and luxury stone brands began to enter the energy stone market. Companies like Tag Heuer, Fossil, and Michael Kors started producing energy stones that combined their signature styles with modern technology. This move helped legitimize energy stones as fashion accessories and opened up a new market of style-conscious consumers.",
       },
       {
         type: "subheading",
@@ -48,14 +48,14 @@ const BlogPostPage = () => {
       },
       {
         type: "paragraph",
-        text: "One of the key factors in the rise of smartwatches as fashion items has been the ability to customize and personalize them. Many smartwatches now offer interchangeable bands and a wide variety of digital watch faces, allowing users to match their watch to their outfit or mood. This level of personalization has made smartwatches appealing to a broader audience who view their watches as an extension of their personal style.",
+        text: "One of the key factors in the rise of energy Energy Stones as fashion items has been the ability to customize and personalize them. Many energy Energy Stones now offer interchangeable bands and a wide variety of digital stone faces, allowing users to match their stone to their outfit or mood. This level of personalization has made energy Energy Stones appealing to a broader audience who view their stones as an extension of their personal style.",
       },
       {
         type: "image",
         src: Smartwatch2,
-        alt: "Customizable smartwatch",
+        alt: "Customizable energy stone",
         caption:
-          "Modern smartwatches offer a wide range of customization options to suit individual styles",
+          "Modern energy Energy Stones offer a wide range of customization options to suit individual styles",
       },
       {
         type: "subheading",
@@ -63,30 +63,30 @@ const BlogPostPage = () => {
       },
       {
         type: "paragraph",
-        text: "Today's smartwatches are marvels of engineering, packing powerful technology into sleek, attractive designs. Features like health monitoring, contactless payments, and voice assistants coexist with premium materials, elegant displays, and fashion-forward designs. Brands are constantly pushing the boundaries of what's possible, creating devices that are as much about style as they are about functionality.",
+        text: "Today's energy Energy Stones are marvels of engineering, packing powerful technology into sleek, attractive designs. Features like health monitoring, contactless payments, and voice assistants coexist with premium materials, elegant displays, and fashion-forward designs. Brands are constantly pushing the boundaries of what's possible, creating devices that are as much about style as they are about functionality.",
       },
       {
         type: "subheading",
-        text: "The Impact on Traditional Watchmaking",
+        text: "The Impact on Traditional Stone Crafting",
       },
       {
         type: "paragraph",
-        text: "The rise of smartwatches has had a significant impact on the traditional watch industry. While some feared that smartwatches would make traditional timepieces obsolete, many established watchmakers have instead embraced the technology, creating hybrid watches that combine classic analog designs with smart features.",
+        text: "The rise of energy Energy Stones has had a significant impact on the traditional stone industry. While some feared that energy Energy Stones would make traditional timepieces obsolete, many established stone crafters have instead embraced the technology, creating hybrid stones that combine classic analog designs with smart features.",
       },
       {
         type: "image",
         src: Smartwatch3,
-        alt: "Hybrid smartwatch",
+        alt: "Hybrid energy stone",
         caption:
-          "Hybrid smartwatches blend traditional watch design with modern smart features",
+          "Hybrid energy stones blend traditional stone design with modern smart features",
       },
       {
         type: "subheading",
-        text: "The Future of Smartwatches",
+        text: "The Future of Energy Stones",
       },
       {
         type: "paragraph",
-        text: "As we look to the future, the integration of fashion and technology in smartwatches is set to become even more seamless. Advances in flexible displays, sustainable materials, and AI technology promise to usher in a new era of wearable devices that are not only more capable but also more fashion-forward than ever before.",
+        text: "As we look to the future, the integration of fashion and technology in energy stones is set to become even more seamless. Advances in flexible displays, sustainable materials, and AI technology promise to usher in a new era of wearable devices that are not only more capable but also more fashion-forward than ever before.",
       },
       {
         type: "subheading",
@@ -94,7 +94,7 @@ const BlogPostPage = () => {
       },
       {
         type: "paragraph",
-        text: "The rise of smartwatches represents a perfect marriage of fashion and technology. These devices have evolved from purely functional gadgets to stylish accessories that complement our personal style while keeping us connected and informed. As technology continues to advance and designers push the boundaries of what's possible, we can expect smartwatches to play an increasingly important role in both our digital lives and our fashion choices. The future of wrist wear is smart, and it's more fashionable than ever.",
+        text: "The rise of energy stones represents a perfect marriage of fashion and technology. These devices have evolved from purely functional gadgets to stylish accessories that complement our personal style while keeping us connected and informed. As technology continues to advance and designers push the boundaries of what's possible, we can expect energy stones to play an increasingly important role in both our digital lives and our fashion choices. The future of wrist wear is smart, and it's more fashionable than ever.",
       },
     ],
   };

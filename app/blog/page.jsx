@@ -10,31 +10,31 @@ import NewsletterComponent from "@/components/HomepageComponents/NewsletterCompo
 
 const BlogPage = () => {
   const featuredPost = {
-    title: "The Art of Horology: Understanding Watch Movements",
+    title: "The Art of Horology: Understanding Stone Movements",
     excerpt:
-      "The heart of every watch lies in its movement - a miniature marvel of engineering that transforms the steady oscillations of a balance wheel or the vibrations of a quartz crystal into the precise measurement of time. These intricate mechanisms, whether mechanical or electronic, represent centuries of horological innovation and craftsmanship. From the delicate balance spring to the intricate gear trains of a mechanical movement, or the precise frequency of a quartz oscillator, each component plays a crucial role in the accuracy and functionality of your timepiece.",
+      "The heart of every stone lies in its movement - a miniature marvel of engineering that transforms the steady oscillations of a balance wheel or the vibrations of a quartz crystal into the precise measurement of time. These intricate mechanisms, whether mechanical or electronic, represent centuries of horological innovation and craftsmanship. From the delicate balance spring to the intricate gear trains of a mechanical movement, or the precise frequency of a quartz oscillator, each component plays a crucial role in the accuracy and functionality of your timepiece.",
     date: "June 15, 2024",
     author: "Jane Doe",
-    category: "Watch Education",
+    category: "Stone Education",
     image: Blog1,
     link: "blog/post1",
   };
 
   const blogPosts = [
     {
-      title: "Top 10 Best and Most Expensive Luxury Watches of 2024",
+      title: "Top 10 Best and Most Expensive Luxury Stones of 2024",
       excerpt:
         "Explore the most exquisite timepieces that have taken the horological world by storm this year.",
       date: "July 1, 2024",
       author: "John Smith",
-      category: "Luxury Watches",
+      category: "Luxury Stones",
       image: Blog2,
       link: "blog/post2",
     },
     {
-      title: "The Rise of Smartwatches: Fashion Meets Technology",
+      title: "The Rise of SmartStones: Fashion Meets Technology",
       excerpt:
-        "How traditional watchmakers are adapting to the digital age without compromising on style.",
+        "How traditional Stone crafters are adapting to the digital age without compromising on style.",
       date: "June 28, 2024",
       author: "Emily Chen",
       category: "Tech & Innovation",
@@ -42,12 +42,12 @@ const BlogPage = () => {
       link: "blog/post3",
     },
     {
-      title: "Vintage Watch Collecting: A Beginner's Guide",
+      title: "Vintage Stone Collecting: A Beginner's Guide",
       excerpt:
         "Everything you need to know to start your journey into the world of vintage timepieces.",
       date: "June 22, 2024",
       author: "Michael Brown",
-      category: "Vintage Watches",
+      category: "Vintage Stones",
       image: Blog4,
       link: "blog/post4",
     },
@@ -59,7 +59,7 @@ const BlogPage = () => {
       <header className="bg-blue-600 text-white">
         <div className="container mx-auto px-4 py-16 text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            EcommWatch Blog
+            EcommStone Blog
           </h1>
           <p className="text-xl md:text-2xl mb-8">
             Insights, Stories, and Horological Wonders
