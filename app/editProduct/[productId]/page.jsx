@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
-import { CldUploadButton } from "next-cloudinary";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -61,12 +60,20 @@ const EditProduct = ({ params }) => {
     }));
   };
 
-  const handleUpload = (result) => {
-    if (result.event === "success") {
-      const newUrl = result.info.secure_url;
+  const handleUpload = async (e) => {
+    const file = e.target.files[0];
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const response = await axios.post("/api/upload", formData);
+      const newUrl = response.data.filePath;
       setImageUrls((prevUrls) => [...prevUrls, newUrl]);
+    } catch (error) {
+      console.error("File upload error:", error);
     }
   };
+
   const handleRemoveImage = (e, urlToRemove) => {
     e.preventDefault();
     setImageUrls((prevUrls) => prevUrls.filter((url) => url !== urlToRemove));
@@ -76,8 +83,6 @@ const EditProduct = ({ params }) => {
     e.preventDefault();
     
     if (imageUrls.length > 0) {
-        
-        
       try {
         const productData = {
           ...product,
@@ -168,18 +173,7 @@ const EditProduct = ({ params }) => {
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Images
             </label>
-            <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
-              <div className="space-y-1 text-center">
-                <CldUploadButton
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-                  options={{ multiple: true }}
-                  uploadPreset={process.env.NEXT_PUBLIC_CLOUDINARY_PRESET_NAME}
-                  onSuccess={handleUpload}
-                >
-                  {imageUrls.length > 0 ? "Add More Images" : "Upload Images"}
-                </CldUploadButton>
-              </div>
-            </div>
+            <input type="file" onChange={handleUpload} />
             <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
               {imageUrls.map((url, index) => (
                 <div key={index} className="relative group">

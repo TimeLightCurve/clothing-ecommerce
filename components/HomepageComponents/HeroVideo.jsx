@@ -36,10 +36,10 @@ const WatchHero = () => {
         playsInline
         preload="auto"
         className="absolute z-0 w-full h-full object-cover"
-        poster="https://res.cloudinary.com/dvjs0xmcy/video/upload/v1722784110/herovideo_oekufj.jpg"
+        poster="/uploads/herovideo.jpg"
       >
         <source
-          src="https://res.cloudinary.com/dvjs0xmcy/video/upload/v1722784110/herovideo_oekufj.mp4"
+          src="/uploads/herovideo.mp4"
           type="video/mp4"
         />
         Your browser does not support the video tag.

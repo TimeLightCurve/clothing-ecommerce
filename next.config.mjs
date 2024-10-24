@@ -8,7 +8,7 @@ const __dirname = dirname(__filename);
 const nextConfig = {
   images: {
     domains: [
-      "res.cloudinary.com",
+      // "res.cloudinary.com",
       "lh3.googleusercontent.com",
       "upload.wikimedia.org",
       "cdn.pixabay.com",
@@ -18,8 +18,9 @@ const nextConfig = {
     serverComponentsExternalPackages: ["mongoose"],
   },
   env: {
-    NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: "YOUR CLOUD NAME",
-    NEXT_PUBLIC_CLOUDINARY_PRESET_NAME: "YOUR PRESET NAME",
+    // NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: "YOUR CLOUD NAME",
+    // NEXT_PUBLIC_CLOUDINARY_PRESET_NAME: "YOUR PRESET NAME",
+    LOCAL_STORAGE_PATH:"/uploads"
   },
   webpack: (config) => {
     config.resolve.alias["@"] = resolve(__dirname);
