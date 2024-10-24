@@ -1,8 +1,9 @@
-import React from "react";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { Button } from '@/components/ui/button'
+import Link from 'next/link'
 
-const NavbarLinks = ({ session, setProductOpen, setAdmin }) => {
+const NavbarLinks = ({ session, setProductOpen, setAdmin, setSeller }) => {
+  console.log('213213223213',session?.user?.seller)
+  
   return (
     <ul className="flex pt-2">
       <li className="px-2">
@@ -16,7 +17,7 @@ const NavbarLinks = ({ session, setProductOpen, setAdmin }) => {
         </Button>
       </li>
       <li className="px-2">
-        <Button >
+        <Button>
           <Link href="/blog">
             <span className="text-lg no-underline transition-all duration-300 hover:text-sky-400/90">
               Blog
@@ -42,6 +43,29 @@ const NavbarLinks = ({ session, setProductOpen, setAdmin }) => {
           </Link>
         </Button>
       </li>
+      {session?.user && !session?.user?.admin && !session?.user?.seller && (
+        <li className="px-2">
+          <Button>
+            <Link href="/register-seller">
+              <span className="text-lg no-underline transition-all duration-300 hover:text-sky-400/90">
+                Become a seller
+              </span>
+            </Link>
+          </Button>
+        </li>
+      )}
+      {session?.user?.seller && (
+        <li className="px-2">
+          <Button
+            onMouseEnter={() => setSeller(true)}
+            onClick={() => setSeller((prev) => !prev)}
+          >
+            <span className="text-lg no-underline transition-all duration-300 hover:text-emerald-600/90">
+              Seller Panel
+            </span>
+          </Button>
+        </li>
+      )}
       {session?.user?.admin && (
         <li className="px-2">
           <Button
@@ -55,7 +79,7 @@ const NavbarLinks = ({ session, setProductOpen, setAdmin }) => {
         </li>
       )}
     </ul>
-  );
-};
+  )
+}
 
-export default NavbarLinks;
+export default NavbarLinks

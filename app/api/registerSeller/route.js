@@ -38,7 +38,6 @@ export async function POST(request) {
     const body = await request.json()
     const { user, name, email, city, postalCode, streetAddress, country, storeName, ibanNumber } =
       body
-      
     console.log('idddddddddddd', user)
 
     const newSeller = await Seller.create({
