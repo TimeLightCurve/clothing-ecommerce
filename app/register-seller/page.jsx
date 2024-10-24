@@ -1,13 +1,13 @@
 'use client'
-import { Mail, Lock, User, AlertCircle, Eye, EyeOff } from 'lucide-react'
-import Image from 'next/image'
-import { useRouter } from 'next/navigation'
-import React, { useEffect, useState } from 'react'
-import { signIn, useSession } from 'next-auth/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { motion } from 'framer-motion'
 import axios from 'axios'
+import { motion } from 'framer-motion'
+import { AlertCircle, LandPlot, Mail, MapPin, Milestone, User, MapPinHouse, Store, CreditCard } from 'lucide-react'
+import { useSession } from 'next-auth/react'
+import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 
 const AnimatedBackground = () => {
   return (
@@ -73,11 +73,13 @@ const RegisterSeller = () => {
   const [user, setUser] = useState({
     name: '',
     email: '',
-    password: '',
-    confirmPassword: '',
+    city: '',
+    postalCode: '',
+    streetAddress: '',
+    country: '',
+    storeName: '',
+    ibanNumber: '',
   })
-  const [showPassword, setShowPassword] = useState(false)
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
   //handle the input changes aka when a user is typing something
   const handleInputChange = (event) => {
@@ -92,7 +94,7 @@ const RegisterSeller = () => {
     setError('')
 
     try {
-      if (!user.name || !user.email || !user.password || !user.confirmPassword) {
+      if (!user.name || !user.email) {
         setError('Please fill in all the fields!')
         return
       }
@@ -104,33 +106,21 @@ const RegisterSeller = () => {
         return
       }
 
-      if (user.password !== user.confirmPassword) {
-        setError('Please provide matching passwords')
-      }
-
       //register the user
 
       const res = await axios.post('/api/register', {
         name: user.name,
         email: user.email,
-        password: user.password,
       })
 
       if (res.status === 200 || res.status === 201) {
-        console.log('User registered successfully!')
+        console.log('Seller registered successfully!')
 
-        //sign in the user
-        const signInResult = await signIn('credentials', {
-          email: user.email,
-          password: user.password,
-          redirect: false,
-        })
-
-        if (signInResult.error) {
-          setError('Error signing in')
-        } else {
-          router.push('/dashboard')
-        }
+        // if (signInResult.error) {
+        //   setError('Error signing in')
+        // } else {
+        //   router.push('/dashboard')
+        // }
       }
     } catch (error) {
       console.log(error)
@@ -140,11 +130,11 @@ const RegisterSeller = () => {
     }
   }
 
-//   useEffect(() => {
-//     if (status === 'authenticated' && session?.user) {
-//       router.push('/')
-//     }
-//   }, [status, session, router])
+  //   useEffect(() => {
+  //     if (status === 'authenticated' && session?.user) {
+  //       router.push('/')
+  //     }
+  //   }, [status, session, router])
 
   return (
     <div className="flex justify-center items-center min-h-screen overflow-hidden bg-blue-100 relative">
@@ -183,7 +173,7 @@ const RegisterSeller = () => {
                 type="text"
                 name="name"
                 id="name"
-                placeholder="John Doe"
+                placeholder={session?.user?.name || 'John Doe'}
                 value={user.name}
                 onChange={handleInputChange}
                 className="pl-10 w-full"
@@ -208,7 +198,7 @@ const RegisterSeller = () => {
                 type="email"
                 name="email"
                 id="email"
-                placeholder="you@example.com"
+                placeholder={session?.user?.email || 'you@example.com'}
                 value={user.email}
                 onChange={handleInputChange}
                 className="pl-10 w-full"
@@ -221,67 +211,150 @@ const RegisterSeller = () => {
             </div>
           </div>
 
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              Password
-            </label>
-            <div className="relative">
-              <Input
-                type={showPassword ? 'text' : 'password'}
-                name="password"
-                id="password"
-                placeholder="••••••••"
-                value={user.password}
-                onChange={handleInputChange}
-                className="pl-10 pr-10 w-full"
-                required
-              />
-              <Lock
-                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-                size={18}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+          <div className=" grid grid-cols-2 gap-2">
+            <div className=" col-span-1">
+              <label
+                htmlFor="city"
+                className="block text-sm font-medium text-gray-700 mb-1"
               >
-                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
+                City
+              </label>
+              <div className="relative">
+                <Input
+                  type="text"
+                  name="city"
+                  id="city"
+                  placeholder="Los Angeles"
+                  value={user.city}
+                  onChange={handleInputChange}
+                  className="pl-10 pr-10 w-full"
+                  required
+                />
+                <MapPin
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  size={18}
+                />
+              </div>
             </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="confirmPassword"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              Confirm Password
-            </label>
-            <div className="relative">
-              <Input
-                type={showConfirmPassword ? 'text' : 'password'}
-                name="confirmPassword"
-                id="confirmPassword"
-                placeholder="••••••••"
-                value={user.confirmPassword}
-                onChange={handleInputChange}
-                className="pl-10 pr-10 w-full"
-                required
-              />
-              <Lock
-                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-                size={18}
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+            <div className=" col-span-1">
+              <label
+                htmlFor="postalCode"
+                className="block text-sm font-medium text-gray-700 mb-1"
               >
-                {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
+                Postal Code
+              </label>
+              <div className="relative">
+                <Input
+                  type="text"
+                  name="postalCode"
+                  id="postalCode"
+                  placeholder=""
+                  value={user.postalCode}
+                  onChange={handleInputChange}
+                  className="pl-10 pr-10 w-full"
+                  required
+                />
+                <Milestone
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  size={18}
+                />
+              </div>
+            </div>
+            <div className=" col-span-1">
+              <label
+                htmlFor="streetAddress"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
+                Street Address
+              </label>
+              <div className="relative">
+                <Input
+                  type="text"
+                  name="streetAddress"
+                  id="streetAddress"
+                  placeholder=""
+                  value={user.streetAddress}
+                  onChange={handleInputChange}
+                  className="pl-10 pr-10 w-full"
+                  required
+                />
+                <MapPinHouse
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  size={18}
+                />
+              </div>
+            </div>
+            <div className=" col-span-1">
+              <label
+                htmlFor="country"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
+                Country
+              </label>
+              <div className="relative">
+                <Input
+                  type="text"
+                  name="country"
+                  id="country"
+                  placeholder=""
+                  value={user.country}
+                  onChange={handleInputChange}
+                  className="pl-10 pr-10 w-full"
+                  required
+                />
+                <LandPlot
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  size={18}
+                />
+              </div>
+            </div>
+            <div className=" col-span-1">
+              <label
+                htmlFor="storeName"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
+                Store Name
+              </label>
+              <div className="relative">
+                <Input
+                  type="text"
+                  name="storeName"
+                  id="storeName"
+                  placeholder=""
+                  value={user.storeName}
+                  onChange={handleInputChange}
+                  className="pl-10 pr-10 w-full"
+                  required
+                />
+                <Store
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  size={18}
+                />
+              </div>
+            </div>
+            <div className=" col-span-1">
+              <label
+                htmlFor="ibanNumber"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
+                IBAN number
+              </label>
+              <div className="relative">
+                <Input
+                  type="text"
+                  name="ibanNumber"
+                  id="ibanNumber"
+                  placeholder=""
+                  value={user.ibanNumber}
+                  onChange={handleInputChange}
+                  className="pl-10 pr-10 w-full"
+                  required
+                />
+                <CreditCard
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                  size={18}
+                />
+              </div>
             </div>
           </div>
 
@@ -305,7 +378,7 @@ const RegisterSeller = () => {
             className="w-full bg-indigo-600 hover:bg-indigo-700 text-white"
             disabled={loading}
           >
-            {loading ? 'Creating Account...' : 'Sign Up'}
+            {loading ? 'Please Wait...' : 'Become a Seller'}
           </Button>
         </form>
       </motion.div>
