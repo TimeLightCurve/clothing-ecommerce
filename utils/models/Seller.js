@@ -2,6 +2,10 @@ import mongoose from 'mongoose'
 
 const sellerSchema = new mongoose.Schema(
   {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+    },
     name: {
       type: String,
       required: [true, "Please provide the billing's full name"],
@@ -44,10 +48,6 @@ const sellerSchema = new mongoose.Schema(
     updatedAt: {
       type: Date,
       default: Date.now,
-    },
-    user: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
     },
     createdAt: {
       type: Date,

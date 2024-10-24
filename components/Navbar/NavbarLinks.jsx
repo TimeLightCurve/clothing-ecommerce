@@ -2,6 +2,8 @@ import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 
 const NavbarLinks = ({ session, setProductOpen, setAdmin, setSeller }) => {
+  console.log('213213223213',session?.user?.seller)
+  
   return (
     <ul className="flex pt-2">
       <li className="px-2">

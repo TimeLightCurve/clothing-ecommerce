@@ -35,18 +35,10 @@ export async function PUT(req) {
 export async function POST(request) {
   try {
     await connect()
+    const body = await request.json()
     const { user, name, email, city, postalCode, streetAddress, country, storeName, ibanNumber } =
-      await request.json()
-    const currentUser = await User.findOne({ email })
-
-    if (!currentUser) {
-      return NextResponse.json(
-        {
-          error: 'User not found',
-        },
-        { status: 400 }
-      )
-    }
+      body
+    console.log('idddddddddddd', user)
 
     const newSeller = await Seller.create({
       user,
@@ -59,6 +51,8 @@ export async function POST(request) {
       storeName,
       ibanNumber,
     })
+
+    console.log('new seller created', newSeller)
 
     const saveSeller = await newSeller.save()
 

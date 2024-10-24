@@ -81,6 +81,8 @@ const RegisterSeller = () => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const id = session?.user?._id
+  console.log('id', id)
+
   const [seller, setSeller] = useState({
     user: id,
     name: '',
@@ -125,7 +127,7 @@ const RegisterSeller = () => {
       })
 
       const postRes = await axios.post('/api/registerSeller', {
-        user: seller.user,
+        user: id,
         name: seller.name,
         email: seller.email,
         city: seller.city,
@@ -140,7 +142,7 @@ const RegisterSeller = () => {
         (putRes.status === 200 && postRes.status === 200) ||
         (putRes.status === 201 && postRes.status === 201)
       ) {
-        console.log('Seller registered successfully!')
+        router.push('/')
 
         // if (signInResult.error) {
         //   setError('Error signing in')
