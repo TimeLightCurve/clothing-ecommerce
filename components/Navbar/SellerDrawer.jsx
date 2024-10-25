@@ -26,6 +26,8 @@ const SellerDrawer = ({ seller, category, setCategory }) => {
                       href={
                         cat === 'Create Product'
                           ? '/create'
+                          : cat === 'Orders'
+                          ? '/seller-orders'
                           : `/${cat.toLowerCase().replace(' ', '')}`
                       }
                       className="pl-2 text-lg"

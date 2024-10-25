@@ -1,5 +1,4 @@
 import dbConnect from '@/utils/config/dbConnection'
-import { Product } from '@/utils/models/Product'
 import { Seller } from '@/utils/models/Seller'
 import SellerOrder from '@/utils/models/SellerOrder'
 import { NextResponse } from 'next/server'
@@ -25,23 +24,30 @@ export async function GET(req) {
   const skip = (page - 1) * limit
 
   try {
-    const sellerId = await Seller.findOne({ user })
-    if(!sellerId){
-         return NextResponse.json(
-           {
-             error: 'Failed to get seller, seller is required',
-           },
-           { status: 400 }
-         )
+    const sellerDoc = await Seller.findOne({ user })
+    console.log('sellerDoc', sellerDoc)
+
+    if (!sellerDoc) {
+      return NextResponse.json(
+        {
+          error: 'Failed to get sellerDoc, sellerDoc is required',
+        },
+        { status: 400 }
+      )
     }
-    const sellerOrders = await SellerOrder.find({ sellerId })
-      .populate('seller')
+    const sellerOrders = await SellerOrder.find({ sellerId: sellerDoc._id })
+      .populate('sellerDoc')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)
 
-    const totalOrders = await SellerOrder.countDocuments({ sellerId })
-    const hasMore = totalOrders > skip + orders.length
+    console.log('sellerOrders', sellerOrders)
+
+    const totalOrders = await SellerOrder.countDocuments({ sellerId: sellerDoc._id })
+
+    console.log('totalOrders', totalOrders)
+
+    const hasMore = totalOrders > skip + sellerOrders.length
 
     return NextResponse.json({
       sellerOrders,

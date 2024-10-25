@@ -14,6 +14,9 @@ export async function GET(req) {
 
   const user = searchParams.get('user')
 
+  if (!user) {
+    return NextResponse.json({ message: 'User not found' }, { status: 404 })
+  }
   try {
     const foundProducts = await Product.find({ user })
       .populate('user')
