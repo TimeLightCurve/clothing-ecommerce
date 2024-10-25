@@ -37,8 +37,6 @@ const Navbar = () => {
     setIsOpen(!isOpen)
   }
 
-  console.log(session?.user)
-
   const setProductModile1 = () => {
     setProductModile(!productModile)
   }

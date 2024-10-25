@@ -1,86 +1,87 @@
-"use client";
-import React, { useState } from "react";
-import { useSession } from "next-auth/react";
-import axios from "axios";
-import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import Image from "next/image";
-
+'use client'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import axios from 'axios'
+import { CircleX } from 'lucide-react'
+import { useSession } from 'next-auth/react'
+import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 
 const Create = () => {
-  const {data: session} = useSession();
-  const router = useRouter();
-  const id = session?.user?._id;
+  const { data: session } = useSession()
+  const router = useRouter()
+  const id = session?.user?._id
 
-  const [imageUrls, setImageUrls] = useState([]);
+  const [imageUrls, setImageUrls] = useState([])
+  const [selectedCategory, setSelectedCategory] = useState('')
+  const [selectedMaterial, setSelectedMaterial] = useState(false)
 
   const [product, setProduct] = useState({
     user: id,
-    name: "Seiko Mod",
+    name: 'Seiko Mod',
     description:
       "A Seiko mod stone is a customized timepiece that combines the reliable craftsmanship of Seiko with unique, personalized modifications. These modifications can range from simple changes, like swapping out the bezel or the dial, to more complex overhauls involving the movement and case design. Enthusiasts often modify Seiko stones to create unique aesthetics that reflect their personal style, drawing inspiration from high-end luxury models, vintage designs, or completely original concepts. The modular nature of Seiko stones, particularly the SKX and 5 series, makes them ideal canvases for such creative endeavors.The allure of Seiko mod stones lies in the blend of practicality and individuality. These customizations not only enhance the stone's appearance but can also improve its functionality and durability. For instance, modders might upgrade the crystal to sapphire for better scratch resistance or replace the stock hands with luminescent ones for improved visibility. The result is a timepiece that maintains Seiko's renowned reliability and precision while standing out as a one-of-a-kind accessory. Whether you're an experienced stone enthusiast or new to the hobby, a Seiko mod stone offers a unique opportunity to own a personalized piece of horological art.",
-    condition: "Brand New",
-    bracelet: "Oyster Bracelet",
-    brand: "Rolex",
-    material: "Stainless Steel",
+    condition: 'Brand New',
+    category: 'Rolex',
+    material: 'Stainless Steel',
     images: [],
     price: 12500,
     originalPrice: 15000,
-    movement: "Seiko NH35a Date Automatik Movement",
-    thickness: "12mm",
-    glass: "Saphire Glass - Scratch Proof",
-    luminova: "Yes",
-    casematerial: "316L Stainless Steel",
-    crown: "Screwed Down",
-    bandsize: "14.5cm to 22cm (Adjustable)",
-    lugs: "20mm",
-    water: "5 ATM",
-  });
+    movement: 'Seiko NH35a Date Automatik Movement',
+    thickness: '12mm',
+    glass: 'Saphire Glass - Scratch Proof',
+    luminova: 'Yes',
+    casematerial: '316L Stainless Steel',
+    crown: 'Screwed Down',
+    bandsize: '14.5cm to 22cm (Adjustable)',
+    lugs: '20mm',
+    water: '5 ATM',
+  })
 
-  const handleChange = (e)=> {
-    const {name, value}= e.target;
-    setProduct((prevState)=> ({
-        ...prevState, [name]: value
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setProduct((prevState) => ({
+      ...prevState,
+      [name]: value,
     }))
-
-  };
+  }
 
   const handleUpload = async (e) => {
-    const file = e.target.files[0];
-    const formData = new FormData();
-    formData.append("file", file);
+    const file = e.target.files[0]
+    const formData = new FormData()
+    formData.append('file', file)
 
     try {
-      const response = await axios.post("/api/upload", formData);
-      const newUrl = response.data.filePath;
-      setImageUrls((prevUrls) => [...prevUrls, newUrl]);
+      const response = await axios.post('/api/upload', formData)
+      const newUrl = response.data.filePath
+      setImageUrls((prevUrls) => [...prevUrls, newUrl])
     } catch (error) {
-      console.error("File upload error:", error);
+      console.error('File upload error:', error)
     }
-  };
-
-  const handleRemoveImage = (e, urlToRemove)=> {
-    e.preventDefault();
-    setImageUrls((prevUrls)=> prevUrls.filter((url)=> url !== urlToRemove));
   }
-  
-  const handleSubmit = async (e)=> {
-    e.preventDefault();
-      if(imageUrls.length > 0){
-        try {
-            const productData = {
-                ...product, images: imageUrls
-            };
-            const productRes = await axios.post("/api/products", productData);
-            if(productRes.status === 200 || productRes.status === 201){
-                router.push("/")
-            }
-        } catch (error) {
-            console.log(error);
-            
+
+  const handleRemoveImage = (e, urlToRemove) => {
+    e.preventDefault()
+    setImageUrls((prevUrls) => prevUrls.filter((url) => url !== urlToRemove))
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (imageUrls.length > 0) {
+      try {
+        const productData = {
+          ...product,
+          images: imageUrls,
         }
+        const productRes = await axios.post('/api/products', productData)
+        if (productRes.status === 200 || productRes.status === 201) {
+          router.push('/')
+        }
+      } catch (error) {
+        console.log(error)
+      }
     }
   }
 
@@ -88,16 +89,15 @@ const Create = () => {
     <div className="min-h-screen bg-gradient-to-b from-blue-100 to-white py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
         <div className="bg-blue-600 py-6">
-          <h1 className="text-center text-white text-3xl font-extrabold">
-            Submit a Product
-          </h1>
+          <h1 className="text-center text-white text-3xl font-extrabold">Submit a Product</h1>
         </div>
-        <form onSubmit={handleSubmit} className="px-8 py-10 space-y-8">
+        <form
+          onSubmit={handleSubmit}
+          className="px-8 py-10 space-y-8"
+        >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Product Name
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Product Name</label>
               <Input
                 type="text"
                 name="name"
@@ -110,38 +110,66 @@ const Create = () => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Brand
-              </label>
-              <select
-                name="brand"
-                id="brand"
-                value={product.brand}
-                onChange={handleChange}
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
-                required
-              >
-                <option value="">Select a brand</option>
-                <option value="Rolex">Rolex</option>
-                <option value="Patek Philipe">Patek Philippe</option>
-                <option value="Audemars Piguet">Audemars Piguet</option>
-                <option value="Richard Mille">Richard Mille</option>
-                <option value="Omega">Omega</option>
-                <option value="IWC">IWC</option>
-                <option value="Cartier">Cartier</option>
-                <option value="Tudor">Tudor</option>
-              </select>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
+
+              {selectedCategory === 'AddNew' ? (
+                <div className=" flex flex-row gap-2 w-full items-center">
+                  <Input
+                    type="text"
+                    name="category"
+                    id="category"
+                    value={product.category}
+                    onChange={handleChange}
+                    placeholder="Enter category name"
+                    className="w-full"
+                    required
+                  />
+                  <CircleX
+                    className="text-gray-500"
+                    onClick={() => {
+                      setSelectedCategory('')
+                    }}
+                  />
+                </div>
+              ) : (
+                <select
+                  name="category"
+                  id="category"
+                  value={product.category}
+                  onChange={(e) => {
+                    setSelectedCategory(e.target.value)
+                    handleChange(e)
+                  }}
+                  className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
+                  required
+                >
+                  <option value="">Select a category</option>
+                  <option value="AddNew">Add a new category</option>
+                  <option value="Rolex">Rolex</option>
+                  <option value="Patek Philipe">Patek Philippe</option>
+                  <option value="Audemars Piguet">Audemars Piguet</option>
+                  <option value="Richard Mille">Richard Mille</option>
+                  <option value="Omega">Omega</option>
+                  <option value="IWC">IWC</option>
+                  <option value="Cartier">Cartier</option>
+                  <option value="Tudor">Tudor</option>
+                </select>
+              )}
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Images
-            </label>
-            <input type="file" onChange={handleUpload} />
+            <label className="block text-sm font-medium text-gray-700 mb-1">Images</label>
+            <input
+              type="file"
+              onChange={handleUpload}
+            />
             <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
               {imageUrls.map((url, index) => (
-                <div key={index} className="relative group">
+                <div
+                  key={index}
+                  className="relative group"
+                >
                   <Image
                     height={500}
                     width={500}
@@ -171,28 +199,50 @@ const Create = () => {
               ))}
             </div>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Material
-              </label>
-              <select
-                name="material"
-                id="material"
-                value={product.material}
-                onChange={handleChange}
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
-                required
-              >
-                <option value="">Select material</option>
-                <option value="Stainless Steel">Stainless Steel</option>
-                <option value="Gold">Gold</option>
-                <option value="Rose Gold">Rose Gold</option>
-                <option value="Two Tone">Two Tone</option>
-              </select>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Material</label>
+              {selectedMaterial === 'AddNew' ? (
+                <div className=" flex flex-row gap-2 w-full items-center">
+                  <Input
+                    type="text"
+                    name="material"
+                    id="material"
+                    value={product.material}
+                    onChange={handleChange}
+                    placeholder="Enter material name"
+                    className="w-full"
+                    required
+                  />
+                  <CircleX
+                    className="text-gray-500"
+                    onClick={() => {
+                      setSelectedMaterial('')
+                    }}
+                  />
+                </div>
+              ) : (
+                <select
+                  name="material"
+                  id="material"
+                  value={product.material}
+                  onChange={(e) => {
+                    setSelectedMaterial(e.target.value)
+                    handleChange(e)
+                  }}
+                  className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
+                  required
+                >
+                  <option value="">Select material</option>
+                  <option value="AddNew">Add a new material</option>
+                  <option value="Stainless Steel">Stainless Steel</option>
+                  <option value="Gold">Gold</option>
+                  <option value="Rose Gold">Rose Gold</option>
+                  <option value="Two Tone">Two Tone</option>
+                </select>
+              )}
             </div>
-            <div>
+            {/* <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Bracelet Style
               </label>
@@ -214,7 +264,7 @@ const Create = () => {
                   Iconic Brand Bracelet
                 </option>
               </select>
-            </div>
+            </div> */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Stone Condition
@@ -234,12 +284,9 @@ const Create = () => {
               </select>
             </div>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Movement
-              </label>
+            {/* <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Movement</label>
               <select
                 name="movement"
                 id="movement"
@@ -249,18 +296,10 @@ const Create = () => {
                 required
               >
                 <option value="">Select movement</option>
-                <option value="Rolex 3235 Automatik Movement">
-                  Rolex 3235 Automatik Movement
-                </option>
-                <option value="Rolex 3225 Automatik Movement">
-                  Rolex 3225 Automatik Movement
-                </option>
-                <option value="Rolex 3245 Automatik Movement">
-                  Rolex 3245 Automatik Movement
-                </option>
-                <option value="Rolex 3265 Automatik Movement">
-                  Rolex 3265 Automatik Movement
-                </option>
+                <option value="Rolex 3235 Automatik Movement">Rolex 3235 Automatik Movement</option>
+                <option value="Rolex 3225 Automatik Movement">Rolex 3225 Automatik Movement</option>
+                <option value="Rolex 3245 Automatik Movement">Rolex 3245 Automatik Movement</option>
+                <option value="Rolex 3265 Automatik Movement">Rolex 3265 Automatik Movement</option>
                 <option value="Patek Philipe 5711 Automatik Movement">
                   Patek Philipe 5711 Automatik Movement
                 </option>
@@ -273,31 +312,38 @@ const Create = () => {
                 <option value="Audemars Piguet 414221 Automatik Movement">
                   Audemars Piguet 414221 Automatik Movement
                 </option>
-            
               </select>
-            </div>
+            </div> */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Thickness
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Weight</label>
               <Input
                 type="text"
-                name="thickness"
-                id="thickness"
-                value={product.thickness}
+                name="weight"
+                id="weight"
+                value={product.weight}
                 onChange={handleChange}
-                placeholder="e.g., 12mm"
+                placeholder="e.g., 10g "
+                className="w-full"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Size</label>
+              <Input
+                type="text"
+                name="size"
+                id="size"
+                value={product.size}
+                onChange={handleChange}
+                placeholder="e.g., 12mm x 12 mm"
                 className="w-full"
                 required
               />
             </div>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Glass
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Glass</label>
               <Input
                 type="text"
                 name="glass"
@@ -309,110 +355,7 @@ const Create = () => {
                 required
               />
             </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Luminova
-              </label>
-              <Input
-                type="text"
-                name="luminova"
-                id="luminova"
-                value={product.luminova}
-                onChange={handleChange}
-                placeholder="e.g., Yes"
-                className="w-full"
-                required
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Case Material
-              </label>
-              <select
-                name="casematerial"
-                id="casematerial"
-                value={product.casematerial}
-                onChange={handleChange}
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
-                required
-              >
-                <option value="">Select case material</option>
-                <option value="316L Stainless Steel">
-                  316L Stainless Steel
-                </option>
-                <option value="904L Stainless Steel">
-                  904L Stainless Steel
-                </option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Crown
-              </label>
-              <Input
-                type="text"
-                name="crown"
-                id="crown"
-                value={product.crown}
-                onChange={handleChange}
-                placeholder="e.g., Screwed"
-                className="w-full"
-                required
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Band Size
-              </label>
-              <Input
-                type="text"
-                name="bandsize"
-                id="bandsize"
-                value={product.bandsize}
-                onChange={handleChange}
-                placeholder="e.g., 14.5cm to 22cm (Adjustable)"
-                className="w-full"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Lugs
-              </label>
-              <Input
-                type="text"
-                name="lugs"
-                id="lugs"
-                value={product.lugs}
-                onChange={handleChange}
-                placeholder="e.g., 20mm"
-                className="w-full"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Water Resistance
-              </label>
-              <Input
-                type="text"
-                name="water"
-                id="water"
-                value={product.water}
-                onChange={handleChange}
-                placeholder="e.g., 3 ATM"
-                className="w-full"
-                required
-              />
-            </div>
-          </div>
-
+          </div> */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Description of the Product
@@ -423,17 +366,14 @@ const Create = () => {
               value={product.description}
               onChange={handleChange}
               rows={4}
-              className="shadow-sm focus:ring-blue-500 focus:border-blue-500 mt-1 block w-full sm:text-sm border-gray-300 rounded-md"
+              className="shadow-sm focus:ring-blue-500 focus:border-blue-500 mt-1 block w-full h-80 sm:text-sm border-gray-300 rounded-md"
               placeholder="Detailed product description"
               required
             />
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Original Price
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Original Price</label>
               <Input
                 type="number"
                 name="originalPrice"
@@ -446,9 +386,7 @@ const Create = () => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Sale Price
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Sale Price</label>
               <Input
                 type="number"
                 name="price"
@@ -461,7 +399,6 @@ const Create = () => {
               />
             </div>
           </div>
-
           <div className="flex justify-end">
             <Button
               variant="myButton"
@@ -474,7 +411,7 @@ const Create = () => {
         </form>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Create;
+export default Create
