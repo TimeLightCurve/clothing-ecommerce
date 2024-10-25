@@ -45,20 +45,16 @@ export async function PUT(req) {
   try {
     const foundSeller = await Seller.findOneAndUpdate(
       { user },
-      { products: [...products, newProduct] },
+      { $push: { products: newProduct } },
       { new: true, runValidators: true }
     )
-    if (!updatedUser) {
+    if (!foundSeller) {
       return NextResponse.json({ message: 'User not found' }, { status: 404 })
     }
 
     return NextResponse.json({
-      message: 'Seller registered successfully',
-      user: {
-        admin: updatedUser.admin,
-        seller: updatedUser.seller,
-        profileImage: updatedUser.profileImage,
-      },
+      message: 'Seller updated successfully',
+      seller: foundSeller,
     })
   } catch (error) {
     console.error('Error updating user:', error)

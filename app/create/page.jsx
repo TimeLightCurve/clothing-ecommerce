@@ -14,7 +14,7 @@ const Create = () => {
   const router = useRouter()
   const id = session?.user?._id
 
-  const [imageUrls, setImageUrls] = useState([])
+  const [imageUrls, setImageUrls] = useState([{}])
   const [selectedCategory, setSelectedCategory] = useState('')
   const [selectedMaterial, setSelectedMaterial] = useState(false)
 
@@ -54,7 +54,6 @@ const Create = () => {
       console.error('File upload error:', error)
     }
   }
-
   const handleRemoveImage = (e, urlToRemove) => {
     e.preventDefault()
     setImageUrls((prevUrls) => prevUrls.filter((url) => url !== urlToRemove))
@@ -62,16 +61,29 @@ const Create = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (!id) {
+      console.error('User ID is undefined')
+      return
+    }
+
     if (imageUrls.length > 0) {
       try {
         const productData = {
           ...product,
           images: imageUrls,
+          user: id,
         }
+
         const productRes = await axios.post('/api/products', productData)
+
+        const createdProduct = productRes.data.savedProduct
+        const newProduct = {
+          product: createdProduct._id,
+          price: createdProduct.price,
+        }
         const sellerRes = await axios.put('/api/products/seller', {
           user: id,
-          newProduct: productData,
+          newProduct,
         })
         if (
           (productRes.status === 200 && sellerRes.status === 200) ||

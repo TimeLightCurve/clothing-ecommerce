@@ -1,18 +1,13 @@
-import { fileURLToPath } from "url";
-import { dirname, resolve } from "path";
+import { dirname, resolve } from 'path'
+import { fileURLToPath } from 'url'
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = dirname(__filename)
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: [
-      // "res.cloudinary.com",
-      'lh3.googleusercontent.com',
-      'upload.wikimedia.org',
-      'cdn.pixabay.com',
-    ],
+    domains: ['localhost', 'lh3.googleusercontent.com', 'upload.wikimedia.org', 'cdn.pixabay.com'],
   },
   experimental: {
     serverComponentsExternalPackages: ['mongoose'],
@@ -50,4 +45,4 @@ const nextConfig = {
   },
 }
 
-export default nextConfig;
+export default nextConfig
