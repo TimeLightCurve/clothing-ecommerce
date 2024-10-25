@@ -31,16 +31,9 @@ export async function POST(req, res) {
     price,
     condition,
     user,
-    movement,
-    thickness,
-    glass,
-    luminova,
-    casematerial,
-    crown,
-    bandsize,
-    lugs,
-    water,
-  } = body;
+    size,
+    weight,
+  } = body
 
   const newProduct = await Product.create({
     name,
@@ -52,15 +45,8 @@ export async function POST(req, res) {
     price,
     condition,
     user,
-    movement,
-    thickness,
-    glass,
-    luminova,
-    casematerial,
-    crown,
-    bandsize,
-    lugs,
-    water,
+    size,
+    weight,
   });
 
   console.log("new product created: ", newProduct);

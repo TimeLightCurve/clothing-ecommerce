@@ -99,7 +99,7 @@ const EditProduct = ({ params }) => {
           router.push("/products");
         }
       } catch (error) {
-        toast.error("Product cloudnt be updated");
+        toast.error("Product couldnt be updated");
         console.log(error);
       }
     }
@@ -113,7 +113,7 @@ const EditProduct = ({ params }) => {
         router.push("/products");
       }
     } catch (error) {
-      toast.error("Product cloudnt be deleted");
+      toast.error("Product couldnt be deleted");
       console.log(error);
     }
   };

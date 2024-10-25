@@ -29,15 +29,8 @@ const Create = () => {
     images: [],
     price: 12500,
     originalPrice: 15000,
-    movement: 'Seiko NH35a Date Automatik Movement',
-    thickness: '12mm',
-    glass: 'Saphire Glass - Scratch Proof',
-    luminova: 'Yes',
-    casematerial: '316L Stainless Steel',
-    crown: 'Screwed Down',
-    bandsize: '14.5cm to 22cm (Adjustable)',
-    lugs: '20mm',
-    water: '5 ATM',
+    size: '12mm x 12mm',
+    weight: '12g',
   })
 
   const handleChange = (e) => {
@@ -76,7 +69,14 @@ const Create = () => {
           images: imageUrls,
         }
         const productRes = await axios.post('/api/products', productData)
-        if (productRes.status === 200 || productRes.status === 201) {
+        const sellerRes = await axios.put('/api/products/seller', {
+          user: id,
+          newProduct: productData,
+        })
+        if (
+          (productRes.status === 200 && sellerRes.status === 200) ||
+          (productRes.status === 201 && sellerRes.status === 201)
+        ) {
           router.push('/')
         }
       } catch (error) {
@@ -162,7 +162,9 @@ const Create = () => {
             <label className="block text-sm font-medium text-gray-700 mb-1">Images</label>
             <input
               type="file"
-              onChange={handleUpload}
+              onChange={(e) => {
+                handleUpload(e)
+              }}
             />
             <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
               {imageUrls.map((url, index) => (
@@ -242,29 +244,6 @@ const Create = () => {
                 </select>
               )}
             </div>
-            {/* <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Bracelet Style
-              </label>
-              <select
-                name="bracelet"
-                id="bracelet"
-                value={product.bracelet}
-                onChange={handleChange}
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
-                required
-              >
-                <option value="">Select bracelet style</option>
-                <option value="Oyster Bracelet">Oyster Bracelet</option>
-                <option value="Jubilee Bracelet">Jubilee Bracelet</option>
-                <option value="Presidential Bracelet">
-                  Presidential Bracelet
-                </option>
-                <option value="Iconic Brand Bracelet">
-                  Iconic Brand Bracelet
-                </option>
-              </select>
-            </div> */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Stone Condition
@@ -285,35 +264,6 @@ const Create = () => {
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Movement</label>
-              <select
-                name="movement"
-                id="movement"
-                value={product.movement}
-                onChange={handleChange}
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
-                required
-              >
-                <option value="">Select movement</option>
-                <option value="Rolex 3235 Automatik Movement">Rolex 3235 Automatik Movement</option>
-                <option value="Rolex 3225 Automatik Movement">Rolex 3225 Automatik Movement</option>
-                <option value="Rolex 3245 Automatik Movement">Rolex 3245 Automatik Movement</option>
-                <option value="Rolex 3265 Automatik Movement">Rolex 3265 Automatik Movement</option>
-                <option value="Patek Philipe 5711 Automatik Movement">
-                  Patek Philipe 5711 Automatik Movement
-                </option>
-                <option value="Patek Philipe 5712G Automatik Movement">
-                  Patek Philipe 5712G Automatik Movement
-                </option>
-                <option value="Audemars Piguet 412513 Automatik Movement">
-                  Audemars Piguet 412513 Automatik Movement
-                </option>
-                <option value="Audemars Piguet 414221 Automatik Movement">
-                  Audemars Piguet 414221 Automatik Movement
-                </option>
-              </select>
-            </div> */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Weight</label>
               <Input

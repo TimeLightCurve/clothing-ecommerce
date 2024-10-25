@@ -48,10 +48,6 @@ const productSchema = new mongoose.Schema(
       type: String,
       default: '12g',
     },
-    glass: {
-      type: String,
-      default: 'Saphire Glass',
-    },
   },
   { timestamps: true }
 )

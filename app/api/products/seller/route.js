@@ -1,5 +1,6 @@
 import connect from '@/utils/config/dbConnection'
 import { Product } from '@/utils/models/Product'
+import { Seller } from '@/utils/models/Seller'
 import { NextResponse } from 'next/server'
 
 export async function GET(req) {
@@ -30,12 +31,37 @@ export async function GET(req) {
         totalPages: Math.ceil(totalProducts / limit),
       })
     } else {
-      return new NextResponse(
-        { error: 'there is no item from this seller' },
-        { status: 404 }
-      )
+      return new NextResponse({ error: 'there is no item from this seller' }, { status: 404 })
     }
   } catch (error) {
     return new NextResponse({ error: 'error fetching seller products' }, { status: 500 })
+  }
+}
+
+export async function PUT(req) {
+  await connect()
+
+  const { user, newProduct } = await req.json()
+  try {
+    const foundSeller = await Seller.findOneAndUpdate(
+      { user },
+      { products: [...products, newProduct] },
+      { new: true, runValidators: true }
+    )
+    if (!updatedUser) {
+      return NextResponse.json({ message: 'User not found' }, { status: 404 })
+    }
+
+    return NextResponse.json({
+      message: 'Seller registered successfully',
+      user: {
+        admin: updatedUser.admin,
+        seller: updatedUser.seller,
+        profileImage: updatedUser.profileImage,
+      },
+    })
+  } catch (error) {
+    console.error('Error updating user:', error)
+    return NextResponse.json({ message: 'Error updating user' }, { status: 500 })
   }
 }
