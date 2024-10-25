@@ -12,11 +12,11 @@ const orderSchema = new mongoose.Schema(
     },
     city: {
       type: String,
-      required: [true, "Please provide the city"],
+      required: [true, 'Please provide the city'],
     },
     postalCode: {
       type: String,
-      required: [true, "Please provide the postal code"],
+      required: [true, 'Please provide the postal code'],
     },
     streetAddress: {
       // Changed from streetAdress to streetAddress
@@ -25,7 +25,7 @@ const orderSchema = new mongoose.Schema(
     },
     country: {
       type: String,
-      required: [true, "Please provide the country"],
+      required: [true, 'Please provide the country'],
     },
     paid: {
       type: Boolean,
@@ -33,7 +33,7 @@ const orderSchema = new mongoose.Schema(
     },
     cartProducts: [
       {
-        product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
+        product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },
         quantity: Number,
         price: Number,
       },
@@ -44,23 +44,16 @@ const orderSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: [
-        "pending",
-        "processing",
-        "shipped",
-        "delivered",
-        "cancelled",
-        "payment_failed",
-      ],
-      default: "pending",
+      enum: ['pending', 'processing', 'shipped', 'delivered', 'cancelled', 'payment_failed'],
+      default: 'pending',
     },
     total: {
       type: Number,
-      required: [true, "Total order amount is required"],
+      required: [true, 'Total order amount is required'],
     },
     user: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      ref: 'User',
     },
     createdAt: {
       type: Date,
@@ -68,7 +61,7 @@ const orderSchema = new mongoose.Schema(
     },
   },
   { timestamps: true }
-);
+)
 
 const Order = mongoose.models.Order || mongoose.model("Order", orderSchema);
 
