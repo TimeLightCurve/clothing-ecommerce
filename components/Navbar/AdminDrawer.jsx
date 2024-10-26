@@ -17,7 +17,7 @@ const AdminDrawer = ({ admin, category, setCategory }) => {
             </div>
             <div>
               <ul>
-                {["Create Product", "Orders", "Products"].map((cat) => (
+                {["Create Product", "Orders", "Products","Sellers"].map((cat) => (
                   <li
                     key={cat}
                     onMouseEnter={() => setCategory(cat)}

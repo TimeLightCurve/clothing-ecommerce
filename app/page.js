@@ -12,14 +12,14 @@ import { useSession } from "next-auth/react";
 export default function Home() {
   const {data: session} = useSession();
   return (
-    <div>
-      <HeroVideo/>
-     <BestSellingWatches/>
-     <FeaturedProduct/>
-     <GallerySlider/>
-     <WatchOfTheMonth/>
-     <WatchReviewSlider/>
-     <NewsletterComponent/>
+    <div className="bg-[#101012]">
+      <HeroVideo />
+      <BestSellingWatches />
+      <FeaturedProduct />
+      <GallerySlider />
+      <WatchOfTheMonth />
+      <WatchReviewSlider />
+      <NewsletterComponent />
     </div>
-  );
+  )
 }

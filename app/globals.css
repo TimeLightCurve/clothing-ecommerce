@@ -1,15 +1,14 @@
-@tailwind base;
+@import 'tailwindcss/base';
+@import '@radix-ui/themes/styles.css';
 @tailwind components;
 @tailwind utilities;
 
 @layer utilities {
   .shadow-neon {
-    --tw-shadow-color: #1B1A55;
+    --tw-shadow-color: #1b1a55;
     /* Neon green */
-    box-shadow: 0 0 .5rem var(--tw-shadow-color),
-      0 0 2rem var(--tw-shadow-color),
-      0 0 2rem var(--tw-shadow-color),
-      0 0 2rem var(--tw-shadow-color),
+    box-shadow: 0 0 0.5rem var(--tw-shadow-color), 0 0 2rem var(--tw-shadow-color),
+      0 0 2rem var(--tw-shadow-color), 0 0 2rem var(--tw-shadow-color),
       0 0 2rem var(--tw-shadow-color);
   }
 }
@@ -113,8 +112,6 @@
   }
 }
 
-
-
 /* Hide scrollbar */
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
@@ -140,7 +137,6 @@
 }
 
 .dots {
-
   background-color: #ffffff;
   /* Assuming you want a pure black background */
   background-image: radial-gradient(circle, #59595957 0px, transparent 1px);
@@ -170,7 +166,6 @@
   animation: fadeIn 0.5s ease-out;
 }
 
-
 /* Global CSS file */
 input:focus {
   outline: none !important;
@@ -182,9 +177,12 @@ input:focus {
   transition: background 0.5s ease-in-out;
 }
 
-
 .product:hover {
-  background: linear-gradient(to top right, rgba(255, 0, 0, 0), rgba(0, 217, 255, 0.224)) !important;
+  background: linear-gradient(
+    to top right,
+    rgba(255, 0, 0, 0),
+    rgba(0, 217, 255, 0.224)
+  ) !important;
 }
 
 .fadeRight:hover {

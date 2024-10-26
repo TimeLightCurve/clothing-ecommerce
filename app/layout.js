@@ -1,31 +1,40 @@
-import { Inter, Poppins, Mulish, Playfair_Display } from "next/font/google";
-import "./globals.css";
-import AuthProvider from "@/components/AuthProvider";
-import Navbar from "@/components/Navbar/Navbar";
-import Footer from "@/components/Footer/Footer";
+import AuthProvider from '@/components/AuthProvider'
+import Footer from '@/components/Footer/Footer'
+import Navbar from '@/components/Navbar/Navbar'
+import { Theme } from '@radix-ui/themes'
+import { Inter, Mulish, Playfair_Display, Poppins } from 'next/font/google'
 
-const mulsih = Mulish({ subsets: ["latin"] });
-const inter = Inter({ subsets: ["latin"] });
-const poppins = Poppins({ subsets: ["latin"], weight: "400" });
-const playfair = Playfair_Display({subsets:["latin"]})
+const mulsih = Mulish({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'] })
+const poppins = Poppins({ subsets: ['latin'], weight: '400' })
+const playfair = Playfair_Display({ subsets: ['latin'] })
 
 export const metadata = {
-  title: "EcommerceApp",
-  description: "Ecommerce Store that sells Stones!",
-};
+  title: 'EcommerceApp',
+  description: 'Ecommerce Store that sells Stones!',
+}
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={poppins.className}
-      suppressContentEditableWarning
-      suppressHydrationWarning>
+      <body
+        className={poppins.className}
+        suppressContentEditableWarning
+        suppressHydrationWarning
+      >
         <AuthProvider>
-          <Navbar/>
-          {children}
-          <Footer/>
-          </AuthProvider>
+          <Theme
+          panelBackground='solid'
+            radius="large"
+            scaling="110%"
+          >
+            <Navbar />
+            {children}
+
+            <Footer />
+          </Theme>
+        </AuthProvider>
       </body>
     </html>
-  );
+  )
 }
