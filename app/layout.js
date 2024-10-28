@@ -3,6 +3,7 @@ import Footer from '@/components/Footer/Footer'
 import Navbar from '@/components/Navbar/Navbar'
 import { Theme } from '@radix-ui/themes'
 import { Inter, Mulish, Playfair_Display, Poppins } from 'next/font/google'
+import '@/app/globals.css'
 
 const mulsih = Mulish({ subsets: ['latin'] })
 const inter = Inter({ subsets: ['latin'] })

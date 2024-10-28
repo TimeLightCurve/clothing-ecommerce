@@ -1,30 +1,31 @@
-import React, { useEffect, useRef } from "react";
-import Link from "next/link";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef } from 'react'
+import Link from 'next/link'
+import { motion } from 'framer-motion'
+import {exVoto} from '@/public/ex-voto.webp'
 
 const WatchHero = () => {
-  const videoRef = useRef(null);
+  const videoRef = useRef(null)
 
   useEffect(() => {
-    const video = videoRef.current;
+    const video = videoRef.current
     const attemptPlay = () => {
       video.play().catch((error) => {
-        console.log("autoplay was prevented", error);
-      });
-    };
+        console.log('autoplay was prevented', error)
+      })
+    }
     if (video) {
-      video.addEventListener("loadeddata", attemptPlay);
-      document.addEventListener("touchstart", attemptPlay);
-      document.addEventListener("click", attemptPlay);
+      video.addEventListener('loadeddata', attemptPlay)
+      document.addEventListener('touchstart', attemptPlay)
+      document.addEventListener('click', attemptPlay)
     }
     return () => {
       if (video) {
-        video.removeEventListener("loadeddata", attemptPlay);
-        document.removeEventListener("touchstart", attemptPlay);
-        document.removeEventListener("click", attemptPlay);
+        video.removeEventListener('loadeddata', attemptPlay)
+        document.removeEventListener('touchstart', attemptPlay)
+        document.removeEventListener('click', attemptPlay)
       }
-    };
-  }, []);
+    }
+  }, [])
 
   return (
     <div className="relative sm:h-[55rem] h-screen w-full overflow-hidden">
@@ -36,10 +37,10 @@ const WatchHero = () => {
         playsInline
         preload="auto"
         className="absolute z-0 w-full h-full object-cover"
-        poster="/uploads/herovideo.jpg"
+        poster={exVoto}
       >
         <source
-          src="/uploads/herovideo.mp4"
+          src="https://res.cloudinary.com/dzmxeibky/video/upload/v1730078952/ex-voto_rfuzrs.mp4"
           type="video/mp4"
         />
         Your browser does not support the video tag.
@@ -61,8 +62,8 @@ const WatchHero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          Discover our exquisite collection of stones that blend style,
-          precision, and craftsmanship.
+          Discover our exquisite collection of watches that blend style, precision, and
+          craftsmanship.
         </motion.p>
         <motion.p
           className="mb-8 text-sm"
@@ -85,13 +86,13 @@ const WatchHero = () => {
           </Link>
           <Link href="/products/brand/rolex">
             <button className="bg-transparent border-2 border-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-black transition duration-300">
-              View All Stones
+              View All Watches
             </button>
           </Link>
         </motion.div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default WatchHero;
+export default WatchHero

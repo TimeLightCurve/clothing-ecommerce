@@ -7,7 +7,13 @@ const __dirname = dirname(__filename)
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['localhost', 'lh3.googleusercontent.com', 'upload.wikimedia.org', 'cdn.pixabay.com'],
+    domains: [
+      'localhost',
+      'res.cloudinary.com',
+      'lh3.googleusercontent.com',
+      'upload.wikimedia.org',
+      'cdn.pixabay.com',
+    ],
   },
   experimental: {
     serverComponentsExternalPackages: ['mongoose'],
