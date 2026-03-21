@@ -20,9 +20,10 @@ const EditProductButton = ({ productId }) => {
       onClick={handleEdit}
       variant="outline"
       size="icon"
-      className="absolute top-2 right-2 bg-white hover:bg-gray-100"
+      className=" bg-black hover:bg-gray-100 rounded-none font-nian text-white px-2 text-lg w-fit"
     >
-      <Edit className="h-4 w-4" />
+      {/* <Edit className="h-4 w-4 text-white" /> */}
+      ویرایش
     </Button>
   )
 }
@@ -143,12 +144,11 @@ const Products = () => {
   }
 
   return (
-    <div className="bg-gray-50 min-h-screen p-8">
+    <div className="bg-slate-50 min-h-screen p-8">
       <Toaster position="top-right" />
-      <div className="max-w-7xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8 text-center text-gray-800">
-          {session?.user?.admin && 'Products - Admin Panel'}
-          {session?.user?.seller && 'Products - Seller Panel'}
+      <div className="">
+        <h1 className="text-4xl font-black mr-4 mb-8  text-right text-gray-800 font-nian uppercase">
+          {(session?.user?.seller || session?.user?.admin) && 'پنل مدیریت فروشگاه'}
         </h1>
         {products.length === 0 ? (
           <p className="text-center text-gray-600">No products found.</p>
@@ -157,16 +157,16 @@ const Products = () => {
             {products.map((product) => (
               <div
                 key={product._id}
-                className="bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-xl relative"
+                className="transition duration-300 hover:drop-shadow relative"
               >
                 <Image
-                  width={500}
-                  height={500}
-                  src={product.images[0] || ''}
+                  width={200}
+                  height={300}
+                  src={product.displayImage || product.images?.[0] || ''}
                   alt={product.name}
-                  className="w-full h-64 object-cover"
+                  className="w-full h-96 object-cover"
                 />
-                <Button
+                {/* <Button
                   onClick={() => handleFeature(product._id)}
                   variant="outline"
                   size="icon"
@@ -175,18 +175,23 @@ const Products = () => {
                   }`}
                 >
                   <Star className="h-4 w-4" />
-                </Button>
-                <EditProductButton productId={product._id} />
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold text-gray-800 mb-2">{product.name}</h3>
-                  <p className="text-gray-600 mb-4 line-clamp-2">{product.description}</p>
-                  <p className="text-2xl font-bold text-green-600 mb-4">
-                    ${product.price.toFixed(2)}
-                  </p>
-                  <div className="flex justify-between items-center">
+                </Button> */}
+                <div className="flex items-end justify-between px-6 py-3 font-nian bg-white">
+                  <div className=" flex flex-col">
+                    <h3 className="text-xl font-semibold text-gray-800 mb-2">{product.name}</h3>
+                    {/* <p className="text-gray-600 mb-4 text-base line-clamp-1">{product.description}</p> */}
+                    <p className="text-2xl font-nian font-bold text-neutral-950 mb-1">
+                      {product.price}
+                    </p>
+                  </div>
+                  <div className=' flex justify-end'>
+                    <EditProductButton productId={product._id} />
+                  </div>
+
+                  {/* <div className="flex justify-between items-center">
                     <Button
                       onClick={() => handleAddToCart(product)}
-                      className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 flex items-center flex-grow mr-2"
+                      className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4  transition duration-300 flex items-center flex-grow mr-2"
                     >
                       <ShoppingCart className="mr-2 h-5 w-5" /> Add to Cart
                     </Button>
@@ -202,7 +207,7 @@ const Products = () => {
                     >
                       <Heart className="h-6 w-6" />
                     </Button>
-                  </div>
+                  </div> */}
                 </div>
               </div>
             ))}
@@ -213,17 +218,17 @@ const Products = () => {
             <Button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300"
+              className="bg-black/70 hover:bg-black text-white rounded-none font-semibold py-2 px-2  transition duration-300"
             >
               <ChevronLeft className="h-5 w-5" />
             </Button>
-            <span className="text-lg font-semibold text-gray-700">
-              Page {currentPage} of {totalPages}
+            <span className="text-lg font-semibold font-nian text-gray-700">
+              صفحه {currentPage} از {totalPages}
             </span>
             <Button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300"
+              className="bg-black/70 hover:bg-black text-white rounded-none font-semibold py-2 px-2 transition duration-300"
             >
               <ChevronRight className="h-5 w-5" />
             </Button>

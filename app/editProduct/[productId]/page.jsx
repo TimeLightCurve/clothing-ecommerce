@@ -1,521 +1,755 @@
-"use client";
-import React, { useState, useEffect } from "react";
-import { useSession } from "next-auth/react";
-import axios from "axios";
-import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import toast, { Toaster } from "react-hot-toast";
-import Image from "next/image";
+'use client'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import axios from 'axios'
+import { CirclePlus, MinusCircle, X } from 'lucide-react'
+import { useSession } from 'next-auth/react'
+import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import { useEffect, useRef, useState } from 'react'
+import toast, { Toaster } from 'react-hot-toast'
 
-const EditProduct = ({ params }) => {
-  const { data: session } = useSession();
-  const { productId } = params;
-  const router = useRouter();
-  const [imageUrls, setImageUrls] = useState([]);
-  const [product, setProduct] = useState({
-    user: "",
-    name: "",
-    description: "",
-    condition: "",
-    bracelet: "",
-    brand: "",
-    material: "",
-    images: [],
-    price: 0,
-    originalPrice: 0,
-    movement: "",
-    thickness: "",
-    glass: "",
-    luminova: "",
-    casematerial: "",
-    crown: "",
-    bandsize: "",
-    lugs: "",
-    water: "",
-  });
+const CATEGORIES = [
+  'Tops',
+  'Bottoms',
+  'Outerwear',
+  'Dresses',
+  'Activewear',
+  'Footwear',
+  'Accessories',
+  'Underwear',
+  'Swimwear',
+]
+
+const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+const createSize = (label = '', inStock = true) => ({ id: uid(), label, inStock })
+const createProp = (key = '', value = '') => ({ id: uid(), key, value })
+
+const SliderProductPicker = ({ label, selected, setSelected, allProducts, currentProductId }) => {
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(false)
+  const wrapRef = useRef(null)
 
   useEffect(() => {
+    const handler = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false)
+    }
+    document.addEventListener('mousedown', handler)
+    return () => document.removeEventListener('mousedown', handler)
+  }, [])
+
+  const results =
+    query.length >= 2
+      ? allProducts
+          .filter(
+            (p) =>
+              p._id !== currentProductId &&
+              !selected.some((s) => s._id === p._id) &&
+              p.name.toLowerCase().includes(query.toLowerCase()),
+          )
+          .slice(0, 8)
+      : []
+
+  return (
+    <div>
+      <label className="block text-sm font-medium text-gray-700 mb-1">
+        {label} <span className="text-xs text-gray-400">(اختیاری)</span>
+      </label>
+      {selected.length > 0 && (
+        <div className="flex flex-wrap gap-2 mb-2">
+          {selected.map((p) => (
+            <span
+              key={p._id}
+              className="bg-gray-100 text-gray-800 text-sm px-3 py-1 rounded-full flex items-center gap-2"
+            >
+              {p.displayImage && (
+                <Image
+                  src={p.displayImage}
+                  alt=""
+                  width={20}
+                  height={20}
+                  className="h-5 w-5 rounded-full object-cover"
+                />
+              )}
+              <span className="max-w-[150px] truncate">{p.name}</span>
+              <button
+                type="button"
+                onClick={() => setSelected((prev) => prev.filter((s) => s._id !== p._id))}
+              >
+                <X size={12} />
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+      <div
+        ref={wrapRef}
+        className="relative"
+      >
+        <Input
+          type="text"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value)
+            setOpen(true)
+          }}
+          onFocus={() => setOpen(true)}
+          placeholder="جستجوی محصول..."
+        />
+        {open && results.length > 0 && (
+          <div className="absolute z-10 mt-1 w-full max-h-60 overflow-y-auto bg-white border border-gray-200 rounded-md shadow-lg">
+            {results.map((p) => (
+              <button
+                key={p._id}
+                type="button"
+                className="flex items-center gap-3 w-full px-3 py-2 text-sm text-right hover:bg-gray-50 transition"
+                onClick={() => {
+                  setSelected((prev) => [...prev, p])
+                  setQuery('')
+                  setOpen(false)
+                }}
+              >
+                {p.displayImage && (
+                  <Image
+                    src={p.displayImage}
+                    alt=""
+                    width={32}
+                    height={32}
+                    className="h-8 w-8 rounded object-cover flex-shrink-0"
+                  />
+                )}
+                <span className="truncate">{p.name}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+const EditProduct = ({ params }) => {
+  const { data: session } = useSession()
+  const { productId } = params
+  const router = useRouter()
+
+  const [product, setProduct] = useState({
+    name: '',
+    slugName: '',
+    brand: '',
+    type: 'men',
+    price: 0,
+    originalPrice: 0,
+    colorName: '',
+    color: '',
+    displayImage: '',
+    description: '',
+    images: [],
+  })
+  const [categories, setCategories] = useState([])
+  const [sizes, setSizes] = useState([])
+  const [properties, setProperties] = useState([])
+  const [styleWith, setStyleWith] = useState([])
+  const [similarProducts, setSimilarProducts] = useState([])
+  const [alsoBought, setAlsoBought] = useState([])
+  const [allProducts, setAllProducts] = useState([])
+  const [isNew, setIsNew] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [customCategory, setCustomCategory] = useState('')
+  const [showCustomCat, setShowCustomCat] = useState(false)
+
+  useEffect(() => {
+    if (!productId) return
     const fetchProduct = async () => {
       try {
-        const res = await axios.get(`/api/product/${productId}`);
-        const fetchedProduct = res.data;
-        setProduct(fetchedProduct);
-        setImageUrls(fetchedProduct.images);
-      } catch (error) {
-        console.log(error);
+        const res = await axios.get(`/api/product/${productId}`)
+        const p = res.data
+        setProduct({
+          name: p.name || '',
+          slugName: p.baseSlug || '',
+          brand: p.brand || '',
+          type: p.type || 'men',
+          price: p.price || 0,
+          originalPrice: p.originalPrice || 0,
+          colorName: p.colorName || '',
+          color: p.color || '',
+          displayImage: p.displayImage || '',
+          description: p.description || '',
+          images: p.images || [],
+        })
+        const cats = Array.isArray(p.category) ? p.category : p.category ? [p.category] : []
+        setCategories(cats)
+        setIsNew(!!p.new)
+        setStyleWith(p.styleWith || [])
+        setSimilarProducts(p.similarProducts || [])
+        setAlsoBought(p.alsoBought || [])
+        setSizes((p.sizes || []).map((s) => createSize(s.label, s.inStock)))
+        const raw = p.properties
+        if (raw) {
+          const entries = raw instanceof Map ? Array.from(raw.entries()) : Object.entries(raw)
+          setProperties(entries.map(([k, v]) => createProp(k, v)))
+        }
+      } catch (err) {
+        toast.error('خطا در بارگذاری محصول')
+        console.error(err)
       }
-    };
-    if (productId) {
-      fetchProduct();
     }
-  }, [productId]);
+    fetchProduct()
+  }, [productId])
+
+  useEffect(() => {
+    const fetchAllProducts = async () => {
+      try {
+        const res = await axios.get('/api/products')
+        setAllProducts(Array.isArray(res.data) ? res.data : [])
+      } catch (err) {
+        console.error('Failed to load products:', err)
+      }
+    }
+    fetchAllProducts()
+  }, [])
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setProduct((prevState) => ({
-      ...prevState,
-      [name]: value,
-    }));
-  };
+    const { name, value } = e.target
+    setProduct((prev) => ({ ...prev, [name]: value }))
+  }
 
-  const handleUpload = async (e) => {
-    const file = e.target.files[0];
-    const formData = new FormData();
-    formData.append("file", file);
+  const addSize = () => setSizes((prev) => [...prev, createSize()])
+  const removeSize = (id) => setSizes((prev) => prev.filter((s) => s.id !== id))
+  const updateSize = (id, field, value) =>
+    setSizes((prev) => prev.map((s) => (s.id === id ? { ...s, [field]: value } : s)))
 
-    try {
-      const response = await axios.post("/api/upload", formData);
-      const newUrl = response.data.filePath;
-      setImageUrls((prevUrls) => [...prevUrls, newUrl]);
-    } catch (error) {
-      console.error("File upload error:", error);
+  const addProp = () => setProperties((prev) => [...prev, createProp()])
+  const removeProp = (id) => setProperties((prev) => prev.filter((p) => p.id !== id))
+  const updateProp = (id, field, value) =>
+    setProperties((prev) => prev.map((p) => (p.id === id ? { ...p, [field]: value } : p)))
+
+  const handleImagesUpload = async (e) => {
+    const files = Array.from(e.target.files)
+    for (const file of files) {
+      const form = new FormData()
+      form.append('file', file)
+      try {
+        const res = await axios.post('/api/upload', form)
+        setProduct((prev) => ({ ...prev, images: [...prev.images, res.data.filePath] }))
+      } catch {
+        toast.error('خطا در آپلود تصویر')
+      }
     }
-  };
+  }
 
-  const handleRemoveImage = (e, urlToRemove) => {
-    e.preventDefault();
-    setImageUrls((prevUrls) => prevUrls.filter((url) => url !== urlToRemove));
-  };
+  const handleDisplayUpload = async (e) => {
+    const file = e.target.files[0]
+    if (!file) return
+    const form = new FormData()
+    form.append('file', file)
+    try {
+      const res = await axios.post('/api/upload', form)
+      setProduct((prev) => ({ ...prev, displayImage: res.data.filePath }))
+    } catch {
+      toast.error('خطا در آپلود تصویر نمایشی')
+    }
+  }
+
+  const removeImage = (url) =>
+    setProduct((prev) => ({ ...prev, images: prev.images.filter((i) => i !== url) }))
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    
-    if (imageUrls.length > 0) {
-      try {
-        const productData = {
-          ...product,
-          images: imageUrls,
-        };
-        console.log(productData);
-        
-        const productRes = await axios.put(
-          `/api/product/${productId}`,
-          productData
-        );
-        if (productRes.status === 200) {
-          toast.success("Product edited successfully!");
-          router.push("/products");
-        }
-      } catch (error) {
-        toast.error("Product couldnt be updated");
-        console.log(error);
-      }
+    e.preventDefault()
+
+    const normalizedSizes = sizes
+      .map((s) => ({ label: s.label.trim(), inStock: s.inStock }))
+      .filter((s) => s.label)
+
+    const propertiesObj = {}
+    properties.forEach(({ key, value }) => {
+      if (key.trim()) propertiesObj[key.trim()] = value
+    })
+
+    const payload = {
+      name: product.name,
+      baseSlug: product.slugName
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_|_$/g, ''),
+      brand: product.brand,
+      category: categories,
+      type: product.type,
+      price: Number(product.price),
+      originalPrice: Number(product.originalPrice),
+      colorName: product.colorName,
+      color: product.color || product.colorName,
+      displayImage: product.displayImage,
+      description: product.description,
+      images: product.images,
+      sizes: normalizedSizes,
+      properties: propertiesObj,
+      new: isNew,
+      styleWith: styleWith.map((p) => p._id),
+      similarProducts: similarProducts.map((p) => p._id),
+      alsoBought: alsoBought.map((p) => p._id),
     }
-  };
+
+    try {
+      setIsSubmitting(true)
+      const res = await axios.put(`/api/product/${productId}`, payload)
+      if (res.status === 200) {
+        toast.success('محصول بروزرسانی شد!')
+        router.push('/products')
+      }
+    } catch {
+      toast.error('خطا در بروزرسانی محصول')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   const handleDelete = async () => {
+    if (!confirm('آیا از حذف دائمی این محصول مطمئن هستید؟')) return
     try {
-      const res = await axios.delete(`/api/product/${productId}`);
-      if (res.status === 200) {
-        toast.success("Product deleted successfully!");
-        router.push("/products");
-      }
-    } catch (error) {
-      toast.error("Product couldnt be deleted");
-      console.log(error);
+      await axios.delete(`/api/product/${productId}`)
+      toast.success('محصول حذف شد')
+      router.push('/products')
+    } catch {
+      toast.error('خطا در حذف محصول')
     }
-  };
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-100 to-white py-12 px-4 sm:px-6 lg:px-8">
       <Toaster position="top-right" />
       <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
         <div className="bg-blue-600 py-6">
-          <h1 className="text-center text-white text-3xl font-extrabold">
-            Edit Product
-          </h1>
+          <h1 className="text-center text-white text-3xl font-extrabold">ویرایش محصول</h1>
         </div>
-        <form onSubmit={handleSubmit} className="px-8 py-10 space-y-8">
+
+        <form
+          onSubmit={handleSubmit}
+          className="px-8 py-10 space-y-8"
+        >
+          {/* Name + Slug */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Product Name
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">نام محصول</label>
               <Input
                 type="text"
                 name="name"
-                id="name"
                 value={product.name}
                 onChange={handleChange}
-                placeholder="Enter product name"
-                className="w-full"
+                placeholder="مثلاً هودی کلاسیک"
                 required
               />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Brand
+                اسلاگ پایه <span className="text-xs text-gray-400">(اتصال تنوع رنگ‌ها)</span>
               </label>
-              <select
-                name="brand"
-                id="brand"
-                value={product.brand}
+              <Input
+                type="text"
+                name="slugName"
+                value={product.slugName}
                 onChange={handleChange}
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
+                placeholder="مثلاً classic_hoodie"
                 required
-              >
-                <option value="">Select a brand</option>
-                <option value="Rolex">Rolex</option>
-                <option value="Patek Philipe">Patek Philippe</option>
-                <option value="Audemars Piguet">Audemars Piguet</option>
-                <option value="Richard Mille">Richard Mille</option>
-                <option value="Omega">Omega</option>
-                <option value="IWC">IWC</option>
-                <option value="Cartier">Cartier</option>
-                <option value="Tudor">Tudor</option>
-              </select>
+              />
             </div>
           </div>
 
+          {/* Brand + Category */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">برند</label>
+              <Input
+                type="text"
+                name="brand"
+                value={product.brand}
+                onChange={handleChange}
+                placeholder="مثلاً نایک"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">دسته‌بندی‌ها</label>
+              {categories.length > 0 && (
+                <div className="flex flex-wrap gap-2 mb-2">
+                  {categories.map((cat, idx) => (
+                    <span
+                      key={idx}
+                      className="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full flex items-center gap-1"
+                    >
+                      {cat}
+                      <button
+                        type="button"
+                        onClick={() => setCategories((prev) => prev.filter((_, i) => i !== idx))}
+                      >
+                        <X size={12} />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
+              <div className="flex gap-2">
+                <select
+                  value=""
+                  onChange={(e) => {
+                    const val = e.target.value
+                    if (val === '__custom__') {
+                      setShowCustomCat(true)
+                    } else if (val && !categories.includes(val)) {
+                      setCategories((prev) => [...prev, val])
+                    }
+                    e.target.value = ''
+                  }}
+                  className="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                >
+                  <option value="">افزودن دسته‌بندی</option>
+                  {CATEGORIES.filter((c) => !categories.includes(c)).map((c) => (
+                    <option
+                      key={c}
+                      value={c}
+                    >
+                      {c}
+                    </option>
+                  ))}
+                  <option value="__custom__">سایر (سفارشی)</option>
+                </select>
+              </div>
+              {showCustomCat && (
+                <div className="flex gap-2 mt-2">
+                  <Input
+                    type="text"
+                    placeholder="نام دسته‌بندی سفارشی"
+                    value={customCategory}
+                    onChange={(e) => setCustomCategory(e.target.value)}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                      if (customCategory.trim() && !categories.includes(customCategory.trim())) {
+                        setCategories((prev) => [...prev, customCategory.trim()])
+                      }
+                      setCustomCategory('')
+                      setShowCustomCat(false)
+                    }}
+                  >
+                    افزودن
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Type + Prices */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">نوع</label>
+              <select
+                name="type"
+                value={product.type}
+                onChange={handleChange}
+                className="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="men">مردانه</option>
+                <option value="women">زنانه</option>
+                <option value="kid">بچه‌گانه</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">قیمت اصلی</label>
+              <Input
+                type="number"
+                name="originalPrice"
+                value={product.originalPrice}
+                onChange={handleChange}
+                placeholder="0"
+                min="0"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">قیمت فروش</label>
+              <Input
+                type="number"
+                name="price"
+                value={product.price}
+                onChange={handleChange}
+                placeholder="0"
+                min="0"
+                required
+              />
+            </div>
+          </div>
+
+          {/* Color */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">نام رنگ</label>
+              <Input
+                type="text"
+                name="colorName"
+                value={product.colorName}
+                onChange={handleChange}
+                placeholder="مثلاً مشکی شب"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                کد رنگ <span className="text-xs text-gray-400">(اختیاری)</span>
+              </label>
+              <div className="flex gap-2 items-center">
+                <input
+                  type="color"
+                  name="color"
+                  value={product.color || '#000000'}
+                  onChange={handleChange}
+                  className="h-10 w-14 cursor-pointer rounded border border-gray-300"
+                />
+                <Input
+                  type="text"
+                  name="color"
+                  value={product.color}
+                  onChange={handleChange}
+                  placeholder="#000000"
+                  dir="ltr"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Display Image */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Images
-            </label>
-            <input type="file" onChange={handleUpload} />
-            <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-              {imageUrls.map((url, index) => (
-                <div key={index} className="relative group">
+            <label className="block text-sm font-medium text-gray-700 mb-1">تصویر نمایشی</label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleDisplayUpload}
+              className="text-sm"
+            />
+            {product.displayImage && (
+              <div className="mt-3 relative w-32 h-32">
+                <Image
+                  src={product.displayImage}
+                  alt="Display"
+                  fill
+                  className="object-cover rounded-md"
+                />
+                <button
+                  type="button"
+                  onClick={() => setProduct((prev) => ({ ...prev, displayImage: '' }))}
+                  className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-0.5"
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Gallery Images */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">تصاویر گالری</label>
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              onChange={handleImagesUpload}
+              className="text-sm"
+            />
+            <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+              {product.images.map((url, i) => (
+                <div
+                  key={i}
+                  className="relative group"
+                >
                   <Image
-                    height={500}
-                    width={500}
-                    className="h-24 w-full object-cover rounded-md"
                     src={url}
-                    alt={`Uploaded image ${index + 1}`}
+                    alt={`img-${i}`}
+                    width={120}
+                    height={120}
+                    className="h-24 w-full object-cover rounded-md"
                   />
                   <button
-                    className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md"
-                    onClick={(e) => handleRemoveImage(e, url)}
+                    type="button"
+                    onClick={() => removeImage(url)}
+                    className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
                   >
-                    <svg
-                      className="h-6 w-6 text-white"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M6 18L18 6M6 6l12 12"
-                      />
-                    </svg>
+                    <X size={14} />
                   </button>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Material
-              </label>
-              <select
-                name="material"
-                id="material"
-                value={product.material}
-                onChange={handleChange}
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
-                required
-              >
-                <option value="">Select material</option>
-                <option value="Stainless Steel">Stainless Steel</option>
-                <option value="Gold">Gold</option>
-                <option value="Rose Gold">Rose Gold</option>
-                <option value="Two Tone">Two Tone</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Bracelet Style
-              </label>
-              <select
-                name="bracelet"
-                id="bracelet"
-                value={product.bracelet}
-                onChange={handleChange}
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
-                required
-              >
-                <option value="">Select bracelet style</option>
-                <option value="Oyster Bracelet">Oyster Bracelet</option>
-                <option value="Jubilee Bracelet">Jubilee Bracelet</option>
-                <option value="Presidential Bracelet">
-                  Presidential Bracelet
-                </option>
-                <option value="Iconic Brand Bracelet">
-                  Iconic Brand Bracelet
-                </option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Stone Condition
-              </label>
-              <select
-                name="condition"
-                id="condition"
-                value={product.condition}
-                onChange={handleChange}
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
-                required
-              >
-                <option value="">Select condition</option>
-                <option value="Brand New">Brand New</option>
-                <option value="Like New">Like New</option>
-                <option value="Well Worn">Well Worn</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Movement
-              </label>
-              <select
-                name="movement"
-                id="movement"
-                value={product.movement}
-                onChange={handleChange}
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
-                required
-              >
-                <option value="">Select movement</option>
-                <option value="Rolex 3235 Automatik Movement">
-                  Rolex 3235 Automatik Movement
-                </option>
-                <option value="Rolex 3225 Automatik Movement">
-                  Rolex 3225 Automatik Movement
-                </option>
-                <option value="Rolex 3245 Automatik Movement">
-                  Rolex 3245 Automatik Movement
-                </option>
-                <option value="Rolex 3265 Automatik Movement">
-                  Rolex 3265 Automatik Movement
-                </option>
-                <option value="Patek Philipe 5711 Automatik Movement">
-                  Patek Philipe 5711 Automatik Movement
-                </option>
-                <option value="Patek Philipe 5712G Automatik Movement">
-                  Patek Philipe 5712G Automatik Movement
-                </option>
-                <option value="Audemars Piguet 412513 Automatik Movement">
-                  Audemars Piguet 412513 Automatik Movement
-                </option>
-                <option value="Audemars Piguet 414221 Automatik Movement">
-                  Audemars Piguet 414221 Automatik Movement
-                </option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Thickness
-              </label>
-              <Input
-                type="text"
-                name="thickness"
-                id="thickness"
-                value={product.thickness}
-                onChange={handleChange}
-                placeholder="e.g., 12mm"
-                className="w-full"
-                required
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Glass
-              </label>
-              <Input
-                type="text"
-                name="glass"
-                id="glass"
-                value={product.glass}
-                onChange={handleChange}
-                placeholder="e.g., Sapphire Glass - Scratch Proof"
-                className="w-full"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Luminova
-              </label>
-              <Input
-                type="text"
-                name="luminova"
-                id="luminova"
-                value={product.luminova}
-                onChange={handleChange}
-                placeholder="e.g., Yes"
-                className="w-full"
-                required
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Case Material
-              </label>
-              <select
-                name="casematerial"
-                id="casematerial"
-                value={product.casematerial}
-                onChange={handleChange}
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md"
-                required
-              >
-                <option value="">Select case material</option>
-                <option value="316L Stainless Steel">
-                  316L Stainless Steel
-                </option>
-                <option value="904L Stainless Steel">
-                  904L Stainless Steel
-                </option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Crown
-              </label>
-              <Input
-                type="text"
-                name="crown"
-                id="crown"
-                value={product.crown}
-                onChange={handleChange}
-                placeholder="e.g., Screwed"
-                className="w-full"
-                required
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Band Size
-              </label>
-              <Input
-                type="text"
-                name="bandsize"
-                id="bandsize"
-                value={product.bandsize}
-                onChange={handleChange}
-                placeholder="e.g., 14.5cm to 22cm (Adjustable)"
-                className="w-full"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Lugs
-              </label>
-              <Input
-                type="text"
-                name="lugs"
-                id="lugs"
-                value={product.lugs}
-                onChange={handleChange}
-                placeholder="e.g., 20mm"
-                className="w-full"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Water Resistance
-              </label>
-              <Input
-                type="text"
-                name="water"
-                id="water"
-                value={product.water}
-                onChange={handleChange}
-                placeholder="e.g., 3 ATM"
-                className="w-full"
-                required
-              />
-            </div>
-          </div>
-
+          {/* Sizes */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Description of the Product
-            </label>
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-sm font-medium text-gray-700">سایزها</label>
+              <button
+                type="button"
+                onClick={addSize}
+                className="flex items-center gap-1 text-blue-600 text-sm hover:underline"
+              >
+                <CirclePlus size={16} /> افزودن سایز
+              </button>
+            </div>
+            <div className="space-y-2">
+              {sizes.map((s) => (
+                <div
+                  key={s.id}
+                  className="flex items-center gap-3"
+                >
+                  <Input
+                    type="text"
+                    placeholder="برچسب (مثلاً M, XL, 32)"
+                    value={s.label}
+                    onChange={(e) => updateSize(s.id, 'label', e.target.value)}
+                    className="flex-1"
+                  />
+                  <label className="flex items-center gap-1 text-sm text-gray-600 whitespace-nowrap">
+                    <input
+                      type="checkbox"
+                      checked={s.inStock}
+                      onChange={(e) => updateSize(s.id, 'inStock', e.target.checked)}
+                    />
+                    موجود
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => removeSize(s.id)}
+                    className="text-red-500 hover:text-red-700"
+                  >
+                    <MinusCircle size={18} />
+                  </button>
+                </div>
+              ))}
+              {sizes.length === 0 && (
+                <p className="text-sm text-gray-400">هنوز سایزی اضافه نشده.</p>
+              )}
+            </div>
+          </div>
+
+          {/* Description */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">توضیحات</label>
             <Textarea
               name="description"
-              id="description"
               value={product.description}
               onChange={handleChange}
               rows={4}
-              className="shadow-sm focus:ring-blue-500 focus:border-blue-500 mt-1 block w-full sm:text-sm border-gray-300 rounded-md"
-              placeholder="Detailed product description"
-              required
+              placeholder="توضیحات کامل محصول"
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Original Price
+          {/* Custom Properties */}
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-sm font-medium text-gray-700">
+                ویژگی‌های سفارشی{' '}
+                <span className="text-xs text-gray-400">(مثلاً وزن، جنس، سایز‌بندی)</span>
               </label>
-              <Input
-                type="number"
-                name="originalPrice"
-                id="originalPrice"
-                value={product.originalPrice}
-                onChange={handleChange}
-                placeholder="Enter original price"
-                className="w-full"
-                required
-              />
+              <button
+                type="button"
+                onClick={addProp}
+                className="flex items-center gap-1 text-blue-600 text-sm hover:underline"
+              >
+                <CirclePlus size={16} /> افزودن ویژگی
+              </button>
             </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Sale Price
-              </label>
-              <Input
-                type="number"
-                name="price"
-                id="price"
-                value={product.price}
-                onChange={handleChange}
-                placeholder="Enter sale price"
-                className="w-full"
-                required
-              />
+            <div className="space-y-2">
+              {properties.map((p) => (
+                <div
+                  key={p.id}
+                  className="flex items-center gap-3"
+                >
+                  <Input
+                    type="text"
+                    placeholder="کلید (مثلاً وزن)"
+                    value={p.key}
+                    onChange={(e) => updateProp(p.id, 'key', e.target.value)}
+                    className="w-1/3"
+                  />
+                  <Input
+                    type="text"
+                    placeholder="مقدار (مثلاً ۲۵۰ گرم)"
+                    value={p.value}
+                    onChange={(e) => updateProp(p.id, 'value', e.target.value)}
+                    className="flex-1"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeProp(p.id)}
+                    className="text-red-500 hover:text-red-700"
+                  >
+                    <MinusCircle size={18} />
+                  </button>
+                </div>
+              ))}
+              {properties.length === 0 && (
+                <p className="text-sm text-gray-400">هنوز ویژگی سفارشی اضافه نشده.</p>
+              )}
             </div>
           </div>
 
-          <div className="flex justify-between">
+          {/* New Product Toggle */}
+          <div className="flex items-center gap-3">
+            <label className="flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isNew}
+                onChange={(e) => setIsNew(e.target.checked)}
+                className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              />
+              محصول جدید
+              <span className="text-xs text-gray-400">(نمایش در بخش جدیدترین‌ها)</span>
+            </label>
+          </div>
+
+          {/* Slider Sections */}
+          <SliderProductPicker
+            label="ست کنید با"
+            selected={styleWith}
+            setSelected={setStyleWith}
+            allProducts={allProducts}
+            currentProductId={productId}
+          />
+          <SliderProductPicker
+            label="محصولات مشابه"
+            selected={similarProducts}
+            setSelected={setSimilarProducts}
+            allProducts={allProducts}
+            currentProductId={productId}
+          />
+          <SliderProductPicker
+            label="دیگران نیز خریده‌اند"
+            selected={alsoBought}
+            setSelected={setAlsoBought}
+            allProducts={allProducts}
+            currentProductId={productId}
+          />
+
+          {/* Actions */}
+          <div className="flex justify-between pt-4 border-t border-gray-100">
             <Button
-              variant="myButton"
               type="submit"
-              className="px-8 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              disabled={isSubmitting}
+              variant="myButton"
             >
-              Update Product
+              {isSubmitting ? 'در حال ذخیره...' : 'بروزرسانی محصول'}
             </Button>
             <Button
+              type="button"
               onClick={handleDelete}
               variant="destructive"
-              className="px-8 py-3 bg-red-600 text-white rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
             >
-              Delete Product
+              حذف محصول
             </Button>
           </div>
         </form>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default EditProduct;
+export default EditProduct

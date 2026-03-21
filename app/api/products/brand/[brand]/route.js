@@ -1,38 +1,57 @@
-import connect from "@/utils/config/dbConnection";
-import { Product } from "@/utils/models/Product";
-import { NextResponse } from "next/server";
+import connect from '@/utils/config/dbConnection'
+import { Product } from '@/utils/models/Product'
+import { NextResponse } from 'next/server'
 
 export async function GET(req, { params }) {
-  await connect();
+  await connect()
 
-  const { brand } = params;
+  const { brand } = params
+  const { searchParams } = new URL(req.url)
+  const type = searchParams.get('type')
+  const page = parseInt(searchParams.get('page'))
+  const limit = parseInt(searchParams.get('limit'))
 
   try {
     function createFlexibleSearchPattern(input) {
-      const stripped = input.replace(/\s+/g, "").toLowerCase();
-      return stripped.split("").join("\\s*");
+      const stripped = input.replace(/\s+/g, '').toLowerCase()
+      return stripped.split('').join('\\s*')
     }
 
-    const flexiblePattern = createFlexibleSearchPattern(brand);
+    const flexiblePattern = createFlexibleSearchPattern(brand)
 
-    const brandRegex = new RegExp(flexiblePattern, "i");
+    const brandRegex = new RegExp(flexiblePattern, 'i')
 
-    const foundProducts = await Product.find({ brand: brandRegex })
-      .populate("user")
-      .sort({ createdAt: -1 });
+    const query = { brand: brandRegex }
+
+    if (type) {
+      query.type = type
+    }
+
+    if (page > 0 && limit > 0) {
+      const skip = (page - 1) * limit
+      const [foundProducts, total] = await Promise.all([
+        Product.find(query).populate('user').sort({ createdAt: -1 }).skip(skip).limit(limit),
+        Product.countDocuments(query),
+      ])
+      return NextResponse.json({
+        products: foundProducts,
+        total,
+        page,
+        totalPages: Math.ceil(total / limit),
+      })
+    }
+
+    const foundProducts = await Product.find(query).populate('user').sort({ createdAt: -1 })
 
     if (foundProducts && foundProducts.length > 0) {
-      return NextResponse.json(foundProducts);
+      return NextResponse.json(foundProducts)
     } else {
       return new NextResponse(
-        { error: "error fetching brand products with this name" },
-        { status: 404 }
-      );
+        { error: 'error fetching brand products with this name' },
+        { status: 404 },
+      )
     }
   } catch (error) {
-    return new NextResponse(
-      { error: "error fetching brand products" },
-      { status: 500 }
-    );
+    return new NextResponse({ error: 'error fetching brand products' }, { status: 500 })
   }
 }

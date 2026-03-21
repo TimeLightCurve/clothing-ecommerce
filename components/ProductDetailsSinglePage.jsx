@@ -1,43 +1,77 @@
-import React from "react";
-import ProductImageGallery from "./ProductImageGallery";
-import GuaranteeSection from "./GuaranteeSection";
-import ReviewSection from "./ReviewSection";
-import FAQSection from "./FAQSection";
-import FeaturesSection from "./FeaturesSection";
-import ProdDetailsList from "./ProdDetailsList";
-import ProdDetailsPrice from "./ProdDetailsPrice";
+'use client'
+
+import { useEffect, useMemo, useState } from 'react'
+import FAQSection from './FAQSection'
+import ProdDetailsList from './ProdDetailsList'
+import ProdDetailsPrice from './ProdDetailsPrice'
+import ProductImageGallery from './ProductImageGallery'
+import ProductSlider from './ProductSlider'
 
 const ProductDetailsSinglePage = ({
   product,
+  colorVariants,
   averageRating,
   allReviews,
   isInWishlist,
   handleAddToCart,
   toggleWishlist,
 }) => {
-  
-  
+  const availableSizes = useMemo(() => product.sizes || [], [product.sizes])
+  const [selectedSize, setSelectedSize] = useState(
+    availableSizes.find((size) => size.inStock)?.label || availableSizes[0]?.label || null,
+  )
+
+  useEffect(() => {
+    setSelectedSize(
+      availableSizes.find((size) => size.inStock)?.label || availableSizes[0]?.label || null,
+    )
+  }, [availableSizes])
+
   return (
-    <div className="container mx-auto sm:px-[15rem] py-12 max-w-full">
-      <div className="flex flex-col md:flex-row gap-12 bg-white rounded-t-xl shadow-lg overflow-hidden">
-        <ProductImageGallery product={product} />
-        <ProdDetailsPrice
+    <div className="flex flex-col w-full sm:px-[15rem] md:px-0 py-12 max-w-full">
+      <div className="flex flex-col md:flex-row bg-white mb-24">
+        <ProductImageGallery
           product={product}
-          averageRating={averageRating}
-          allReviews={allReviews}
-          isInWishlist={isInWishlist}
-          handleAddToCart={handleAddToCart}
-          toggleWishlist={toggleWishlist}
+          images={product.images || []}
         />
+        <div className="w-full md:w-1/2 md:self-start md:sticky md:top-0 md:max-h-screen md:overflow-y-auto">
+          <ProdDetailsPrice
+            product={product}
+            colorVariants={colorVariants || []}
+            averageRating={averageRating}
+            allReviews={allReviews}
+            isInWishlist={isInWishlist}
+            handleAddToCart={() =>
+              handleAddToCart({ selectedColor: product.colorName, selectedSize })
+            }
+            toggleWishlist={toggleWishlist}
+            selectedSize={selectedSize}
+            setSelectedSize={setSelectedSize}
+          />
+          <ProdDetailsList product={product} />
+        </div>
       </div>
 
-      <ProdDetailsList product={product} />
-      <GuaranteeSection />
-      <ReviewSection productId={product._id.toString()} />
-      <FAQSection />
-      <FeaturesSection />
-    </div>
-  );
-};
+      {/* <GuaranteeSection /> */}
+      {/* <ReviewSection productId={product._id.toString()} /> */}
 
-export default ProductDetailsSinglePage;
+      <ProductSlider
+        title="ست کنید با"
+        products={product.styleWith}
+      />
+      <ProductSlider
+        title="محصولات مشابه"
+        products={product.similarProducts}
+      />
+      <ProductSlider
+        title="دیگران نیز خریده‌اند"
+        products={product.alsoBought}
+      />
+
+      <FAQSection />
+      {/* <FeaturesSection /> */}
+    </div>
+  )
+}
+
+export default ProductDetailsSinglePage

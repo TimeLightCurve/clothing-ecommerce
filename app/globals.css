@@ -7,8 +7,11 @@
   .shadow-neon {
     --tw-shadow-color: #1b1a55;
     /* Neon green */
-    box-shadow: 0 0 0.5rem var(--tw-shadow-color), 0 0 2rem var(--tw-shadow-color),
-      0 0 2rem var(--tw-shadow-color), 0 0 2rem var(--tw-shadow-color),
+    box-shadow:
+      0 0 0.5rem var(--tw-shadow-color),
+      0 0 2rem var(--tw-shadow-color),
+      0 0 2rem var(--tw-shadow-color),
+      0 0 2rem var(--tw-shadow-color),
       0 0 2rem var(--tw-shadow-color);
   }
 }
@@ -85,11 +88,14 @@
   body {
     background-color: #f5f5f5;
     /* Assuming you want a pure black background */
-    background-image: radial-gradient(circle, #9f9f9f 0px, transparent 1px),
+    background-image:
+      radial-gradient(circle, #9f9f9f 0px, transparent 1px),
       radial-gradient(circle, #707070 0.5px, transparent 0px);
     background-size: 20px 20px;
     /* This determines the spacing of the dots */
-    background-position: 10 10, 10px 10px;
+    background-position:
+      10 10,
+      10px 10px;
     /* This offsets every other row */
   }
 }
@@ -142,7 +148,9 @@
   background-image: radial-gradient(circle, #59595957 0px, transparent 1px);
   background-size: 10px 10px;
   /* This determines the spacing of the dots */
-  background-position: 10 10, 10px 10px;
+  background-position:
+    10 10,
+    10px 10px;
   /* This offsets every other row */
 }
 
@@ -187,4 +195,32 @@ input:focus {
 
 .fadeRight:hover {
   background: linear-gradient(to right, rgba(0, 217, 255, 0.224), rgba(255, 0, 0, 0)) !important;
+}
+
+.price-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  background: #1c1917;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+}
+.price-range-slider::-moz-range-thumb {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  background: #1c1917;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  z-index: 10;
+}
+.price-range-slider::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.price-range-slider::-moz-range-track {
+  background: transparent;
 }

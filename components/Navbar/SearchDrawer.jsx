@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { Input } from "../ui/input";
-import Link from "next/link";
-import Image from "next/image";
-import { Star, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ChevronRight, Star } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Input } from "../ui/input";
 
 const SearchDrawer = ({
   searchOpen,
@@ -66,7 +65,7 @@ const SearchDrawer = ({
                           href={`/product/${prod._id}`}
                         >
                           <Image
-                            src={prod.images[0] || "/placeholder-watch.jpg"}
+                            src={prod.displayImage || prod.images?.[0] || "/placeholder-watch.jpg"}
                             alt={prod.name}
                             width={120}
                             height={120}

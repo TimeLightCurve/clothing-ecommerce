@@ -85,7 +85,7 @@ export default function SellerOrderDetails({ params }) {
                     <Image
                       height={500}
                       width={500}
-                      src={item?.product?.images[0]}
+                      src={item?.product?.displayImage || item?.product?.images?.[0]}
                       alt={item?.product?.name}
                       className="w-16 h-16 object-cover rounded"
                     />

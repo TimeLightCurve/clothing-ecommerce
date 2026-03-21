@@ -1,10 +1,43 @@
 import mongoose from 'mongoose'
 
+const productSizeSchema = new mongoose.Schema(
+  {
+    label: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    inStock: {
+      type: Boolean,
+      default: true,
+    },
+  },
+  { _id: false },
+)
+
 const productSchema = new mongoose.Schema(
   {
     name: {
       type: String,
       required: [true, 'Please provide a name'],
+    },
+    baseSlug: {
+      type: String,
+      index: true,
+    },
+    colorName: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    displayImage: {
+      type: String,
+      default: '',
+    },
+    color: {
+      type: String,
+      default: '',
+      trim: true,
     },
     description: {
       type: String,
@@ -17,13 +50,19 @@ const productSchema = new mongoose.Schema(
       type: Number,
     },
     category: {
+      type: [String],
+      default: [],
+    },
+    brand: {
       type: String,
     },
-    material: {
+    styleWith: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Product' }],
+    similarProducts: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Product' }],
+    alsoBought: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Product' }],
+    type: {
       type: String,
-    },
-    condition: {
-      type: String,
+      enum: ['men', 'women', 'kid'],
+      default: 'men',
     },
     user: {
       type: mongoose.Schema.Types.ObjectId,
@@ -40,16 +79,21 @@ const productSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
-    size: {
-      type: String,
-      default: '12mm x 12mm',
+    new: {
+      type: Boolean,
+      default: false,
     },
-    weight: {
-      type: String,
-      default: '12g',
+    sizes: {
+      type: [productSizeSchema],
+      default: [],
+    },
+    properties: {
+      type: Map,
+      of: String,
+      default: {},
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 )
 
 productSchema.methods.hasUserPurchased = async function (userId) {
@@ -63,4 +107,9 @@ productSchema.methods.hasUserPurchased = async function (userId) {
   return !!order
 }
 
-export const Product = mongoose.models.Product || mongoose.model('Product', productSchema)
+// Delete cached model during Next.js HMR so schema changes (new fields) take effect
+if (mongoose.models.Product) {
+  delete mongoose.models.Product
+}
+
+export const Product = mongoose.model('Product', productSchema)

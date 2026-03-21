@@ -1,14 +1,12 @@
 'use client'
 import OrdersList from '@/components/OrdersList'
 import SettingsComponent from '@/components/Settings'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
+import { CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import Wishlist from '@/components/Wishlist'
 import axios from 'axios'
 import {
-  ChevronRight,
   Edit2,
   Heart,
   Mail,
@@ -82,68 +80,72 @@ const ProfilePage = () => {
   }
 
   const renderProfileContent = () => (
-    <Card className="w-full  bg-white shadow-lg rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-xl">
-      <CardHeader className="bg-[#535C91] p-4 sm:p-6">
-        <h2 className="text-2xl sm:text-3xl font-bold text-white">Personal Information</h2>
+    <div className="w-full  bg-white  overflow-hidden transition-all duration-300 ">
+      <CardHeader className=" p-4 sm:p-6">
+        <h2 className="text-2xl sm:text-3xl font-bold text-black">اطلاعات شخصی</h2>
       </CardHeader>
-      <CardContent className="p-4 sm:p-6 space-y-4 sm:space-y-6">
+      <CardContent className="p-4 sm:p-6 space-y-4 sm:space-y-2">
         <div className="space-y-4">
-          <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl transition-all duration-300 hover:bg-gray-100">
+          <div className="flex items-center space-x-4 space-x-reverse p-2 bg-white transition-all duration-300 ">
             <UserIcon className="text-[#535C91] w-6 h-6" />
             {isEditing ? (
               <Input
                 name="name"
                 value={profile.name}
                 onChange={handleChange}
-                className="flex-grow bg-white border-2 border-[#535C91] focus:border-[#535C91] rounded-lg px-4 py-2 transition-all duration-300"
+                className="flex-grow bg-white  px-4 py-2 transition-all duration-300"
               />
             ) : (
               <span className="flex-grow text-lg font-medium text-gray-700">{profile.name}</span>
             )}
           </div>
-          <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl transition-all duration-300 hover:bg-gray-100">
+          <div className="flex items-center space-x-4 space-x-reverse p-2 bg-white transition-all duration-300 ">
             <Mail className="text-[#535C91] w-6 h-6" />
             {isEditing ? (
               <Input
                 name="email"
                 value={profile.email}
                 onChange={handleChange}
-                className="flex-grow bg-white border-2 border-[#535C91] focus:border-[#535C91] rounded-lg px-4 py-2 transition-all duration-300"
+                className="flex-grow bg-white  px-4 py-2 transition-all duration-300"
               />
             ) : (
               <span className="flex-grow text-lg font-medium text-gray-700">{profile.email}</span>
             )}
           </div>
-          <div className="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl transition-all duration-300 hover:bg-gray-100">
-            <ShieldCheck className="text-[#535C91] w-6 h-6" />
-            <span className="flex-grow text-lg font-medium text-gray-700">
-              {profile.admin && 'Admin'}
-              {profile.seller && 'Seller'}
-              {!profile.admin && !profile.seller && 'User'}
-            </span>
-          </div>
+          {(profile.admin || profile.seller) && (
+            
+            <div className="flex items-center space-x-4 space-x-reverse p-2 bg-white transition-all duration-300 ">
+              <ShieldCheck className="text-[#535C91] w-6 h-6" />
+              <span className="flex-grow text-lg font-medium text-gray-700">
+                {profile.admin && 'ادمین'}
+                <br />
+                {profile.seller && !profile.admin && 'فروشنده'}
+                {/* {!profile.admin && !profile.seller && 'کاربر'} */}
+              </span>
+            </div>
+          )}
         </div>
       </CardContent>
       <CardFooter className="bg-gray-50 p-4 sm:p-6 flex justify-end">
         {isEditing ? (
           <Button
             onClick={handleSave}
-            className="bg-gradient-to-r from-emerald-600 to-emerald-800 text-white px-6 py-3 rounded-lg font-semibold flex items-center space-x-2 transition-all duration-300 hover:from-emerald-700 hover:to-emerald-900 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
+            className="bg-gradient-to-r from-emerald-600 to-emerald-800 text-white px-6 py-3 font-semibold flex items-center space-x-2 space-x-reverse transition-all duration-300 hover:from-emerald-700 hover:to-emerald-900 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
           >
             <Save className="w-5 h-5" />
-            <span>Save Changes</span>
+            <span>ذخیره تغییرات</span>
           </Button>
         ) : (
           <Button
             onClick={handleEdit}
-            className="bg-[#535C91] text-white px-6 py-3 rounded-lg font-semibold flex items-center space-x-2 transition-all duration-300 focus:outline-none"
+            className="bg-[#535C91] text-white px-6 py-3 font-semibold flex items-center space-x-2 space-x-reverse transition-all duration-300 focus:outline-none"
           >
             <Edit2 className="w-5 h-5" />
-            <span>Edit Profile</span>
+            <span>ویرایش پروفایل</span>
           </Button>
         )}
       </CardFooter>
-    </Card>
+    </div>
   )
 
   const renderWishlistContent = () => <Wishlist />
@@ -152,20 +154,26 @@ const ProfilePage = () => {
 
   if (!session) {
     return (
-      <div className="flex justify-center items-center h-screen text-2xl font-bold text-gray-600">
-        Loading...
+      <div
+        className="flex justify-center items-center h-screen text-2xl font-bold text-gray-600"
+        dir="rtl"
+      >
+        در حال بارگذاری...
       </div>
     )
   }
   console.log(profile)
 
   return (
-    <div className="container  mx-auto p-4 sm:p-8 min-h-screen">
+    <div
+      className="p-4 sm:p-8 min-h-screen font-nian text-right"
+      dir="rtl"
+    >
       <Toaster position="top-right" />
       <div className="flex flex-col lg:flex-row h-full gap-4 sm:gap-8">
-        <div className="w-full sm:h-[50rem] lg:w-[35%] bg-white p-4 sm:p-6 rounded-2xl shadow-lg mb-4 lg:mb-0">
-          <div className="mb-6 sm:mb-8 text-center">
-            <Avatar className="w-24 h-24 sm:w-24 sm:h-24 mx-auto mt-2 mb-4 rounded-full border-4 shadow-lg">
+        <div className="w-full sm:h-[50rem] lg:w-[25%] bg-white p-4 sm:p-6 mb-4 lg:mb-0">
+          <div className="mb-6 sm:mb-8 text-right">
+            {/* <Avatar className="w-24 h-24 sm:w-24 sm:h-24 mx-auto mt-2 mb-4 rounded-full border-4 shadow-lg">
               <AvatarImage
                 src={profile.image}
                 alt={profile.name}
@@ -177,43 +185,41 @@ const ProfilePage = () => {
                   .map((n) => n[0])
                   .join('')}
               </AvatarFallback>
-            </Avatar>
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">{profile.name}</h1>
+            </Avatar> */}
+            <h1 className="text-2xl sm:text-3xl font-black text-gray-800 mb-2">{profile.name}</h1>
             <p className="text-gray-500 mb-2">{profile.email}</p>
             {profile.admin && (
-              <span className="inline-block bg-indigo-100 text-indigo-800 text-sm font-semibold px-3 py-1 rounded-full">
-                Admin
+              <span className="inline-block bg-black text-white text-sm font-semibold px-3 py-1 ">
+                ادمین
               </span>
             )}
           </div>
           <nav className="space-y-2">
             {[
-              { id: 'profile', label: 'Profile', icon: UserIcon },
-              { id: 'orders', label: 'Orders', icon: ShoppingBag },
-              { id: 'wishlist', label: 'Wishlist', icon: Heart },
-              { id: 'settings', label: 'Settings', icon: Settings },
+              { id: 'profile', label: 'پروفایل', icon: UserIcon },
+              { id: 'orders', label: 'سفارش‌ها', icon: ShoppingBag },
+              { id: 'wishlist', label: 'علاقه‌مندی‌ها', icon: Heart },
+              { id: 'settings', label: 'تنظیمات', icon: Settings },
             ].map((item) => (
               <Button
                 key={item.id}
                 variant={activeTab === item.id ? 'secondary' : 'ghost'}
-                className={`w-full justify-start py-2 sm:py-3 px-3 sm:px-4 rounded-xl transition-all duration-300 ${
-                  activeTab === item.id
-                    ? 'bg-gradient-to-r from-indigo-500 to-indigo-600 text-white'
-                    : 'text-gray-600 hover:bg-indigo-50'
+                className={`w-full justify-start py-2 sm:py-8 px-3 sm:px-4 bg-white hover:bg-white text-black transition-all duration-300 ${
+                  activeTab === item.id ? 'text-5xl font-black' : 'text-2xl hover:text-gray-700 font-bold '
                 }`}
                 onClick={() => setActiveTab(item.id)}
               >
-                <item.icon
+                {/* <item.icon
                   className={`mr-2 sm:mr-3 h-4 w-4 sm:h-5 sm:w-5 ${
                     activeTab === item.id ? 'text-white' : 'text-indigo-500'
                   }`}
-                />
-                <span className="font-medium">{item.label}</span>
-                <ChevronRight
+                /> */}
+                <span className="">{item.label}</span>
+                {/* <ChevronRight
                   className={`ml-auto h-4 w-4 sm:h-5 sm:w-5 ${
                     activeTab === item.id ? 'text-white' : 'text-indigo-300'
                   }`}
-                />
+                /> */}
               </Button>
             ))}
           </nav>

@@ -1,12 +1,12 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import axios from "axios";
-import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import toast from "react-hot-toast";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import useCartStore from "@/store/cartStore";
+import axios from "axios";
 import { Heart, ShoppingCart, Trash } from "lucide-react";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import toast from "react-hot-toast";
 
 const Wishlist = () => {
   const [wishlistItems, setWishlistItems] = useState([]);
@@ -101,7 +101,7 @@ const Wishlist = () => {
                 <Image
                   height={500}
                   width={500}
-                  src={item.images[0] || "https://via.placeholder.com/100"}
+                  src={item.displayImage || item.images?.[0] || "https://via.placeholder.com/100"}
                   alt={item.name}
                   className="w-20 h-20 object-cover rounded-md"
                 />

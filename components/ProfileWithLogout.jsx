@@ -3,6 +3,7 @@ import Image from "next/image";
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import { Button } from "./ui/button";
+import { User } from "lucide-react"
 
 const ProfileWithLogout = () => {
   const { data: session } = useSession();
@@ -11,21 +12,25 @@ const ProfileWithLogout = () => {
 
   return (
     <div
-      className="relative flex items-center pr-8 mt-2"
+      className="relative flex items-center pr-8"
       onMouseEnter={() => setIsHovered(true)}
     >
-      <div className="text-center font-semibold mr-2">Profile</div>
+      {/* <div className="text-center font-semibold mr-2">Profile</div> */}
       <div className="relative">
-        <Image
-          onMouseEnter={() => setIsHovered(true)}
-          src={user?.image || "/profile.jpg"}
-          width={40}
-          height={40}
-          className="rounded-full hover:border-2 border-emerald-500 transition-all duration-100"
-          alt="Profile Picture"
-          unoptimized
+       
+          <Link href="/profile">
+             <User
+          // onMouseEnter={() => setIsHovered(true)}
+          // src={user?.image || "/profile.jpg"}
+          // width={40}
+          // height={40}
+          className="size-6 rounded-full hover:border-2 border-emerald-500 transition-all duration-100"
+          // alt="Profile Picture"
+          // unoptimized
         />
-        {isHovered && (
+          </Link>
+      
+        {/* {isHovered && (
           <div
             onMouseLeave={() => setIsHovered(false)}
             className="absolute z-20 top-full right-0 mt-4 w-32 bg-white border border-gray-200 rounded-md shadow-lg"
@@ -42,10 +47,10 @@ const ProfileWithLogout = () => {
               Logout
             </Button>
           </div>
-        )}
+        )} */}
       </div>
     </div>
-  );
+  )
 };
 
 export default ProfileWithLogout;

@@ -1,12 +1,11 @@
 // components/ProductDetails.js
 
-import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Heart, ShoppingCart } from "lucide-react";
 import useCartStore from "@/store/cartStore";
 import axios from "axios";
-import toast from "react-hot-toast";
+import { Heart, ShoppingCart } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
 
 const ProductDetails = ({ product }) => {
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -42,9 +41,11 @@ const ProductDetails = ({ product }) => {
           height={500}
           width={500}
           src={
-            product.images && product.images.length > 0
-              ? product.images[0]
-              : fallbackImageUrl
+            product.displayImage
+              ? product.displayImage
+              : product.images && product.images.length > 0
+                ? product.images[0]
+                : fallbackImageUrl
           }
           alt={product.name || "Product Image"}
           className="w-full h-auto object-cover rounded-lg"

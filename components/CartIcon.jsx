@@ -1,31 +1,66 @@
-"use client";
+'use client'
 
-import React, { useEffect, useState } from "react";
-import useCartStore from "../store/cartStore";
-import Link from "next/link";
-import { Button } from "./ui/button";
-import Cart from "./Cart";
+import { useEffect, useRef, useState } from 'react'
+import useCartStore from '../store/cartStore'
+import Cart from './Cart'
 
 const CartIconNav = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  const [itemCount, setItemCount] = useState(0);
-  const { items, getTotalItems } = useCartStore();
-  const [cart, setCart] = useState(false);
+  const [isLoading, setIsLoading] = useState(true)
+  const [itemCount, setItemCount] = useState(0)
+  const { items, getTotalItems } = useCartStore()
+  const [cart, setCart] = useState(false)
+  const closeTimeoutRef = useRef(null)
+
+  const clearCloseTimeout = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current)
+      closeTimeoutRef.current = null
+    }
+  }
+
+  const openCart = () => {
+    clearCloseTimeout()
+    setCart(true)
+  }
+
+  const scheduleCloseCart = () => {
+    clearCloseTimeout()
+    closeTimeoutRef.current = setTimeout(() => {
+      setCart(false)
+      closeTimeoutRef.current = null
+    }, 500)
+  }
+
+  const toggleCart = () => {
+    if (cart) {
+      clearCloseTimeout()
+      setCart(false)
+      return
+    }
+
+    openCart()
+  }
 
   useEffect(() => {
-    setIsLoading(false);
-    setItemCount(getTotalItems());
-  }, [items, getTotalItems]);
+    setIsLoading(false)
+    setItemCount(getTotalItems())
+  }, [items, getTotalItems])
+
+  useEffect(() => {
+    return () => {
+      clearCloseTimeout()
+    }
+  }, [])
 
   if (isLoading) {
-    return null; // Or a loading placeholder if you prefer
+    return null // Or a loading placeholder if you prefer
   }
 
   return (
     <div
-      onClick={() => setCart(!cart)}
-      onMouseEnter={() => setCart(true)}
-      onMouseLeave={() => setCart(false)}
+      onClick={toggleCart}
+      onMouseEnter={openCart}
+      onMouseLeave={scheduleCloseCart}
     >
       <nav className="bg-inherit z-20">
         <div className="max-w-7xl mx-auto">
@@ -56,9 +91,15 @@ const CartIconNav = () => {
           </div>
         </div>
       </nav>
-      <div className=" absolute right-20 bg-slate-100 ">{cart && <Cart />}</div>
+      <div
+        className=" absolute left-6 bg-slate-100 "
+        onMouseEnter={openCart}
+        onMouseLeave={scheduleCloseCart}
+      >
+        {cart && <Cart />}
+      </div>
     </div>
-  );
-};
+  )
+}
 
-export default CartIconNav;
+export default CartIconNav

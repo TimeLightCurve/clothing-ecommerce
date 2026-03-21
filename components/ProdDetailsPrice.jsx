@@ -1,74 +1,199 @@
-import React from "react";
-import { ShoppingCart, Heart } from "lucide-react";
+import formatToFa from '@/utils/formatNumber'
+import { Heart, ShoppingCart } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
 
 const ProdDetailsPrice = ({
   product,
+  colorVariants,
   averageRating,
   allReviews,
   isInWishlist,
   handleAddToCart,
   toggleWishlist,
+  selectedSize,
+  setSelectedSize,
 }) => {
+  const availableSizes = product.sizes || []
+  const hasStructuredStock = availableSizes.length > 0
+  const isSelectedSizeInStock = availableSizes.find((size) => size.label === selectedSize)?.inStock
+
   return (
-    <div className="md:w-1/2 px-4 sm:px-8 pb-8 sm:pt-20">
-      <div className="relative overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900 rounded-t-xl shadow-lg p-4 sm:p-8 mb-8 hover:shadow-2xl">
-        <div className="absolute top-0 right-0 w-40 h-40 bg-blue-900 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
-        <div className="absolute top-0 -left-4 w-40 h-40 bg-purple-900 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
-        <div className="absolute -bottom-8 left-20 w-40 h-40 bg-pink-900 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
-
-        <div className="relative z-10 transform-gpu">
-          <h1 className="text-2xl sm:text-3xl font-bold mb-4 text-gray-100 antialiased">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-slate-50 to-slate-100">
+    <div className="w-full px-6 pb-8 pt-8 md:px-36 xl:px-64 md:pt-10 font-nian">
+      <div className="  pb-2">
+        <div className="mb-4 flex items-start justify-between gap-4">
+          <div>
+            <h1 className="max-w-xl text-xl font-black uppercase leading-tight tracking-tight text-stone-900 md:text-[1.75rem]">
               {product.name}
-            </span>
-          </h1>
-
-          <div className="flex items-center flex-wrap mb-6">
-            <p className="text-xl sm:text-2xl font-semibold text-green-400 mr-2 sm:mr-4 antialiased">
-              ${product.price.toFixed(2)}
-            </p>
-            {product.originalPrice && product.originalPrice > product.price && (
-              <>
-                <p className="text-lg sm:text-xl text-gray-400 line-through mr-2 sm:mr-4 antialiased">
-                  ${product.originalPrice.toFixed(2)}
+            </h1>
+            <div className="mt-2 flex w-full items-center gap-3 text-stone-900">
+              <p
+                dir="rtl"
+                className="text-4xl font-semibold font-nian"
+              >
+                {' '}
+                {formatToFa(product.price)}
+                <span className="text-sm font-nian text-stone-500">تومان </span>
+              </p>
+              {product.originalPrice && product.originalPrice > product.price ? (
+                <p className="text-base font-nian text-stone-400 line-through">
+                  {formatToFa(product.originalPrice)}
+                  <span className="text-sm font-nian text-stone-500">تومان </span>
                 </p>
-                <span className="px-2 py-1 text-xs sm:text-sm font-semibold text-yellow-200 bg-yellow-800 hover:bg-yellow-700 rounded-full antialiased">
-                  {Math.round(
-                    ((product.originalPrice - product.price) /
-                      product.originalPrice) *
-                      100
-                  )}
-                  % OFF
-                </span>
-              </>
-            )}
-            <span className="px-3 hidden sm:block py-1 text-sm font-semibold text-green-200 bg-green-800 hover:bg-green-700 rounded-full antialiased ml-auto">
-              In Stock
-            </span>
+              ) : null}
+            </div>
           </div>
-          <span className="px-3 sm:hidden py-1 text-sm font-semibold text-green-200 bg-green-800 rounded-full antialiased ml-auto">
-            In Stock
-          </span>
-          <p className="mb-6 mt-6 text-sm sm:mt-0 text-gray-300 leading-relaxed bg-gray-800 bg-opacity-50 rounded-lg p-4 shadow-inner backdrop-filter backdrop-blur-sm antialiased max-h-[20rem] overflow-auto">
-            {product.description}
-          </p>
-          <div className="flex space-x-2 sm:space-x-4 mt-4">
-            <div className="flex items-center text-xs sm:text-base">
+
+          <button
+            onClick={toggleWishlist}
+            className="rounded-full border border-stone-200 p-3 text-stone-900 transition hover:border-stone-900"
+            aria-label="Toggle wishlist"
+          >
+            <Heart className={`h-5 w-5 ${isInWishlist ? 'fill-current' : ''}`} />
+          </button>
+        </div>
+
+        {colorVariants.length > 1 ? (
+          <div className="mt-8">
+            <p className="text-sm tracking-wide text-stone-500">
+              رنگ: <span className="text-stone-900">{product.colorName}</span>
+            </p>
+            <div className="mt-4 flex w-fit gap-0 border border-stone-200">
+              {colorVariants.map((variant) => {
+                const isActive = variant._id === product._id
+                const previewImage = variant.displayImage || variant.images?.[0]
+
+                return (
+                  <Link
+                    key={variant._id}
+                    href={`/product/${variant._id}`}
+                    className={`relative block h-36 w-28 border-r border-stone-200 last:border-r-0 ${
+                      isActive ? 'ring-1 ring-inset ring-stone-900' : ''
+                    }`}
+                    aria-label={`Select ${variant.colorName}`}
+                  >
+                    {previewImage ? (
+                      <Image
+                        src={previewImage}
+                        alt={variant.colorName || variant.name}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <span className="flex h-full items-center justify-center px-2 text-xs uppercase text-stone-500">
+                        {variant.colorName}
+                      </span>
+                    )}
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        ) : product.colorName ? (
+          <div className="mt-8">
+            <p className="text-sm tracking-wide text-stone-500">
+              رنگ: <span className="text-stone-900">{product.colorName}</span>
+            </p>
+          </div>
+        ) : null}
+
+        {availableSizes.length > 0 ? (
+          <div className="mt-10">
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <p className="text-sm tracking-wide text-stone-500">سایز</p>
+              <button
+                type="button"
+                className="text-sm tracking-wide text-stone-700 underline underline-offset-4"
+              >
+                راهنمای سایز
+              </button>
+            </div>
+
+            <div className="flex w-fit border border-stone-200">
+              {availableSizes.map((size) => {
+                const isActive = selectedSize === size.label
+
+                return (
+                  <button
+                    key={size.label}
+                    type="button"
+                    onClick={() => setSelectedSize(size.label)}
+                    disabled={!size.inStock}
+                    className={`flex h-12 min-w-[5rem] items-center justify-center border-r border-b border-stone-200 px-6 text-sm uppercase tracking-wide last:border-r-0 md:min-w-[5.5rem] ${
+                      !size.inStock
+                        ? 'cursor-not-allowed bg-stone-50 text-stone-300 line-through'
+                        : isActive
+                          ? 'bg-stone-900 text-white'
+                          : 'bg-white text-stone-900 hover:bg-stone-50'
+                    }`}
+                  >
+                    {size.label}
+                  </button>
+                )
+              })}
+            </div>
+
+            <p className="mt-3 text-sm text-stone-500">
+              {hasStructuredStock
+                ? isSelectedSizeInStock
+                  ? 'سایز انتخابی موجود است.'
+                  : 'سایز انتخابی در حال حاضر ناموجود است.'
+                : 'سایز مورد نظر خود را انتخاب کنید.'}
+            </p>
+          </div>
+        ) : null}
+
+        <div className="mt-8 space-y-3 border-t border-stone-200 pt-6 text-sm text-stone-700">
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full border-2 border-stone-900" />
+            <div>
+              <p className="font-medium tracking-wide text-stone-900">ارسال</p>
+              <p className="text-stone-500">برای بررسی موجودی سایز را انتخاب کنید</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 opacity-75">
+            <span className="h-2.5 w-2.5 rounded-full border border-stone-500" />
+            <div>
+              <p className="font-medium tracking-wide text-stone-900">دریافت رایگان از فروشگاه</p>
+              <p className="text-stone-500">برای بررسی موجودی سایز و فروشگاه را انتخاب کنید</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10">
+          <button
+            onClick={handleAddToCart}
+            disabled={hasStructuredStock && !isSelectedSizeInStock}
+            className="flex w-full items-center justify-center gap-2 bg-black px-6 py-4 text-sm font-medium uppercase tracking-[0.18em] text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-300"
+          >
+            <ShoppingCart className="h-5 w-5" />
+
+            <span className=' tracking-widest text-lg'>افزودن به سبد خرید</span>
+          </button>
+        </div>
+
+        {/* <div className="mt-8 border-t border-stone-200 pt-6 text-sm leading-7 text-stone-600">
+          <p>{product.description}</p>
+        </div> */}
+
+        {/* <div className="mt-8 flex flex-wrap gap-4 text-xs sm:text-sm text-stone-600">
+          <div className="flex items-center text-xs sm:text-base">
               <svg
-                className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-400"
+                className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500"
                 fill="currentColor"
                 viewBox="0 0 20 20"
               >
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
               </svg>
-              <span className="ml-1 text-gray-300 antialiased">
+              <span className="ml-1 text-stone-600">
                 {averageRating.toFixed(1)} ({allReviews ? allReviews.length : 0}{" "}
                 reviews)
               </span>
             </div>
             <div className="flex items-center text-xs sm:text-base">
               <svg
-                className="w-4 h-4 sm:w-5 sm:h-5 text-green-400"
+                className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-600"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -80,42 +205,14 @@ const ProdDetailsPrice = ({
                   d="M5 13l4 4L19 7"
                 ></path>
               </svg>
-              <span className="ml-1 text-gray-300 antialiased">
+              <span className="ml-1 text-stone-600">
                 Verified Product
               </span>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="flex space-x-4">
-        <button
-          onClick={handleAddToCart}
-          className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-3 rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 flex items-center justify-center"
-        >
-          <ShoppingCart className="mr-2 h-5 w-5 animate-bounce" />
-          <span className="font-semibold">Add to Cart</span>
-        </button>
-        <button
-          onClick={toggleWishlist}
-          className={`
-        p-3 rounded-lg shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-opacity-50
-        ${
-          isInWishlist
-            ? "bg-gradient-to-r from-red-400 to-red-500 text-white focus:ring-red-500"
-            : "bg-gradient-to-r from-gray-100 to-gray-200 text-gray-800 hover:from-gray-200 hover:to-gray-300 focus:ring-gray-400"
-        }
-      `}
-        >
-          <Heart
-            className={`h-6 w-6 transform transition-transform duration-800 ${
-              isInWishlist ? "fill-current animate-pulse" : "hover:scale-110"
-            }`}
-          />
-        </button>
+          </div> */}
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ProdDetailsPrice;
+export default ProdDetailsPrice

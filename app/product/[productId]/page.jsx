@@ -1,20 +1,19 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
-import axios from "axios";
-import { useRouter } from "next/navigation";
-import Image from "next/image";
-import useCartStore from "@/store/cartStore";
-import { useSession } from "next-auth/react";
-import toast from "react-hot-toast";
 import ProductDetailsSinglePage from "@/components/ProductDetailsSinglePage.jsx";
+import useCartStore from "@/store/cartStore";
+import axios from "axios";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 export default function ProductPage({ params }) {
   const [product, setProduct] = useState(null);
+  const [colorVariants, setColorVariants] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [allReviews, setAllReviews] = useState([]);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isInWishlist, setIsInWishlist] = useState(false);
   const router = useRouter();
   const { data: session } = useSession();
@@ -26,9 +25,20 @@ export default function ProductPage({ params }) {
     const fetchProduct = async () => {
       try {
         const res = await axios.get(`/api/product/${productId}`);
-        setProduct(res.data);
+        const fetchedProduct = res.data;
+        setProduct(fetchedProduct);
+
+        // Fetch color variants if this product has a baseSlug
+        if (fetchedProduct.baseSlug) {
+          const variantsRes = await axios.get(
+            `/api/products/variants?baseSlug=${encodeURIComponent(fetchedProduct.baseSlug)}`
+          );
+          setColorVariants(variantsRes.data.variants || []);
+          console.log("Color Variants: ", variantsRes.data.variants);
+        }
+
         if (session) {
-          checkWishlistStatus(res.data._id);
+          checkWishlistStatus(fetchedProduct._id);
         }
       } catch (error) {
         if (error.response && error.response.status === 404) {
@@ -49,9 +59,6 @@ export default function ProductPage({ params }) {
     ? allReviews.reduce((acc, review) => acc + review.rating, 0) /
       allReviews.length
     : 0;
-
-
-
 
   const fetchAllReveiws = useCallback(async () => {
     try {
@@ -77,19 +84,12 @@ export default function ProductPage({ params }) {
     }
   };
 
-  const nextImage = () => {
-    setCurrentImageIndex((prevIndex) => {
-      prevIndex === product.images.length - 1 ? 0 : prevIndex + 1;
+  const handleAddToCart = (variant = {}) => {
+    addItem({
+      ...product,
+      selectedColor: variant.selectedColor || product.colorName || null,
+      selectedSize: variant.selectedSize || null,
     });
-  };
-  const prevImage = () => {
-    setCurrentImageIndex((prevIndex) => {
-      prevIndex === product.images.length - 1 ? 0 : prevIndex - 1;
-    });
-  };
-
-  const handleAddToCart = () => {
-    addItem(product);
     toast.success("Added item to cart");
   };
 
@@ -118,7 +118,7 @@ export default function ProductPage({ params }) {
   if (loading) {
     return (
       <div className="flex justify-center items-center h-screen bg-gray-100">
-        <div className="animate-spin rounded-full h-32 w-32 border-t-4 border-b-4 border-blue-400"></div>
+        <div className="animate-spin rounded-full h-32 w-32 border-t-4 border-b-4 border-black"></div>
       </div>
     );
   }
@@ -139,6 +139,7 @@ export default function ProductPage({ params }) {
   return (
     <ProductDetailsSinglePage
       product={product}
+      colorVariants={colorVariants}
       averageRating={averageRating}
       allReviews={allReviews}
       isInWishlist={isInWishlist}

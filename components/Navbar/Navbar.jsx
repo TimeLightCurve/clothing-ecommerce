@@ -1,12 +1,11 @@
 'use client'
 import axios from 'axios'
-import { Menu, X } from 'lucide-react'
+import { Menu, SearchIcon, X } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import CartIcon from '../CartIcon'
-import { Input } from '../ui/input'
 import AdminDrawer from './AdminDrawer'
 import MobileMenu from './MobileMenu'
 import NavbarLinks from './NavbarLinks'
@@ -20,14 +19,16 @@ const Navbar = () => {
   const { data: session } = useSession()
   const [isOpen, setIsOpen] = useState(false)
   const [productOpen, setProductOpen] = useState(false)
+  const [drawerSection, setDrawerSection] = useState('men')
   const [admin, setAdmin] = useState(false)
   const [seller, setSeller] = useState(false)
   const [adminPanelMob, setAdminPanelMob] = useState(false)
   const [productModile, setProductModile] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-  const [category, setCategory] = useState('Rolex')
+  const [category, setCategory] = useState('')
   const [searchTerm, setSearchTerm] = useState({ search: '' })
   const [resultArr, setResultArr] = useState([])
+  const productDrawerCloseTimeoutRef = useRef(null)
 
   const firstTwelveItems = resultArr.slice(0, 12)
   const [isSearching, setIsSearching] = useState(false)
@@ -51,8 +52,40 @@ const Navbar = () => {
 
   const handleSearchClick = () => {
     setSearchOpen(true)
+    closeProductDrawer()
+  }
+
+  const clearProductDrawerCloseTimeout = () => {
+    if (productDrawerCloseTimeoutRef.current) {
+      clearTimeout(productDrawerCloseTimeoutRef.current)
+      productDrawerCloseTimeoutRef.current = null
+    }
+  }
+
+  const openProductDrawer = (section) => {
+    clearProductDrawerCloseTimeout()
+    setDrawerSection(section)
+    setProductOpen(true)
+  }
+
+  const keepProductDrawerOpen = () => {
+    clearProductDrawerCloseTimeout()
+    setProductOpen(true)
+  }
+
+  const closeProductDrawer = () => {
+    clearProductDrawerCloseTimeout()
     setProductOpen(false)
   }
+
+  const scheduleCloseProductDrawer = () => {
+    clearProductDrawerCloseTimeout()
+    productDrawerCloseTimeoutRef.current = setTimeout(() => {
+      setProductOpen(false)
+      productDrawerCloseTimeoutRef.current = null
+    }, 500)
+  }
+  
 
   function debounce(func, timeout = 1000) {
     let timer
@@ -103,9 +136,15 @@ const Navbar = () => {
     }
   }, [searchTerm])
 
+  useEffect(() => {
+    return () => {
+      clearProductDrawerCloseTimeout()
+    }
+  }, [])
+
   return (
     <div className="z-40">
-      <div className="w-full bg-slate-50 h-14">
+      <div className="w-full bg-white h-14 z-20">
         <div className="pl-2 pt-2 md:hidden">
           {isOpen ? (
             <X
@@ -119,7 +158,7 @@ const Navbar = () => {
             />
           )}
         </div>
-        <div className="hidden md:flex justify-between">
+        <div className="hidden md:flex flex-row-reverse justify-between">
           <SearchDrawer
             searchOpen={searchOpen}
             searchTerm={searchTerm}
@@ -130,35 +169,41 @@ const Navbar = () => {
           />
           <ProductDrawer
             productOpen={productOpen}
-            setProductOpen={setProductOpen}
             category={category}
             setCategory={setCategory}
+            section={drawerSection}
+            keepProductDrawerOpen={keepProductDrawerOpen}
+            scheduleCloseProductDrawer={scheduleCloseProductDrawer}
           />
-          <div className="mt-[-17px] flex ml-4">
-            <Image
-              alt="s"
-              onClick={() => router.push('/')}
-              src="/logo1.png"
-              width={65}
-              height={35}
-              className="cursor-pointer p-2 mt-[12px]"
-            />
-            <Input
-              className="mt-7 h-8 w-44"
+
+          <div className="flex flex-row-reverse justify-center items-center gap-8 z-40 ml-12">
+            <CartIcon />
+            <SearchIcon
+              className=" h-6 w-6"
               onClick={handleSearchClick}
               placeholder="Search..."
             />
+            <UserSection session={session} />
           </div>
-          <NavbarLinks
-            session={session}
-            setProductOpen={setProductOpen}
-            setAdmin={setAdmin}
-            setSeller={setSeller}
-          />
-          <div className="z-40">
-            <CartIcon />
+
+          <div className="flex flex-row-reverse mr-4 items-center">
+            <NavbarLinks
+              session={session}
+              openProductDrawer={openProductDrawer}
+              scheduleCloseProductDrawer={scheduleCloseProductDrawer}
+              closeProductDrawer={closeProductDrawer}
+              setAdmin={setAdmin}
+              setSeller={setSeller}
+            />
+            <Image
+              alt="s"
+              onClick={() => router.push('/')}
+              src="/logo-1.png"
+              width={105}
+              height={35}
+              className="cursor-pointer p-2 mx-8"
+            />
           </div>
-          <UserSection session={session} />
         </div>
       </div>
       <div

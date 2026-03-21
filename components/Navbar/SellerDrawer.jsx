@@ -1,53 +1,62 @@
+import { AnimatePresence, motion } from 'framer-motion'
 import Link from 'next/link'
+
+const sellerLinks = [
+  { key: 'create', label: 'ایجاد محصول', href: '/create' },
+  { key: 'orders', label: 'سفارش ها', href: '/seller-orders' },
+  { key: 'products', label: 'محصولات', href: '/products' },
+]
 
 const SellerDrawer = ({ seller, category, setCategory }) => {
   return (
-    seller && (
-      <div className="h-[28%] w-[40%] dots bg-white absolute mt-[3px] ml-[50%] z-20">
-        <div className="flex justify-between w-full h-full">
-          <div className="w-full h-full flex flex-col justify-between">
-            <div>
-              <div className="bg-slate-100 h-14 w-full flex justify-center">
-                <span className="text-2xl pt-2 text-black font-bold">Seller Panel</span>
+    <AnimatePresence>
+      {seller && (
+        <motion.div
+          className="h-[50vh] w-full bg-white absolute mt-[56px] font-nian z-10"
+          dir="rtl"
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: '50vh' }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: 0.3, ease: 'easeInOut' }}
+        >
+          <motion.div
+            className="flex justify-start w-full h-full"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, delay: 0.2, ease: 'easeInOut' }}
+          >
+            <div className="w-fit h-full flex p-4 px-24 gap-12">
+              <div className="flex h-fit">
+                <div className="h-fit w-full flex justify-start">
+                  <p className="text-lg pt-10 text-black/50 font-bold text-nowrap">فروشنده</p>
+                </div>
               </div>
-              <div className="bg-gray-400 h-[2px] w-full"></div>
-            </div>
-            <div>
-              <ul>
-                {['Create Product', 'Orders', 'Products'].map((cat) => (
-                  <li
-                    key={cat}
-                    onMouseEnter={() => setCategory(cat)}
-                    className={`text-lg w-[80%] cursor-pointer py-[5px] ml-4 ${
-                      category === cat ? 'bg-sky-400/30 rounded-md fadeRight' : null
-                    }`}
-                  >
-                    <Link
-                      href={
-                        cat === 'Create Product'
-                          ? '/create'
-                          : cat === 'Orders'
-                          ? '/seller-orders'
-                          : `/${cat.toLowerCase().replace(' ', '')}`
-                      }
-                      className="pl-2 text-lg"
+              <div className="flex justify-start items-start min-w-40 pt-10">
+                <ul className="flex flex-col w-full gap-3">
+                  {sellerLinks.map((item) => (
+                    <li
+                      key={item.key}
+                      onMouseEnter={() => setCategory(item.key)}
+                      className={`text-xl w-[80%] cursor-pointer ${
+                        category === item.key ? ' text-black/70  ' : null
+                      }`}
                     >
-                      {cat}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <div className="bg-gray-50/60 h-30 w-full flex flex-col text-center justify-center items-center">
-                <div className="w-[50%] flex justify-center items-center"></div>
+                      <Link
+                        href={item.href}
+                        className="pl-2 text-xl"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </div>
-          <div className="bg-gray-400 h-[88%] mt-[2%] w-[2px]"></div>
-        </div>
-      </div>
-    )
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }
 

@@ -1,78 +1,94 @@
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 
-const NavbarLinks = ({ session, setProductOpen, setAdmin, setSeller }) => {
-  
+const NavbarLinks = ({
+  session,
+  openProductDrawer,
+  scheduleCloseProductDrawer,
+  closeProductDrawer,
+  setAdmin,
+  setSeller,
+}) => {
   return (
-    <ul className="flex pt-2">
-      <li className="px-2">
+    <ul className="flex h-full items-center">
+      <li className="">
         <Button
-          onMouseEnter={() => setProductOpen(true)}
-          onClick={() => setProductOpen((prev) => !prev)}
+          onMouseEnter={() => openProductDrawer('men')}
+          onMouseLeave={scheduleCloseProductDrawer}
+          // onClick={() => setProductOpen((prev) => !prev)}
         >
-          <span className="text-lg no-underline transition-all duration-300 hover:text-sky-400/90">
-            Stones Models
+          <span className="text-lg font-nian font-black no-underline transition-all duration-300 hover:text-black text-black/40">
+            مردانه
           </span>
         </Button>
       </li>
-      <li className="px-2">
-        <Button>
-          <Link href="/blog">
-            <span className="text-lg no-underline transition-all duration-300 hover:text-sky-400/90">
-              Blog
-            </span>
-          </Link>
+      <li className="">
+        <Button
+          onMouseEnter={() => openProductDrawer('women')}
+          onMouseLeave={scheduleCloseProductDrawer}
+        >
+          <span className="text-lg font-nian font-black no-underline transition-all duration-300 hover:text-black text-black/40">
+            زنانه
+          </span>
         </Button>
       </li>
-      <li className="px-2">
-        <Button>
-          <Link href="/contact">
-            <span className="text-lg no-underline transition-all duration-300 hover:text-sky-400/90">
-              Contact
-            </span>
-          </Link>
+      <li className="">
+        <Button
+          onMouseEnter={() => openProductDrawer('kid')}
+          onMouseLeave={scheduleCloseProductDrawer}
+        >
+          <span className="text-lg font-nian font-black no-underline transition-all duration-300 hover:text-black text-black/40">
+            کودک
+          </span>
         </Button>
       </li>
-      <li className="px-2">
-        <Button>
+      <li className="">
+        <Button onMouseEnter={closeProductDrawer}>
           <Link href="/about">
-            <span className="text-lg no-underline transition-all duration-300 hover:text-sky-400/90">
-              About
+            <span className="text-lg font-nian font-black no-underline transition-all duration-300 hover:text-black text-black/40">
+              درباره ما
             </span>
           </Link>
         </Button>
       </li>
-      {session?.user && !session?.user?.admin && !session?.user?.seller && (
-        <li className="px-2">
+      {/* {session?.user && !session?.user?.admin && !session?.user?.seller && (
+        <li className="">
           <Button>
             <Link href="/register-seller">
-              <span className="text-lg no-underline transition-all duration-300 hover:text-sky-400/90">
+              <span className="text-lg font-nian font-black no-underline transition-all duration-300 hover:text-black text-black/40">
                 Become a seller
               </span>
             </Link>
           </Button>
         </li>
-      )}
-      {session?.user?.seller && (
-        <li className="px-2">
+      )} */}
+      {session?.user?.seller && !session?.user?.admin && (
+        <li className="">
           <Button
-            onMouseEnter={() => setSeller(true)}
+            onMouseEnter={() => {
+              closeProductDrawer()
+              setSeller(true)
+            }}
             onClick={() => setSeller((prev) => !prev)}
           >
-            <span className="text-lg no-underline transition-all duration-300 hover:text-emerald-600/90">
-              Seller Panel
+            <span className="text-lg font-nian font-black  no-underline transition-all duration-300 hover:text-emerald-600/90 text-black/60">
+              پنل فروشنده
             </span>
           </Button>
         </li>
       )}
       {session?.user?.admin && (
-        <li className="px-2">
+        <li className="">
           <Button
-            onMouseEnter={() => setAdmin(true)}
+            onMouseEnter={() => {
+              closeProductDrawer()
+              setAdmin(true)
+            }}
+            onMouseLeave={() => setAdmin(false)}
             onClick={() => setAdmin((prev) => !prev)}
           >
-            <span className="text-lg no-underline transition-all duration-300 hover:text-emerald-600/90">
-              Admin Panel
+            <span className="text-lg font-nian font-black no-underline transition-all duration-300 hover:text-emerald-600/90 text-black/60">
+              پنل مدیریت
             </span>
           </Button>
         </li>

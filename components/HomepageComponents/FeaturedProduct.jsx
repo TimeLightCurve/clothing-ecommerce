@@ -1,21 +1,20 @@
 
-import React, { useState, useEffect } from "react";
+import HeroImageFallback from "@/public/heroimage1.jpg";
+import axios from "axios";
+import { motion } from "framer-motion";
+import {
+    Box,
+    Clock,
+    Droplet,
+    Ruler,
+    Shield,
+    Star,
+    Tag,
+    Watch
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Clock,
-  Tag,
-  Droplet,
-  Watch,
-  Star,
-  Heart,
-  Box,
-  Ruler,
-  Shield,
-} from "lucide-react";
-import { motion } from "framer-motion";
-import axios from "axios";
-import HeroImageFallback from "@/public/heroimage1.jpg";
+import { useEffect, useState } from "react";
 
 const FeaturedProduct = () => {
   const [featuredWatch1, setFeaturedWatch1] = useState(null);
@@ -95,7 +94,7 @@ const FeaturedProduct = () => {
           <div className="md:flex">
             <div className="relative group">
               <Image
-                src={featuredWatch1?.images[0] || HeroImageFallback}
+                src={featuredWatch1?.displayImage || featuredWatch1?.images?.[0] || HeroImageFallback}
                 alt={featuredWatch1?.name || "Featured stone"}
                 width={800}
                 height={600}

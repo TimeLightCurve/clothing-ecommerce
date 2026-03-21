@@ -1,8 +1,8 @@
-import React, { useEffect, useState, useRef } from "react";
 import useCartStore from "@/store/cartStore";
+import { AnimatePresence, motion } from "framer-motion";
+import { Minus, Plus, ShoppingCart, Trash2, X } from "lucide-react";
 import Image from "next/image";
-import { Trash2, ShoppingCart, X, Minus, Plus } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 const MobileCart = ({ isOpen, onClose }) => {
   const [isLoading, setIsLoading] = useState(true);
@@ -88,7 +88,7 @@ const MobileCart = ({ isOpen, onClose }) => {
                       className="flex items-center p-3 border border-gray-200 rounded-lg bg-gray-50"
                     >
                       <Image
-                        src={item?.images[0]}
+                        src={item?.displayImage || item?.images?.[0]}
                         width={60}
                         height={60}
                         className="rounded-md object-cover mr-3"

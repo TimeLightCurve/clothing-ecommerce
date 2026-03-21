@@ -1,79 +1,140 @@
-import React from "react";
-import Link from "next/link";
-import { Input } from "../ui/input";
+import useNavigationStore from '@/store/navigationStore'
+import { AnimatePresence, motion } from 'framer-motion'
+import Link from 'next/link'
+import { useEffect, useMemo } from 'react'
 
 const ProductDrawer = ({
   productOpen,
-  setProductOpen,
   category,
   setCategory,
+  section,
+  keepProductDrawerOpen,
+  scheduleCloseProductDrawer,
 }) => {
+  const navigationByType = useNavigationStore((state) => state.navigationByType)
+  const loadingByType = useNavigationStore((state) => state.loadingByType)
+  const fetchNavigation = useNavigationStore((state) => state.fetchNavigation)
+
+  useEffect(() => {
+    if (!productOpen || !section) {
+      return
+    }
+
+    fetchNavigation(section)
+  }, [fetchNavigation, productOpen, section])
+
+  useEffect(() => {
+    setCategory('')
+  }, [section, setCategory])
+
+  const navigation = navigationByType[section] || { brands: [], categories: [] }
+  const loading = Boolean(loadingByType[section])
+
+  const brandOptions = useMemo(() => {
+    return (navigation.brands || [])
+      .map((brand) => [brand.toLowerCase(), brand])
+      .map(([key, label]) => ({ key, label }))
+      .sort((firstBrand, secondBrand) => firstBrand.label.localeCompare(secondBrand.label))
+  }, [navigation.brands])
+
+  const categoryOptions = useMemo(() => {
+    return (navigation.categories || [])
+      .map((categoryName) => [categoryName.toLowerCase(), categoryName])
+      .map(([key, label]) => ({ key, label }))
+      .sort((firstCategory, secondCategory) =>
+        firstCategory.label.localeCompare(secondCategory.label),
+      )
+  }, [navigation.categories])
+
+  const createItemSlug = (value) => value.toLowerCase().replace(/\s+/g, '')
+
   return (
-    productOpen && (
-      <div
-        className="h-[42%] w-[40%] dots bg-white z-20 absolute mt-[59px] ml-[10%]"
-        onMouseLeave={() => setProductOpen(false)}
-        onMouseEnter={() => setProductOpen(true)}
-      >
-        <div className="flex justify-between  w-full h-full">
-          <div className=" w-full h-full flex flex-col justify-between">
-            <div>
-              <div className="bg-slate-100 h-14 w-full flex justify-center">
-                <p className="text-2xl pt-2 text-black font-bold">Category</p>
-              </div>
-              <div className="bg-gray-400 h-[2px] w-full"></div>
-            </div>
-            <div>
-              <ul>
-                {[
-                  "Rolex",
-                  "Patek Philipe",
-                  "Audemars Piguet",
-                  "Richar Mille",
-                  "Omega",
-                  "IWC",
-                  "Cartier",
-                  "Tudor",
-                ].map((cat) => (
-                  <li
-                    key={cat}
-                    onMouseEnter={() => setCategory(cat)}
-                    className={`text-lg w-[80%] cursor-pointer py-[5px] ml-4 ${
-                      category === cat
-                        ? " bg-sky-400/30 rounded-md fadeRight"
-                        : null
-                    }`}
-                  >
-                    <Link
-                      href={`/products/brand/${cat
-                        .toLowerCase()
-                        .replace(" ", "")}`}
-                      className="pl-2 text-lg"
-                    >
-                      {cat}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <div className="bg-gray-400 h-[2px] w-full"></div>
-              <div className="bg-gray-50/60 h-30 w-full flex flex-col text-center justify-center items-center">
-                <p className="text-2xl  mt-4">Subscribe to our Newsletter!</p>
-                <div className="w-[50%] flex justify-center items-center">
-                  <Input
-                    placeholder="Your E-Mail"
-                    className="text-center w-full mb-6"
-                  />
+    <AnimatePresence>
+      {productOpen && (
+        <motion.div
+          className="h-[50vh] w-[100%] bg-white absolute mt-[56px] font-nian z-10"
+          onMouseLeave={scheduleCloseProductDrawer}
+          onMouseEnter={keepProductDrawerOpen}
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: '50vh' }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: 0.3, ease: 'easeInOut' }}
+        >
+          <motion.div
+            className="flex justify-start w-full h-full"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, delay: 0.2, ease: 'easeInOut' }}
+          >
+            <div className="w-fit h-full flex p-4 px-24 gap-12">
+              <div className="flex h-fit">
+                <div className="h-fit w-full flex justify-start">
+                  <p className="text-lg pt-10 text-black/50 font-bold text-nowrap">برند ها</p>
                 </div>
               </div>
+              <div className="flex justify-start items-start min-w-28 pt-10">
+                <ul className="flex flex-col w-full gap-3">
+                  {brandOptions.map((brandOption) => (
+                    <li
+                      key={brandOption.key}
+                      onMouseEnter={() => setCategory(brandOption.key)}
+                      className={`text-xl w-[80%] cursor-pointer ${
+                        category === brandOption.key ? ' text-black/70  ' : null
+                      }`}
+                    >
+                      <Link
+                        href={`/products/brand/${createItemSlug(brandOption.label)}?type=${section}`}
+                        className="pl-2 text-xl"
+                      >
+                        {brandOption.label}
+                      </Link>
+                    </li>
+                  ))}
+                  {!loading && brandOptions.length === 0 && (
+                    <li className="text-lg text-slate-500">موردی برای این بخش وجود ندارد.</li>
+                  )}
+                  {loading && <li className="text-lg text-slate-500">در حال بارگذاری...</li>}
+                </ul>
+              </div>
             </div>
-          </div>
-          <div className="bg-gray-400 h-[88%] mt-[2%] w-[2px]"></div>
-        </div>
-      </div>
-    )
-  );
-};
 
-export default ProductDrawer;
+            <div className="w-fit h-full flex p-4 px-24 gap-12">
+              <div className="flex h-fit">
+                <div className="h-fit w-full flex justify-start">
+                  <p className="text-lg pt-10 text-black/50 font-bold text-nowrap">دسته بندی</p>
+                </div>
+              </div>
+              <div className="flex justify-start items-start min-w-28 mr-6 pt-10">
+                <ul className="flex flex-col w-full gap-3">
+                  {categoryOptions.map((categoryOption) => (
+                    <li
+                      key={categoryOption.key}
+                      onMouseEnter={() => setCategory(categoryOption.key)}
+                      className={`text-lg w-[80%] cursor-pointer ${
+                        category === categoryOption.key ? ' text-black/70  ' : null
+                      }`}
+                    >
+                      <Link
+                        href={`/products/category/${createItemSlug(categoryOption.label)}?type=${section}`}
+                        className="pl-2 text-xl"
+                      >
+                        {categoryOption.label}
+                      </Link>
+                    </li>
+                  ))}
+                  {!loading && categoryOptions.length === 0 && (
+                    <li className="text-lg text-slate-500">موردی برای این بخش وجود ندارد.</li>
+                  )}
+                  {loading && <li className="text-lg text-slate-500">در حال بارگذاری...</li>}
+                </ul>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
+
+export default ProductDrawer

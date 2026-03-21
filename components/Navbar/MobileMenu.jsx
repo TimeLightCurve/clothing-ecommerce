@@ -1,11 +1,11 @@
-import React, { useEffect } from "react";
-import Link from "next/link";
-import { Input } from "../ui/input";
-import CartIconMobile from "../CartIconMobile";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
+import { ChevronRight, Star, X } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
-import { Star, ChevronRight, X } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect } from "react";
+import CartIconMobile from "../CartIconMobile";
+import { Input } from "../ui/input";
 
 const MobileMenu = ({
   isOpen,
@@ -125,7 +125,7 @@ const MobileMenu = ({
                           href={`/product/${prod._id}`}
                         >
                           <Image
-                            src={prod.images[0] || "/placeholder-watch.jpg"}
+                            src={prod.displayImage || prod.images?.[0] || "/placeholder-watch.jpg"}
                             alt={prod.name}
                             width={150}
                             height={150}
