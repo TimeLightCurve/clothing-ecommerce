@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose'
 
 const orderSchema = new mongoose.Schema(
   {
@@ -31,6 +31,14 @@ const orderSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    stripeSessionId: {
+      type: String,
+      default: '',
+    },
+    stripePaymentIntentId: {
+      type: String,
+      default: '',
+    },
     cartProducts: [
       {
         product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },
@@ -44,8 +52,8 @@ const orderSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['pending', 'processing', 'shipped', 'delivered', 'cancelled', 'payment_failed'],
-      default: 'pending',
+      enum: ['processing', 'shipped', 'delivered', 'cancelled', 'payment_failed'],
+      required: true,
     },
     total: {
       type: Number,
@@ -60,9 +68,9 @@ const orderSchema = new mongoose.Schema(
       default: Date.now,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 )
 
-const Order = mongoose.models.Order || mongoose.model("Order", orderSchema);
+const Order = mongoose.models.Order || mongoose.model('Order', orderSchema)
 
-export default Order;
+export default Order

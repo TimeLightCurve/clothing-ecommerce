@@ -16,9 +16,10 @@ import {
   ShoppingBag,
   User as UserIcon,
 } from 'lucide-react'
-import { useSession } from 'next-auth/react'
+import { useSession, signOut } from 'next-auth/react'
 import { useEffect, useState } from 'react'
 import toast, { Toaster } from 'react-hot-toast'
+
 
 const ProfilePage = () => {
   const { data: session, update } = useSession()
@@ -52,7 +53,7 @@ const ProfilePage = () => {
       const res = await axios.put('/api/updateUser', {
         email: profile.email,
         name: profile.name,
-        newEmail: profile.email,
+        // newEmail: profile.email,
       })
 
       if (res.status === 200) {
@@ -93,24 +94,24 @@ const ProfilePage = () => {
                 name="name"
                 value={profile.name}
                 onChange={handleChange}
-                className="flex-grow bg-white  px-4 py-2 transition-all duration-300"
+                className="flex-grow bg-white  px-4 py-2 transition-all duration-300 text-lg"
               />
             ) : (
               <span className="flex-grow text-lg font-medium text-gray-700">{profile.name}</span>
-            )}
+             )} 
           </div>
           <div className="flex items-center space-x-4 space-x-reverse p-2 bg-white transition-all duration-300 ">
             <Mail className="text-[#535C91] w-6 h-6" />
-            {isEditing ? (
+            {/* {isEditing ? (
               <Input
                 name="email"
                 value={profile.email}
                 onChange={handleChange}
                 className="flex-grow bg-white  px-4 py-2 transition-all duration-300"
               />
-            ) : (
+            ) : ( */}
               <span className="flex-grow text-lg font-medium text-gray-700">{profile.email}</span>
-            )}
+            {/* )} */}
           </div>
           {(profile.admin || profile.seller) && (
             
@@ -130,7 +131,7 @@ const ProfilePage = () => {
         {isEditing ? (
           <Button
             onClick={handleSave}
-            className="bg-gradient-to-r from-emerald-600 to-emerald-800 text-white px-6 py-3 font-semibold flex items-center space-x-2 space-x-reverse transition-all duration-300 hover:from-emerald-700 hover:to-emerald-900 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
+            className="bg-black text-white px-6 py-3 rounded-none font-semibold flex items-center space-x-2 space-x-reverse transition-all duration-300 hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
           >
             <Save className="w-5 h-5" />
             <span>ذخیره تغییرات</span>
@@ -138,7 +139,7 @@ const ProfilePage = () => {
         ) : (
           <Button
             onClick={handleEdit}
-            className="bg-[#535C91] text-white px-6 py-3 font-semibold flex items-center space-x-2 space-x-reverse transition-all duration-300 focus:outline-none"
+            className="bg-black text-white px-6 py-3 rounded-none font-semibold flex items-center space-x-2 space-x-reverse transition-all duration-300 hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
           >
             <Edit2 className="w-5 h-5" />
             <span>ویرایش پروفایل</span>
@@ -155,7 +156,7 @@ const ProfilePage = () => {
   if (!session) {
     return (
       <div
-        className="flex justify-center items-center h-screen text-2xl font-bold text-gray-600"
+        className="flex justify-center items-center h-screen text-4xl font-black text-gray-600 font-nian"
         dir="rtl"
       >
         در حال بارگذاری...
@@ -200,6 +201,7 @@ const ProfilePage = () => {
               { id: 'orders', label: 'سفارش‌ها', icon: ShoppingBag },
               { id: 'wishlist', label: 'علاقه‌مندی‌ها', icon: Heart },
               { id: 'settings', label: 'تنظیمات', icon: Settings },
+              { id: 'logout', label: 'خروج از حساب', icon: UserIcon, onClick: () => signOut() },
             ].map((item) => (
               <Button
                 key={item.id}
@@ -207,7 +209,13 @@ const ProfilePage = () => {
                 className={`w-full justify-start py-2 sm:py-8 px-3 sm:px-4 bg-white hover:bg-white text-black transition-all duration-300 ${
                   activeTab === item.id ? 'text-5xl font-black' : 'text-2xl hover:text-gray-700 font-bold '
                 }`}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  if (item.onClick) {
+                    item.onClick()
+                  } else {
+                    setActiveTab(item.id)
+                  }
+                }}
               >
                 {/* <item.icon
                   className={`mr-2 sm:mr-3 h-4 w-4 sm:h-5 sm:w-5 ${

@@ -1,58 +1,56 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import Image from "next/image";
-import trustpilot from "@/public/trustpilotsvg.svg";
-import customerImage1 from "@/public/customer1.jpg";
-import customerImage2 from "@/public/customer2.jpg";
-import customerImage3 from "@/public/customer3.jpg";
-import watch1 from "@/public/watch3.png";
-import watch2 from "@/public/watch4.png";
-import watch3 from "@/public/watch12.png";
+import customerImage1 from '@/public/customer1.jpg'
+import customerImage2 from '@/public/customer2.jpg'
+import customerImage3 from '@/public/customer3.jpg'
+import trustpilot from '@/public/trustpilotsvg.svg'
+import watch3 from '@/public/watch12.png'
+import watch1 from '@/public/watch3.png'
+import watch2 from '@/public/watch4.png'
+import { motion } from 'framer-motion'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import Image from 'next/image'
+import { useState } from 'react'
 
 const reviews = [
   {
     id: 1,
     rating: 5,
     text: "The 2 stones (Seiko Panerai Luminor and Seiko Datejust) are great! The finishing and the quality of the stones are really high. The communication with the seller was impeccable and the support too. I'll buy for sure other stones from Moddy's.",
-    author: "Giovanni",
-    date: "Mar 20, 2024",
+    author: 'Giovanni',
+    date: 'Mar 20, 2024',
     customerImage: customerImage1,
     watchImage: watch1,
   },
   {
     id: 2,
     rating: 4,
-    text: "Everything, from communication, shipment and support, Seikomoddys went over and beyond to make sure I was happy. The stone looks amazing, even better than expected. When it came to adjust the bracelet with the provided tools, they even supported me with a video back to back, to identify my error. Highly recommended them!",
-    author: "Ferid Ben Othman",
-    date: "Sep 11, 2023",
+    text: 'Everything, from communication, shipment and support, Seikomoddys went over and beyond to make sure I was happy. The stone looks amazing, even better than expected. When it came to adjust the bracelet with the provided tools, they even supported me with a video back to back, to identify my error. Highly rOtisended them!',
+    author: 'Ferid Ben Othman',
+    date: 'Sep 11, 2023',
     customerImage: customerImage2,
     watchImage: watch2,
   },
   {
     id: 3,
     rating: 5,
-    text: "I couldn't be happier with my custom Seiko from Moddys. The craftsmanship is outstanding, and the NH35 automatic movement ensures precision. The stone was assembled with such attention to detail, using high-end materials. It's truly a unique piece that stands out. Highly recommend!",
-    author: "Muhammad Hussain",
-    date: "Nov 3, 2023",
+    text: "I couldn't be happier with my custom Seiko from Moddys. The craftsmanship is outstanding, and the NH35 automatic movement ensures precision. The stone was assembled with such attention to detail, using high-end materials. It's truly a unique piece that stands out. Highly rOtisend!",
+    author: 'Muhammad Hussain',
+    date: 'Nov 3, 2023',
     customerImage: customerImage3,
     watchImage: watch3,
   },
-];
+]
 
 const WatchReviewSlider = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [direction, setDirection] = useState(0)
   const nextSlide = () => {
-    setDirection(1);
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % reviews.length);
-  };
+    setDirection(1)
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % reviews.length)
+  }
   const prevSlide = () => {
-    setDirection(-1);
-    setCurrentIndex(
-      (prevIndex) => (prevIndex - 1 + reviews.length) % reviews.length
-    );
-  };
+    setDirection(-1)
+    setCurrentIndex((prevIndex) => (prevIndex - 1 + reviews.length) % reviews.length)
+  }
 
   return (
     <div className="mx-auto sm:h-[48rem] h-[30rem] px-4 sm:px-12 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl shadow-lg overflow-hidden">
@@ -76,9 +74,8 @@ const WatchReviewSlider = () => {
         </button>
         <div className="flex items-center overflow-hidden w-full">
           {[-1, 0, 1].map((offset) => {
-            const reviewIndex =
-              (currentIndex + offset + reviews.length) % reviews.length;
-            const review = reviews[reviewIndex];
+            const reviewIndex = (currentIndex + offset + reviews.length) % reviews.length
+            const review = reviews[reviewIndex]
             return (
               <motion.div
                 key={reviewIndex}
@@ -91,15 +88,16 @@ const WatchReviewSlider = () => {
                   opacity: 1,
                 }}
                 transition={{ duration: 0.3 }}
-                className={`flex-shrink-0 w-full sm:w-1/3 ${
-                  offset === 0 ? "z-10" : "z-0"
-                }`}
+                className={`flex-shrink-0 w-full sm:w-1/3 ${offset === 0 ? 'z-10' : 'z-0'}`}
               >
                 <div className="bg-white p-4 rounded-xl mb-12 shadow-xl flex flex-col h-[26rem] sm:h-[27rem]">
                   <div className="flex items-center mb-2">
                     <p className="pr-1">Stars:</p>
                     {[...Array(review.rating)].map((_, i) => (
-                      <span key={i} className="text-yellow-400 text-xl">
+                      <span
+                        key={i}
+                        className="text-yellow-400 text-xl"
+                      >
                         ★
                       </span>
                     ))}
@@ -132,7 +130,7 @@ const WatchReviewSlider = () => {
                   </div>
                 </div>
               </motion.div>
-            );
+            )
           })}
         </div>
         <button
@@ -147,16 +145,14 @@ const WatchReviewSlider = () => {
           <div
             key={index}
             className={`h-3 w-3 rounded-full mx-1 transition-all duration-300 cursor-pointer ${
-              index === currentIndex
-                ? "bg-green-500 scale-125"
-                : "bg-gray-300 hover:bg-gray-400"
+              index === currentIndex ? 'bg-green-500 scale-125' : 'bg-gray-300 hover:bg-gray-400'
             }`}
             onClick={() => setCurrentIndex(index)}
           />
         ))}
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default WatchReviewSlider;
+export default WatchReviewSlider

@@ -1,167 +1,100 @@
-"use client";
-import { Mail, Lock, User, AlertCircle, Eye, EyeOff } from "lucide-react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
-import { signIn, useSession } from "next-auth/react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { FaGoogle } from "react-icons/fa";
-import { motion } from "framer-motion";
-import axios from "axios";
-
-const AnimatedBackground = () => {
-  return (
-    <svg
-      className="absolute inset-0 w-full h-full"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <defs>
-        <linearGradient
-          id="grad1"
-          x1="0%"
-          y1="0%"
-          x2="100%"
-          y2="100%"
-        >
-          <stop
-            offset="0%"
-            stopColor="#4F46E5"
-            stopOpacity="0.2"
-          />
-          <stop
-            offset="100%"
-            stopColor="#7C3AED"
-            stopOpacity="0.2"
-          />
-        </linearGradient>
-      </defs>
-      <rect
-        width="100%"
-        height="100%"
-        fill="url(#grad1)"
-      />
-      {[...Array(20)].map((_, i) => (
-        <motion.circle
-          key={i}
-          r={Math.random() * 20 + 10}
-          fill="#fff"
-          initial={{
-            opacity: Math.random() * 0.5 + 0.1,
-            x: Math.random() * 100 + '%',
-            y: Math.random() * 100 + '%',
-          }}
-          animate={{
-            x: Math.random() * 100 + '%',
-            y: Math.random() * 100 + '%',
-          }}
-          transition={{
-            duration: Math.random() * 10 + 20,
-            repeat: Infinity,
-            repeatType: 'reverse',
-          }}
-        />
-      ))}
-    </svg>
-  )
-}
+'use client'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import axios from 'axios'
+import { motion } from 'framer-motion'
+import { AlertCircle, Eye, EyeOff, Lock, Mail, User } from 'lucide-react'
+import { signIn, useSession } from 'next-auth/react'
+import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { FaGoogle } from 'react-icons/fa'
 
 const Signup = () => {
-  const router = useRouter();
-  const { data: session, status } = useSession();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const router = useRouter()
+  const { data: session, status } = useSession()
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
   const [user, setUser] = useState({
-    name: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-  });
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    name: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+  })
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
-  //handle the input changes aka when a user is typing something
   const handleInputChange = (event) => {
-    const { name, value } = event.target;
-    setUser((prevInfo) => ({ ...prevInfo, [name]: value }));
-  };
+    const { name, value } = event.target
+    setUser((prevInfo) => ({ ...prevInfo, [name]: value }))
+  }
 
-  //handle the submit form
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
+    e.preventDefault()
+    setLoading(true)
+    setError('')
 
     try {
-      if (
-        !user.name ||
-        !user.email ||
-        !user.password ||
-        !user.confirmPassword
-      ) {
-        setError("Please fill in all the fields!");
-        return;
+      if (!user.name || !user.email || !user.password || !user.confirmPassword) {
+        setError('لطفاً تمام فیلدها را پر کنید')
+        return
       }
 
-      const emailRegex = /^([a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$/;
+      const emailRegex = /^([a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$/
 
       if (!emailRegex.test(user.email)) {
-        setError("Please provide a email adress!");
-        return;
+        setError('لطفاً یک ایمیل معتبر وارد کنید')
+        return
       }
 
       if (user.password !== user.confirmPassword) {
-        setError("Please provide matching passwords");
+        setError('رمز عبور و تأیید آن باید یکسان باشند')
+        return
       }
 
-      //register the user
-
-      const res = await axios.post("/api/register", {
+      const res = await axios.post('/api/register', {
         name: user.name,
         email: user.email,
         password: user.password,
-      });
+      })
 
       if (res.status === 200 || res.status === 201) {
-        console.log("User registered successfully!");
-
-        //sign in the user
-        const signInResult = await signIn("credentials", {
+        const signInResult = await signIn('credentials', {
           email: user.email,
           password: user.password,
           redirect: false,
-        });
+        })
 
         if (signInResult.error) {
-          setError("Error signing in");
+          setError('خطا در ورود به حساب')
         } else {
-          router.push("/dashboard");
+          router.push('/dashboard')
         }
       }
     } catch (error) {
-      console.log(error);
-      setError(
-        error.response?.data?.error || "An error occured during registration"
-      );
+      console.log(error)
+      setError(error.response?.data?.error || 'خطا در هنگام ثبت نام رخ داد')
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   useEffect(() => {
-    if (status === "authenticated" && session?.user) {
-      router.push("/");
+    if (status === 'authenticated' && session?.user) {
+      router.push('/')
     }
-  }, [status, session, router]);
+  }, [status, session, router])
 
   return (
-    <div className="flex justify-center items-center min-h-screen overflow-hidden bg-blue-100 relative">
-      <AnimatedBackground />
+    <div
+      className="flex justify-center items-center min-h-screen overflow-hidden bg-white relative text-right font-nian"
+      dir="rtl"
+    >
       <motion.div
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="bg-white p-8 rounded-lg shadow-2xl w-full max-w-md relative z-10"
+        className="bg-white border border-black p-8 w-full max-w-md relative z-10"
       >
         <div className="text-center mb-8">
           <Image
@@ -171,31 +104,34 @@ const Signup = () => {
             height={80}
             className="mx-auto mb-4"
           />
-          <h2 className="text-3xl font-bold text-gray-800">Create Account</h2>
-          <p className="text-gray-600">Sign up to get started</p>
+          <h2 className="text-3xl font-bold text-gray-800">ایجاد حساب کاربری</h2>
+          <p className="text-gray-600">برای شروع ثبت نام کنید</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-6"
+        >
           <div>
             <label
               htmlFor="name"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="block text-md font-medium text-gray-700 mb-1"
             >
-              Full Name
+              نام کامل
             </label>
             <div className="relative">
               <Input
                 type="text"
                 name="name"
                 id="name"
-                placeholder="John Doe"
+                placeholder="مثلاً علی رضایی"
                 value={user.name}
                 onChange={handleInputChange}
-                className="pl-10 w-full"
+                className="pr-10 w-full text-md rounded-none border-black text-right"
                 required
               />
               <User
-                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
                 size={18}
               />
             </div>
@@ -204,9 +140,9 @@ const Signup = () => {
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="block text-md font-medium text-gray-700 mb-1"
             >
-              Email Address
+              ایمیل
             </label>
             <div className="relative">
               <Input
@@ -216,11 +152,11 @@ const Signup = () => {
                 placeholder="you@example.com"
                 value={user.email}
                 onChange={handleInputChange}
-                className="pl-10 w-full"
+                className="pr-10 w-full text-md rounded-none border-black text-right"
                 required
               />
               <Mail
-                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
                 size={18}
               />
             </div>
@@ -229,29 +165,29 @@ const Signup = () => {
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="block text-md font-medium text-gray-700 mb-1"
             >
-              Password
+              رمز عبور
             </label>
             <div className="relative">
               <Input
-                type={showPassword ? "text" : "password"}
+                type={showPassword ? 'text' : 'password'}
                 name="password"
                 id="password"
                 placeholder="••••••••"
                 value={user.password}
                 onChange={handleInputChange}
-                className="pl-10 pr-10 w-full"
+                className="pr-10 pl-10 text-md w-full rounded-none border-black text-right"
                 required
               />
               <Lock
-                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
                 size={18}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
               >
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
@@ -261,29 +197,29 @@ const Signup = () => {
           <div>
             <label
               htmlFor="confirmPassword"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="block text-md font-medium text-gray-700 mb-1"
             >
-              Confirm Password
+              تأیید رمز عبور
             </label>
             <div className="relative">
               <Input
-                type={showConfirmPassword ? "text" : "password"}
+                type={showConfirmPassword ? 'text' : 'password'}
                 name="confirmPassword"
                 id="confirmPassword"
                 placeholder="••••••••"
                 value={user.confirmPassword}
                 onChange={handleInputChange}
-                className="pl-10 pr-10 w-full"
+                className="pr-10 pl-10 text-md w-full rounded-none border-black text-right"
                 required
               />
               <Lock
-                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
                 size={18}
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
               >
                 {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
@@ -294,9 +230,12 @@ const Signup = () => {
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-red-500 text-sm flex items-center"
+              className="text-red-500 text-md flex items-center"
             >
-              <AlertCircle size={16} className="mr-2" />
+              <AlertCircle
+                size={16}
+                className="ml-2"
+              />
               {error}
             </motion.div>
           )}
@@ -304,10 +243,10 @@ const Signup = () => {
           <Button
             variant="default"
             type="submit"
-            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white"
+            className="w-full text-lg font-black rounded-none py-6 bg-black hover:bg-gray-800 text-white"
             disabled={loading}
           >
-            {loading ? "Creating Account..." : "Sign Up"}
+            {loading ? 'در حال ثبت نام...' : 'ثبت نام'}
           </Button>
         </form>
 
@@ -316,36 +255,34 @@ const Signup = () => {
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-gray-300"></div>
             </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-white text-gray-500">
-                Or sign up with
-              </span>
+            <div className="relative flex justify-center text-md">
+              <span className="px-2 bg-white text-gray-500">یا با این روش ادامه دهید</span>
             </div>
           </div>
 
           <div className="mt-6">
             <Button
-              onClick={() => signIn("google")}
-              className="w-full bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
+              onClick={() => signIn('google')}
+              className="w-full text-lg font-black py-6 bg-white rounded-none border border-black text-black hover:bg-gray-50"
             >
-              <FaGoogle className="mr-2" />
-              Sign up with Google
+              <FaGoogle className="ml-2" />
+              ثبت نام با گوگل
             </Button>
           </div>
         </div>
 
-        <p className="mt-8 text-center text-sm text-gray-600">
-          Already have an account?{" "}
+        <p className="mt-8 text-center text-lg text-gray-600">
+          حساب کاربری دارید؟{' '}
           <a
             href="/login"
-            className="font-medium text-indigo-600 hover:text-indigo-500"
+            className="font-black text-xl text-black hover:text-gray-800"
           >
-            Sign in
+            ورود
           </a>
         </p>
       </motion.div>
     </div>
-  );
-};
+  )
+}
 
-export default Signup;
+export default Signup

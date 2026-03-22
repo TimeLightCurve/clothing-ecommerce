@@ -1,7 +1,5 @@
 import connect from '@/utils/config/dbConnection'
-import Order from '@/utils/models/Order'
 import { Product } from '@/utils/models/Product'
-import SellerOrder from '@/utils/models/SellerOrder'
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 
@@ -45,7 +43,7 @@ export async function POST(req) {
       console.error('Error fetching products:', error)
       return NextResponse.json(
         { error: 'Error fetching products', details: error.message },
-        { status: 500 }
+        { status: 500 },
       )
     }
 
@@ -80,6 +78,7 @@ export async function POST(req) {
             product: productInfo._id,
             quantity: quantity,
             price: productInfo.price,
+            seller: productInfo.seller,
           })
         }
       } else {
@@ -90,43 +89,16 @@ export async function POST(req) {
     console.log('Line items:', line_items)
     console.log('Total:', total)
 
-    // Create the order
-    let orderDoc
-    try {
-      orderDoc = await Order.create({
-        name,
-        email,
-        city,
-        postalCode,
-        streetAddress, // Ensure this matches the field name in the schema
-        country,
-        paid: false,
-        cartProducts: orderCartProducts,
-        total,
-        user,
-      })
-      console.log('Order created:', orderDoc)
-
-      orderCartProducts.map(async (product) => {
-        sellerOrderDoc = await SellerOrder.create({
-          name,
-          email,
-          city,
-          postalCode,
-          streetAddress, // Ensure this matches the field name in the schema
-          country,
-          paid: false,
-          cartProducts: product,
-          seller: product.seller,
-          user,
-        })
-      })
-    } catch (error) {
-      console.error('Error creating order:', error)
-      return NextResponse.json(
-        { error: 'Error creating order', details: error.message },
-        { status: 500 }
-      )
+    const orderData = {
+      name,
+      email,
+      city,
+      postalCode,
+      streetAddress,
+      country,
+      user,
+      cartProducts: orderCartProducts,
+      total,
     }
 
     // Create Stripe checkout session
@@ -136,10 +108,15 @@ export async function POST(req) {
         payment_method_types: ['card'],
         line_items,
         mode: 'payment',
-        success_url: `${process.env.NEXT_PUBLIC_URL}/checkout/success?orderId=${orderDoc._id}`,
+        success_url: `${process.env.NEXT_PUBLIC_URL}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${process.env.NEXT_PUBLIC_URL}/checkout/canceled`,
         metadata: {
-          orderId: orderDoc._id.toString(),
+          orderData: JSON.stringify(orderData),
+        },
+        payment_intent_data: {
+          metadata: {
+            orderData: JSON.stringify(orderData),
+          },
         },
       })
       console.log('Stripe session created:', session.id)
@@ -147,7 +124,7 @@ export async function POST(req) {
       console.error('Error creating Stripe session:', error)
       return NextResponse.json(
         { error: 'Error creating Stripe session', details: error.message },
-        { status: 500 }
+        { status: 500 },
       )
     }
 
@@ -155,7 +132,7 @@ export async function POST(req) {
       {
         url: session.url,
       },
-      { status: 200 }
+      { status: 200 },
     )
   } catch (error) {
     console.error('Checkout error:', error)
@@ -165,7 +142,7 @@ export async function POST(req) {
         details: error.message,
         stack: error.stack,
       },
-      { status: 500 }
+      { status: 500 },
     )
   }
 }

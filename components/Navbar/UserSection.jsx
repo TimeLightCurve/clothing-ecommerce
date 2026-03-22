@@ -33,7 +33,7 @@ const UserSection = ({ session }) => {
 
         <Link
           className="text-lg no-underline transition-all duration-300 hover:text-sky-500/90"
-          href={'/signup'}
+          href={'/login'}
         >
           <User
             // onMouseEnter={() => setIsHovered(true)}

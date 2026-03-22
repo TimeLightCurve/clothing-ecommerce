@@ -31,6 +31,14 @@ const sellerOrderSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    stripeSessionId: {
+      type: String,
+      default: '',
+    },
+    stripePaymentIntentId: {
+      type: String,
+      default: '',
+    },
     cartProduct: {
       product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },
       quantity: Number,
@@ -46,8 +54,8 @@ const sellerOrderSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['pending', 'processing', 'shipped', 'delivered', 'cancelled', 'payment_failed'],
-      default: 'pending',
+      enum: ['processing', 'shipped', 'delivered', 'cancelled', 'payment_failed'],
+      required: true,
     },
     user: {
       type: mongoose.Schema.Types.ObjectId,
@@ -58,7 +66,7 @@ const sellerOrderSchema = new mongoose.Schema(
       default: Date.now,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 )
 
 const SellerOrder = mongoose.models.SellerOrder || mongoose.model('SellerOrder', sellerOrderSchema)

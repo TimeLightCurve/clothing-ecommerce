@@ -29,14 +29,14 @@ const Footer = () => {
   return (
     <footer
       dir="rtl"
-      className="bg-black text-white text-right font-nian"
+      className="bg-black text-white text-right font-nian leading-relaxed [word-spacing:2px]"
     >
       <div className="mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand and description */}
           <div className="space-y-4 flex flex-col items-end">
             {/* <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-200">
-              EcommStore
+              OtisStore
             </h2> */}
             <Image
               alt="s"
@@ -80,7 +80,7 @@ const Footer = () => {
               {[
                 { label: 'سوالات متداول', href: '/faq' },
                 { label: 'ارسال و مرجوعی', href: '/shipping-returns' },
-                { label: 'گارانتی', href: '/warranty' },
+                // { label: 'گارانتی', href: '/warranty' },
                 { label: 'حریم خصوصی', href: '/privacy-policy' },
               ].map((item) => (
                 <li key={item.label}>

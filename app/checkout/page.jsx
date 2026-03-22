@@ -140,7 +140,7 @@ const Cart = ({ ids }) => {
       dir="rtl"
       className="text-right"
     >
-      <div className="h-screen mb-20 sm:mb-0 sm:block hidden font-nian px-4">
+      <div className=" mb-20 sm:mb-0 sm:block hidden font-nian px-4">
         <div className=" sm:mt-10 mt-4 sm:pt-16 sm:pb-20 mx-auto p-6 bg-slate-50">
           <h2 className="text-3xl font-bold text-center py-6 text-gray-800">سبد خرید شما</h2>
           {items.length === 0 ? (
@@ -150,8 +150,8 @@ const Cart = ({ ids }) => {
             </div>
           ) : (
             <>
-              <div className=' flex justify-between '>
-                <div className="flex flex-col w-3/5 max-h-[calc(60vh-200px)] overflow-y-auto pl-4">
+              <div className=' flex items-start justify-between gap-8'>
+                <div className="flex flex-col w-3/4 pl-4">
                   {items.map((item) => (
                     <div
                       className="flex flex-col md:flex-row items-center justify-between p-4 border-b border-gray-200 hover:bg-gray-100 rounded-lg transition-colors duration-150 ease-in-out"
@@ -215,7 +215,7 @@ const Cart = ({ ids }) => {
                     </div>
                   ))}
                 </div>
-                <div className=" flex flex-col w-1/4">
+                <div className="flex flex-col w-1/4 sticky top-6 self-start">
                   <div className="mt-6 space-y-2 bg-slate-50/20 p-4 ">
                     <div className="flex justify-between text-2xl flex-row">
                       <span>تعداد کالا:</span>

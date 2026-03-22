@@ -1,18 +1,17 @@
-import React from "react";
-import Link from "next/link";
-import NewsletterComponent from "@/components/HomepageComponents/NewsletterComponent";
+import Link from 'next/link'
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-gray-100 min-h-screen">
+    <div
+      className="bg-gray-100 min-h-screen text-right font-nian"
+      dir="rtl"
+    >
       {/* Hero Section */}
-      <header className="bg-blue-600 text-white">
+      <header className="bg-black text-white border-b border-white/10">
         <div className="container mx-auto px-4 py-16 text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            Privacy Policy
-          </h1>
-          <p className="text-xl md:text-2xl mb-8">
-            How we protect and use your information
+          <h1 className="text-4xl md:text-6xl font-bold mb-4">حریم خصوصی</h1>
+          <p className="text-xl md:text-2xl mb-8 text-gray-300">
+            نحوه حفاظت و استفاده از اطلاعات شما
           </p>
         </div>
       </header>
@@ -20,132 +19,105 @@ export default function PrivacyPolicyPage() {
       {/* Privacy Policy Content */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto bg-white rounded-lg shadow-lg p-8">
-            <h2 className="text-2xl font-bold mb-4">1. Introduction</h2>
+          <div className="max-w-3xl mx-auto bg-white border border-black shadow-lg p-8">
+            <h2 className="text-2xl font-bold mb-4">1. مقدمه</h2>
             <p className="mb-6">
-              At EcommStone, we are committed to protecting your privacy and
-              ensuring the security of your personal information. This Privacy
-              Policy outlines how we collect, use, disclose, and safeguard your
-              data when you visit our website or make a purchase.
+              در <span className=" font-black ">اوتیس</span>، ما متعهد به حفاظت از حریم خصوصی شما و
+              امنیت اطلاعات شخصی‌تان هستیم. این سیاست حریم خصوصی توضیح می‌دهد که چگونه اطلاعات شما
+              را هنگام بازدید از وب‌سایت یا ثبت خرید جمع‌آوری، استفاده، افشا و محافظت می‌کنیم.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4">
-              2. Information We Collect
-            </h2>
-            <p className="mb-4">
-              We may collect the following types of information:
-            </p>
-            <ul className="list-disc pl-6 mb-6">
-              <li>
-                Personal information (e.g., name, email address, shipping
-                address)
-              </li>
-              <li>
-                Payment information (e.g., credit card details, billing address)
-              </li>
-              <li>Device and browser information</li>
-              <li>Usage data and preferences</li>
+            <h2 className="text-2xl font-bold mb-4">2. اطلاعاتی که جمع‌آوری می‌کنیم</h2>
+            <p className="mb-4">ما ممکن است انواع زیر از اطلاعات را جمع‌آوری کنیم:</p>
+            <ul className="list-disc pr-6 mb-6 space-y-2">
+              <li>اطلاعات شخصی (مانند نام، ایمیل و آدرس ارسال)</li>
+              <li>اطلاعات پرداخت (مانند جزئیات کارت بانکی و آدرس صورتحساب)</li>
+              <li>اطلاعات دستگاه و مرورگر</li>
+              <li>داده‌های استفاده و ترجیحات</li>
             </ul>
 
-            <h2 className="text-2xl font-bold mb-4">
-              3. How We Use Your Information
-            </h2>
-            <p className="mb-4">We use your information to:</p>
-            <ul className="list-disc pl-6 mb-6">
-              <li>Process and fulfill your orders</li>
-              <li>Communicate with you about your purchases and account</li>
-              <li>Improve our website and services</li>
-              <li>Send promotional offers and updates (with your consent)</li>
+            <h2 className="text-2xl font-bold mb-4">3. نحوه استفاده از اطلاعات شما</h2>
+            <p className="mb-4">ما از اطلاعات شما برای موارد زیر استفاده می‌کنیم:</p>
+            <ul className="list-disc pr-6 mb-6 space-y-2">
+              <li>پردازش و تکمیل سفارش‌ها</li>
+              <li>ارتباط با شما درباره خریدها و حساب کاربری</li>
+              <li>بهبود وب‌سایت و خدمات</li>
+              <li>ارسال پیشنهادهای تبلیغاتی و به‌روزرسانی‌ها با رضایت شما</li>
             </ul>
 
-            <h2 className="text-2xl font-bold mb-4">4. Data Protection</h2>
+            <h2 className="text-2xl font-bold mb-4">4. حفاظت از داده‌ها</h2>
             <p className="mb-6">
-              We implement a variety of security measures to maintain the safety
-              of your personal information. Your personal information is
-              contained behind secured networks and is only accessible by a
-              limited number of persons who have special access rights to such
-              systems.
+              ما مجموعه‌ای از تدابیر امنیتی را برای حفظ ایمنی اطلاعات شخصی شما اجرا می‌کنیم. اطلاعات
+              شما در شبکه‌های ایمن نگهداری می‌شود و فقط افراد محدودی که دسترسی ویژه دارند می‌توانند
+              به آن دسترسی داشته باشند.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4">5. Cookies</h2>
+            <h2 className="text-2xl font-bold mb-4">5. کوکی‌ها</h2>
             <p className="mb-6">
-              We use cookies to enhance your browsing experience, analyze site
-              traffic, and personalize content. You can choose to disable
-              cookies through your browser settings, but this may affect your
-              ability to use certain features of our website.
+              ما از کوکی‌ها برای بهبود تجربه مرور، تحلیل ترافیک سایت و شخصی‌سازی محتوا استفاده
+              می‌کنیم. شما می‌توانید کوکی‌ها را از طریق تنظیمات مرورگر غیرفعال کنید، اما این کار
+              ممکن است روی استفاده از برخی امکانات سایت تأثیر بگذارد.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4">
-              6. Third-Party Disclosure
-            </h2>
+            <h2 className="text-2xl font-bold mb-4">6. افشای اطلاعات به اشخاص ثالث</h2>
             <p className="mb-6">
-              We do not sell, trade, or otherwise transfer your personally
-              identifiable information to outside parties unless we provide
-              users with advance notice. This does not include website hosting
-              partners and other parties who assist us in operating our website,
-              conducting our business, or serving our users.
+              ما اطلاعات شناسایی شخصی شما را نمی‌فروشیم، مبادله نمی‌کنیم و به اشخاص ثالث منتقل
+              نمی‌کنیم مگر اینکه از قبل به کاربران اطلاع داده باشیم. این مورد شامل ارائه‌دهندگان
+              خدمات میزبانی و سایر طرف‌هایی که در اداره وب‌سایت، انجام کسب‌وکار یا ارائه خدمات به
+              کاربران ما کمک می‌کنند، نمی‌شود.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4">7. Your Rights</h2>
+            <h2 className="text-2xl font-bold mb-4">7. حقوق شما</h2>
             <p className="mb-6">
-              You have the right to access, correct, or delete your personal
-              information. If you would like to exercise these rights or have
-              any questions about our privacy practices, please contact us using
-              the information provided below.
+              شما حق دارید به اطلاعات شخصی خود دسترسی داشته باشید، آن را اصلاح کنید یا حذف نمایید.
+              اگر می‌خواهید از این حقوق استفاده کنید یا درباره شیوه‌های حفظ حریم خصوصی ما سوالی
+              دارید، لطفاً از طریق اطلاعات زیر با ما تماس بگیرید.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4">
-              8. Changes to This Policy
-            </h2>
+            <h2 className="text-2xl font-bold mb-4">8. تغییرات این سیاست</h2>
             <p className="mb-6">
-              We may update our Privacy Policy from time to time. We will notify
-              you of any changes by posting the new Privacy Policy on this page
-              and updating the "Last Updated" date.
+              ممکن است سیاست حریم خصوصی ما از زمان به زمان به‌روزرسانی شود. هرگونه تغییر از طریق
+              انتشار نسخه جدید در این صفحه و به‌روزرسانی تاریخ «آخرین به‌روزرسانی» اطلاع‌رسانی خواهد
+              شد.
             </p>
 
-            <h2 className="text-2xl font-bold mb-4">9. Contact Us</h2>
+            <h2 className="text-2xl font-bold mb-4">9. تماس با ما</h2>
             <p className="mb-6">
-              If you have any questions about this Privacy Policy, please
-              contact us at:
+              اگر درباره این سیاست حریم خصوصی سوالی دارید، لطفاً با ما تماس بگیرید:
             </p>
-            <address className="not-italic mb-6">
-              EcommStone
+            <address className="not-italic mb-6 leading-8">
+              OtisStone
               <br />
               123 Stone Street
               <br />
               Timekeeping City, TC 12345
               <br />
-              Email: privacy@ecommstone.com
+              Email: privacy@Otisstone.com
               <br />
               Phone: (123) 456-7890
             </address>
 
-            <p className="text-sm text-gray-600">
-              Last Updated: August 5, 2024
-            </p>
+            <p className="text-sm text-gray-600">آخرین به‌روزرسانی: 5 آگوست 2024</p>
           </div>
         </div>
       </section>
 
       {/* Call to Action */}
-      <section className="py-16 bg-gray-200">
+      <section className="py-16 bg-white border-t border-black">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8">
-            Have Questions?
-          </h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto">
-            If you have any questions about our Privacy Policy or how we handle
-            your data, please don't hesitate to reach out to us.
+          <h2 className="text-3xl md:text-4xl font-bold mb-8">هنوز سوالی دارید؟</h2>
+          <p className="text-xl mb-8 max-w-2xl mx-auto text-gray-700">
+            اگر درباره سیاست حریم خصوصی ما یا نحوه مدیریت اطلاعاتتان سوالی دارید، لطفاً با ما تماس
+            بگیرید.
           </p>
           <Link
             href="/contact"
-            className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-300 inline-block"
+            className="bg-black text-white px-6 py-3 border border-black hover:bg-white hover:text-black transition duration-300 inline-block"
           >
-            Contact Us
+            تماس با ما
           </Link>
         </div>
       </section>
-      <NewsletterComponent />
     </div>
-  );
+  )
 }

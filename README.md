@@ -1,4 +1,4 @@
-This is a [Next.js](https://nextjs.org/) ecommerce project (currently themed for stones/watches), set up so you can refactor it for a **clothing shop**.
+This is a [Next.js](https://nextjs.org/) Otiserce project (currently themed for stones/watches), set up so you can refactor it for a **clothing shop**.
 
 ## Requirements
 
@@ -15,7 +15,6 @@ This is a [Next.js](https://nextjs.org/) ecommerce project (currently themed for
 2. **Environment variables**
 
    Copy `.env.example` to `.env` if needed, or ensure `.env` has:
-
    - `MONGO_URI` – MongoDB connection string
    - `NEXTAUTH_SECRET` – NextAuth secret
    - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` / `STRIPE_SECRET_KEY` – Stripe keys (for payments)
@@ -39,7 +38,7 @@ This is a [Next.js](https://nextjs.org/) ecommerce project (currently themed for
 
 ## Refactoring for a clothing shop
 
-The app is a full ecommerce stack (products, cart, checkout, orders, sellers, reviews). To adapt it for clothing:
+The app is a full Otiserce stack (products, cart, checkout, orders, sellers, reviews). To adapt it for clothing:
 
 - **Content & copy**: Replace stones/watches wording with clothing (e.g. homepage components like `BestSellingWatches`, `WatchOfTheMonth`).
 - **Product model**: Add or adjust fields (e.g. size, color, material) in `utils/models/Product.js` and related APIs.

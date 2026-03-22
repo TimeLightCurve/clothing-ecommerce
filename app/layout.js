@@ -55,8 +55,8 @@ const nian = localFont({
 })
 
 export const metadata = {
-  title: 'EcommerceApp',
-  description: 'Ecommerce Store that sells Stones!',
+  title: 'OtiserceApp',
+  description: 'Otiserce Store that sells Stones!',
 }
 
 export default function RootLayout({ children }) {
@@ -66,7 +66,7 @@ export default function RootLayout({ children }) {
       dir="rtl"
     >
       <body
-        className={`${poppins.className} ${nian.variable} `}
+        className={`${poppins.className} ${nian.variable} leading-relaxed [word-spacing:2px] antialiased`}
         suppressContentEditableWarning
         suppressHydrationWarning
       >
