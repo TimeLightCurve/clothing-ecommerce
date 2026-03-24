@@ -3,15 +3,31 @@
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import useCartStore from '../../../store/cartStore.js'
 
 export default function OrderIdComponent() {
   const searchParams = useSearchParams()
+  const orderId = searchParams.get('order_id')
   const sessionId = searchParams.get('session_id')
   const [order, setOrder] = useState(null)
   const [loading, setLoading] = useState(true)
+  const { clearCart } = useCartStore()
 
   useEffect(() => {
-    if (!sessionId) {
+    if (orderId || sessionId) {
+      clearCart()
+    }
+  }, [clearCart, orderId, sessionId])
+
+  useEffect(() => {
+    if (orderId) {
+      setOrder({ _id: orderId })
+      setLoading(false)
+    }
+  }, [orderId])
+
+  useEffect(() => {
+    if (!sessionId || orderId) {
       setLoading(false)
       return
     }
@@ -53,6 +69,17 @@ export default function OrderIdComponent() {
     }
   }, [sessionId])
 
+  if (orderId) {
+    return (
+      <Link
+        href={`/orders/${orderId}`}
+        className="text-base font-medium text-indigo-600 hover:text-indigo-500"
+      >
+        مشاهده سفارش شما
+      </Link>
+    )
+  }
+
   if (!sessionId) {
     return <p className="text-sm text-gray-500">شناسه پرداخت یافت نشد</p>
   }
@@ -65,7 +92,7 @@ export default function OrderIdComponent() {
     return (
       <Link
         href={`/orders/${order._id}`}
-        className="text-sm font-medium text-indigo-600 hover:text-indigo-500"
+        className="text-base font-medium text-indigo-600 hover:text-indigo-500"
       >
         مشاهده سفارش شما
       </Link>

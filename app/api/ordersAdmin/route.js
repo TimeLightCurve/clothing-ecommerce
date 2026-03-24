@@ -1,78 +1,96 @@
-import { NextResponse } from "next/server";
-import connect from "@/utils/config/dbConnection";
-import Order from "@/utils/models/Order";
-import { Product } from "@/utils/models/Product";
+import connect from '@/utils/config/dbConnection'
+import Order from '@/utils/models/Order'
+import { Product } from '@/utils/models/Product'
+import { NextResponse } from 'next/server'
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
 
 export async function GET(req) {
-  await connect();
+  await connect()
 
-  const { searchParams } = new URL(req.url);
-  const page = parseInt(searchParams.get("page")) || 1;
-  const limit = parseInt(searchParams.get("limit")) || 5;
+  const { searchParams } = new URL(req.url)
+  const page = parseInt(searchParams.get('page')) || 1
+  const limit = parseInt(searchParams.get('limit')) || 5
+  const search = (searchParams.get('search') || '').trim()
 
-  const skip = (page - 1) * limit;
+  const skip = (page - 1) * limit
 
   try {
-    //find everything
-    const orders = await Order.find()
+    const query = {}
+
+    if (search) {
+      const searchPattern = new RegExp(escapeRegExp(search), 'i')
+      const matchingProductIds = await Product.find({ name: searchPattern }).distinct('_id')
+
+      query.$or = [
+        { name: searchPattern },
+        { email: searchPattern },
+        { city: searchPattern },
+        { postalCode: searchPattern },
+        { streetAddress: searchPattern },
+        { country: searchPattern },
+        { status: searchPattern },
+        ...(matchingProductIds.length
+          ? [{ 'cartProducts.product': { $in: matchingProductIds } }]
+          : []),
+      ]
+    }
+
+    const orders = await Order.find(query)
       .populate({
-        path: "cartProducts.product",
+        path: 'cartProducts.product',
         model: Product,
       })
       .sort({ createdAt: -1 })
       .skip(skip)
-      .limit(limit);
+      .limit(limit)
 
-    const totalOrders = await Order.countDocuments();
+    const totalOrders = await Order.countDocuments(query)
 
-    const hasMore = totalOrders > skip + orders.length;
+    const hasMore = totalOrders > skip + orders.length
 
     return NextResponse.json({
       orders,
       hasMore,
       totalOrders,
-    });
+    })
   } catch (error) {
-    return NextResponse.json(
-      { error: "Failed to fetch orders" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Failed to fetch orders' }, { status: 500 })
   }
 }
 
 export async function PUT(req) {
-  await connect();
+  await connect()
 
   try {
-    const { orderId } = await req.json();
+    const { orderId } = await req.json()
 
     if (!orderId) {
-      return NextResponse.json({ error: "no orderid" }, { status: 400 });
+      return NextResponse.json({ error: 'no orderid' }, { status: 400 })
     }
 
     const updatedOrder = await Order.findByIdAndUpdate(
       orderId,
       {
-        status: "delivered",
+        status: 'delivered',
       },
-      { new: true }
+      { new: true },
     ).populate({
-      path: "cartProducts.product",
+      path: 'cartProducts.product',
       model: Product,
-    });
+    })
 
     if (!updatedOrder) {
-      return NextResponse.json({ error: "order not found" }, { status: 404 });
+      return NextResponse.json({ error: 'order not found' }, { status: 404 })
     }
 
     return NextResponse.json({
-      message: "order status is updated to delivered",
+      message: 'order status is updated to delivered',
       order: updatedOrder,
-    });
+    })
   } catch (error) {
-    return NextResponse.json(
-      { error: "failed to upodate order status" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'failed to upodate order status' }, { status: 500 })
   }
 }

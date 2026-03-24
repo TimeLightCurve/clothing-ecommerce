@@ -6,9 +6,9 @@ const OrderItem = ({ order }) => {
   // Function to safely format the total
   const formatTotal = (total) => {
     if (typeof total === 'number') {
-      return total.toFixed(2)
+      return total
     } else if (typeof total === 'string' && !isNaN(parseFloat(total))) {
-      return parseFloat(total).toFixed(2)
+      return parseFloat(total)
     }
     return 'N/A' // or any default value you prefer
   }
@@ -16,25 +16,35 @@ const OrderItem = ({ order }) => {
   return (
     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 p-4 bg-gray-50 transition-all duration-300 hover:bg-gray-100 animate-fadeIn text-right">
       <div className="flex items-center gap-4 flex-row">
-        <Link
-          href={`/product/${order?.product?._id || order?.cartProducts?.[0]?.product?._id || '#'}`}
-          className="shrink-0 w-48"
-        >
-          <Image
-            src={
-              order?.product?.displayImage ||
-              order?.product?.images?.[0] ||
-              order?.cartProducts?.[0]?.product?.displayImage ||
-              order?.cartProducts?.[0]?.product?.images?.[0] ||
-              '/logo-2.png'
-            }
-            alt={order?.product?.name || order?.cartProducts?.[0]?.product?.name || 'محصول'}
-            width={192}
-            height={192}
-            className="h-48 w-48 object-cover border border-gray-200 bg-white"
-            unoptimized
-          />
-        </Link>
+        <div className="shrink-0 w-48">
+          <div className="grid grid-cols-2 gap-2">
+            {(order?.cartProducts?.length ? order.cartProducts : [order?.product])
+              .filter(Boolean)
+              .slice(0, 4)
+              .map((productItem, index) => {
+                const product = productItem?.product || productItem
+                const productHref = product?._id ? `/product/${product._id}` : '#'
+                const productImage = product?.displayImage || product?.images?.[0] || '/logo-2.png'
+
+                return (
+                  <Link
+                    key={`${product?._id || 'product'}-${index}`}
+                    href={productHref}
+                    className="block"
+                  >
+                    <Image
+                      src={productImage}
+                      alt={product?.name || 'محصول'}
+                      width={96}
+                      height={96}
+                      className="h-20 w-full object-cover border border-gray-200 bg-white"
+                      unoptimized
+                    />
+                  </Link>
+                )
+              })}
+          </div>
+        </div>
 
         <div>
           <p className="font-semibold text-lg text-gray-800">
@@ -44,8 +54,14 @@ const OrderItem = ({ order }) => {
             تاریخ ثبت:{' '}
             {order.createdAt ? new Date(order.createdAt).toLocaleDateString('fa-IR') : 'نامشخص'}
           </p>
-          <p className="text-sm text-gray-500">وضعیت: {order.status || 'نامشخص'}</p>
-          <p className="text-sm font-medium text-indigo-600">جمع کل: ${formatTotal(order.total)}</p>
+          <p className="text-lg text-gray-500">
+            وضعیت: {order.status === 'processing' ? 'در حال پردازش' : order.status === 'delivered' ? 'تحویل داده شد' : order.status === 'payment_failed' ? 'پرداخت ناموفق' : order.status || 'نامشخص'}
+          </p>
+          <p className="text-lg text-gray-500">تعداد محصول: {order?.cartProducts?.length || 0}</p>
+          <p className="text-lg font-medium text-indigo-600">
+            جمع کل: {formatTotal(order.total)}
+            <span className="text-sm"> تومان</span>
+          </p>
         </div>
       </div>
       <Button

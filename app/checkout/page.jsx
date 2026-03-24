@@ -1,6 +1,7 @@
 'use client'
 import secureCheckout from '@/public/securecheckout.png'
 import ssl from '@/public/ssl.png'
+import formatToFa from '@/utils/formatNumber.js'
 import { loadStripe } from '@stripe/stripe-js'
 import axios from 'axios'
 import { Lock, Minus, Plus, ShoppingCart, Trash2 } from 'lucide-react'
@@ -8,13 +9,13 @@ import { useSession } from 'next-auth/react'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import useCartStore from '../../store/cartStore.js'
-import formatToFa from '@/utils/formatNumber.js'
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
 
 const Cart = ({ ids }) => {
   const { data: session } = useSession()
   const [isLoading, setIsLoading] = useState(true)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const { items, removeItem, clearCart, getTotalItems, getTotalPrice, updateItemQuantity } =
     useCartStore()
   const [name, setName] = useState('')
@@ -42,7 +43,13 @@ const Cart = ({ ids }) => {
   }, [session])
 
   const handleCheckout = async () => {
+    if (isSubmitting) {
+      return
+    }
+
     try {
+      setIsSubmitting(true)
+
       console.log('Checkout data:', {
         name,
         email,
@@ -81,6 +88,8 @@ const Cart = ({ ids }) => {
     } catch (error) {
       console.error('Checkout error:', error)
       // Handle the error (e.g., show an error message to the user)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
@@ -150,7 +159,7 @@ const Cart = ({ ids }) => {
             </div>
           ) : (
             <>
-              <div className=' flex items-start justify-between gap-8'>
+              <div className=" flex items-start justify-between gap-8">
                 <div className="flex flex-col w-3/4 pl-4">
                   {items.map((item) => (
                     <div
@@ -203,7 +212,8 @@ const Cart = ({ ids }) => {
                       </div>
                       <div className="flex items-center space-x-4 space-x-reverse mt-4 md:mt-0">
                         <span className="font-bold text-2xl text-gray-800">
-                          {formatToFa(item.price * (item.quantity || 1))} <span className="text-sm">تومان</span>
+                          {formatToFa(item.price * (item.quantity || 1))}{' '}
+                          <span className="text-sm">تومان</span>
                         </span>
                         <button
                           onClick={() => removeItem(item._id)}
@@ -219,9 +229,7 @@ const Cart = ({ ids }) => {
                   <div className="mt-6 space-y-2 bg-slate-50/20 p-4 ">
                     <div className="flex justify-between text-2xl flex-row">
                       <span>تعداد کالا:</span>
-                      <span className="font-semibold">{formatToFa(getTotalItems())}
-                        
-                      </span>
+                      <span className="font-semibold">{formatToFa(getTotalItems())}</span>
                     </div>
                     <div className="flex justify-between text-2xl flex-row">
                       <span>مبلغ کل:</span>
@@ -272,15 +280,15 @@ const Cart = ({ ids }) => {
                   <div className="flex justify-center mt-6">
                     <button
                       onClick={handleCheckout}
-                      className="bg-black text-white w-full py-4 px-4  hover:bg-gray-900 transition-colors duration-150 ease-in-out flex items-center justify-center space-x-2 space-x-reverse"
+                      disabled={isSubmitting}
+                      className="bg-black text-white w-full py-4 px-4 hover:bg-gray-900 transition-colors duration-150 ease-in-out flex items-center justify-center space-x-2 space-x-reverse disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       <Lock className="h-5 w-5 text-white" />
-                      <span>ادامه فرایند پرداخت</span>
+                      <span>{isSubmitting ? 'در حال ثبت سفارش...' : 'ادامه فرایند پرداخت'}</span>
                     </button>
                   </div>
                 </div>
               </div>
-
             </>
           )}
         </div>
@@ -322,7 +330,7 @@ const Cart = ({ ids }) => {
                           <span className="font-normal">جنس: </span>
                           {item?.material}
                         </p>
-                        
+
                         <div className="flex items-center mt-2 space-x-2 space-x-reverse">
                           <button
                             onClick={() => handleQuantityChange(item._id, (item.quantity || 1) - 1)}
@@ -362,7 +370,9 @@ const Cart = ({ ids }) => {
                 </div>
                 <div className="flex justify-between text-xl flex-row-reverse">
                   <span>مبلغ کل:</span>
-                  <span className="font-bold">{formatToFa(getTotalPrice())} <span className="text-sm">تومان</span></span>
+                  <span className="font-bold">
+                    {formatToFa(getTotalPrice())} <span className="text-sm">تومان</span>
+                  </span>
                 </div>
               </div>
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -406,10 +416,11 @@ const Cart = ({ ids }) => {
               <div className="flex justify-center mt-6">
                 <button
                   onClick={handleCheckout}
+                  disabled={isSubmitting}
                   className="bg-gradient-to-b sm:w-[50%] w-full from-blue-400 to-blue-500 text-white py-2 px-4 rounded-md hover:from-blue-500 hover:to-blue-600 transition-colors duration-150 ease-in-out shadow-lg flex items-center justify-center space-x-2 space-x-reverse"
                 >
                   <Lock className="h-5 w-5 text-white" />
-                  <span>ادامه فرایند پرداخت</span>
+                  <span>{isSubmitting ? 'در حال ثبت سفارش...' : 'ادامه فرایند پرداخت'}</span>
                 </button>
               </div>
               <div className="mt-8 flex justify-center items-center space-x-4 space-x-reverse">

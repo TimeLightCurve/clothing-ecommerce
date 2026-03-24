@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import { CardContent, CardHeader } from '@/components/ui/card'
 import axios from 'axios'
 import { useSession } from 'next-auth/react'
-import { Card, CardHeader, CardContent } from '@/components/ui/card'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import OrderItem from './OrderItem'
-import toast from 'react-hot-toast'
 
 const OrdersList = () => {
   const { data: session } = useSession()
@@ -11,33 +10,50 @@ const OrdersList = () => {
   const [loading, setLoading] = useState(true)
   const [loadingMore, setLoadingMore] = useState(false)
   const [hasMore, setHasMore] = useState(false)
-  const [page, setPage] = useState(false)
+  const [page, setPage] = useState(1)
 
   const observer = useRef()
 
   const lastOrderElementRef = useCallback(
     (node) => {
-      if (loading) return
+      if (loading || loadingMore || !hasMore) return
       if (observer.current) observer.current.disconnect()
       observer.current = new IntersectionObserver((entries) => {
-        setPage((prevPage) => prevPage + 1)
+        if (entries[0]?.isIntersecting) {
+          setPage((prevPage) => prevPage + 1)
+        }
       })
       if (node) observer.current.observe(node)
     },
-    [loading, hasMore],
+    [loading, loadingMore, hasMore],
   )
+
+  useEffect(() => {
+    if (!session?.user?.email) {
+      return
+    }
+
+    setOrders([])
+    setHasMore(false)
+    setPage(1)
+  }, [session?.user?.email])
 
   useEffect(() => {
     if (session?.user?.email) {
       fetchOrders()
     }
-  }, [page, session])
+  }, [page, session?.user?.email])
 
   const fetchOrders = async () => {
     try {
       setLoadingMore(true)
       const res = await axios.get(`/api/orders?page=${page}&limit=10&email=${session.user.email}`)
-      setOrders((prevOrders) => [...prevOrders, ...res.data.orders])
+      setOrders((prevOrders) => {
+        const seenOrderIds = new Set(prevOrders.map((order) => order._id))
+        const nextOrders = res.data.orders.filter((order) => !seenOrderIds.has(order._id))
+
+        return [...prevOrders, ...nextOrders]
+      })
       setHasMore(res.data.hasMore)
     } catch (error) {
       console.log(error)

@@ -10,7 +10,7 @@ const HeroFeature = ({ src, alt, width, height, imageClassName, captionClassName
           alt={alt}
           width={width}
           height={height}
-          className={`w-full ${imageClassName} group-hover:grayscale-[70%] transition-all`}
+          className={`w-full ${imageClassName} group-hover:grayscale-[60%] transition-all`}
         />
       </div>
       <div
@@ -51,7 +51,7 @@ const WatchHero = () => {
   // }, [])
 
   return (
-    <div className="flex flex-col sm:h-[55rem] h-[230vh] w-full cursor-pointer shrink-0 ">
+    <div className="flex flex-col  w-full cursor-pointer shrink-0 ">
       {/* <video
         ref={videoRef}
         loop
@@ -68,13 +68,13 @@ const WatchHero = () => {
         />
         Your browser does not support the video tag.
       </video> */}
-      <div className="flex flex-col w-full h-[100vh]">
+      <div className="flex flex-col w-full h-[111vh] ">
         <HeroFeature
-          src="/big/clothing-styles-around-the-world.jpg"
+          src="/big/422fc9c2f6209296f61f100e53d95f95.jpg"
           alt="Hero Image"
           width={1920}
           height={1080}
-          imageClassName="object-cover object-top  h-[87vh]"
+          imageClassName="flex w-full object-cover object-[20%_25%] h-[100vh] "
         />
       </div>
 

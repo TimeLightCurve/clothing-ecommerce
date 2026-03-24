@@ -98,7 +98,7 @@ export default function SellerOrderDetails({ params }) {
                     </div>
                   </Link>
                   <span className="text-lg font-semibold text-gray-700">
-                    ${(item.price * item.quantity).toFixed(2)}
+                    ${item.price * item.quantity}
                   </span>
                 </div>
               ))}
@@ -108,7 +108,7 @@ export default function SellerOrderDetails({ params }) {
           <div className="mt-8 border-t border-gray-200 pt-6">
             <div className="flex justify-between items-center">
               <span className="text-2xl font-bold text-gray-900">Total</span>
-              <span className="text-2xl font-bold text-indigo-600">${order.total.toFixed(2)}</span>
+              <span className="text-2xl font-bold text-indigo-600">${order.total}</span>
             </div>
           </div>
 

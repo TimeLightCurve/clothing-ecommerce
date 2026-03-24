@@ -1,9 +1,12 @@
 import connect from '@/utils/config/dbConnection'
+import Order from '@/utils/models/Order'
 import { Product } from '@/utils/models/Product'
+import SellerOrder from '@/utils/models/SellerOrder'
 import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
+const OFFLINE_CHECKOUT_BYPASS = true
 
 export async function POST(req) {
   try {
@@ -54,10 +57,11 @@ export async function POST(req) {
     let line_items = []
     let total = 0
     let orderCartProducts = []
+    const productsById = new Map(productsInfos.map((product) => [product._id.toString(), product]))
 
     for (const cartItem of cartItems) {
       console.log('Processing cart item:', cartItem)
-      const productInfo = productsInfos.find((p) => p._id.toString() === cartItem.id)
+      const productInfo = productsById.get(cartItem.id)
 
       if (productInfo) {
         console.log('Found product info:', productInfo)
@@ -99,6 +103,56 @@ export async function POST(req) {
       user,
       cartProducts: orderCartProducts,
       total,
+    }
+
+    if (OFFLINE_CHECKOUT_BYPASS) {
+      /*
+       * TEMPORARY OFFLINE CHECKOUT BYPASS
+       * This block intentionally skips Stripe so checkout can be tested without internet.
+       * It still writes the user order and seller order records to MongoDB, then sends
+       * the browser straight to the success page. Remove this block or set
+       * OFFLINE_CHECKOUT_BYPASS to false to restore the real payment flow.
+       */
+      const order = await Order.create({
+        ...orderData,
+        paid: true,
+        status: 'processing',
+      })
+
+      for (const cartItem of orderCartProducts) {
+        const productInfo = productsById.get(cartItem.product.toString())
+
+        if (!productInfo?.seller) {
+          continue
+        }
+
+        await SellerOrder.create({
+          name,
+          email,
+          city,
+          postalCode,
+          streetAddress,
+          country,
+          paid: true,
+          status: 'processing',
+          cartProduct: {
+            product: cartItem.product,
+            quantity: cartItem.quantity,
+            price: cartItem.price,
+          },
+          seller: productInfo.seller,
+          user,
+        })
+      }
+
+      return NextResponse.json(
+        {
+          url: `/checkout/success?order_id=${order._id}`,
+          orderId: order._id,
+          bypassedStripe: true,
+        },
+        { status: 200 },
+      )
     }
 
     // Create Stripe checkout session

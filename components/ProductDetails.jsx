@@ -1,38 +1,38 @@
 // components/ProductDetails.js
 
-import { Button } from "@/components/ui/button";
-import useCartStore from "@/store/cartStore";
-import axios from "axios";
-import { Heart, ShoppingCart } from "lucide-react";
-import Image from "next/image";
-import { useState } from "react";
+import { Button } from '@/components/ui/button'
+import useCartStore from '@/store/cartStore'
+import axios from 'axios'
+import { Heart, ShoppingCart } from 'lucide-react'
+import Image from 'next/image'
+import { useState } from 'react'
 
 const ProductDetails = ({ product }) => {
-  const [isWishlisted, setIsWishlisted] = useState(false);
-  const addItem = useCartStore((state) => state.addItem);
+  const [isWishlisted, setIsWishlisted] = useState(false)
+  const addItem = useCartStore((state) => state.addItem)
 
   const handleAddToCart = async () => {
-    addItem(product);
-  };
+    addItem(product)
+  }
   const handleToggleWishlist = async () => {
     try {
       if (isWishlisted) {
-        await axios.delete("/api/wishlist", {
+        await axios.delete('/api/wishlist', {
           data: { productId: product._id },
-        });
+        })
       } else {
-        await axios.post("/api/wishlist", {
+        await axios.post('/api/wishlist', {
           data: { productId: product._id },
-        });
+        })
       }
-      setIsWishlisted(isWishlisted);
+      setIsWishlisted(isWishlisted)
     } catch (error) {
-      console.log(error);
+      console.log(error)
     }
-  };
+  }
 
   // Fallback image URL
-  const fallbackImageUrl = "https://via.placeholder.com/400";
+  const fallbackImageUrl = 'https://via.placeholder.com/400'
 
   return (
     <div className="flex flex-col md:flex-row gap-8 p-6 bg-white rounded-lg shadow-lg">
@@ -47,36 +47,30 @@ const ProductDetails = ({ product }) => {
                 ? product.images[0]
                 : fallbackImageUrl
           }
-          alt={product.name || "Product Image"}
+          alt={product.name || 'Product Image'}
           className="w-full h-auto object-cover rounded-lg"
         />
       </div>
       <div className="md:w-1/2 space-y-4">
         <h1 className="text-3xl font-bold text-gray-800">
-          {product.name || "Product Name Unavailable"}
+          {product.name || 'Product Name Unavailable'}
         </h1>
         <p className="text-2xl font-semibold text-gray-700">
-          ${product.price ? product.price.toFixed(2) : "Price Unavailable"}
+          ${product.price ? product.price : 'Price Unavailable'}
         </p>
-        <p className="text-gray-600">
-          {product.description || "No description available"}
-        </p>
+        <p className="text-gray-600">{product.description || 'No description available'}</p>
         <div className="space-y-2">
           <p>
-            <span className="font-semibold">Brand:</span>{" "}
-            {product.brand || "N/A"}
+            <span className="font-semibold">Brand:</span> {product.brand || 'N/A'}
           </p>
           <p>
-            <span className="font-semibold">Material:</span>{" "}
-            {product.material || "N/A"}
+            <span className="font-semibold">Material:</span> {product.material || 'N/A'}
           </p>
           <p>
-            <span className="font-semibold">Bracelet:</span>{" "}
-            {product.bracelet || "N/A"}
+            <span className="font-semibold">Bracelet:</span> {product.bracelet || 'N/A'}
           </p>
           <p>
-            <span className="font-semibold">Condition:</span>{" "}
-            {product.condition || "N/A"}
+            <span className="font-semibold">Condition:</span> {product.condition || 'N/A'}
           </p>
         </div>
         <div className="flex space-x-4 pt-4">
@@ -89,17 +83,14 @@ const ProductDetails = ({ product }) => {
           <Button
             onClick={handleToggleWishlist}
             variant="outline"
-            className={`flex-1 ${
-              isWishlisted ? "bg-red-100 text-red-600 border-red-600" : ""
-            }`}
+            className={`flex-1 ${isWishlisted ? 'bg-red-100 text-red-600 border-red-600' : ''}`}
           >
-            <Heart className="mr-2 h-5 w-5" />{" "}
-            {isWishlisted ? "Wishlisted" : "Add to Wishlist"}
+            <Heart className="mr-2 h-5 w-5" /> {isWishlisted ? 'Wishlisted' : 'Add to Wishlist'}
           </Button>
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ProductDetails;
+export default ProductDetails

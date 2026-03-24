@@ -1,4 +1,5 @@
 'use client'
+import formatToFa from '@/utils/formatNumber'
 import { CalendarIcon, CheckCircleIcon, CreditCardIcon, TruckIcon } from '@heroicons/react/24/solid'
 import axios from 'axios'
 import Image from 'next/image'
@@ -70,7 +71,9 @@ export default function OrderDetails({ params }) {
       className="bg-gray-100 min-h-screen py-12 px-4 sm:px-6 lg:px-8 text-right font-nian"
       dir="rtl"
     >
-      <div className="max-w-3xl mx-auto bg-white overflow-hidden">
+      <div className="max-w-3xl mx-auto bg-white
+      
+       overflow-hidden">
         <div className="bg-black px-6 py-4">
           <h1 className="text-3xl font-bold text-white">خلاصه سفارش</h1>
           <p className="text-indigo-100">از خرید شما متشکریم!</p>
@@ -96,10 +99,10 @@ export default function OrderDetails({ params }) {
               {order.cartProducts.map((item) => (
                 <div
                   key={item.product._id}
-                  className="flex flex-col md:flex-row-reverse md:items-center md:justify-between gap-4 bg-gray-50 p-4 rounded-lg"
+                  className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 p-4 rounded-lg"
                 >
                   <Link
-                    className="flex items-center gap-4 flex-row-reverse"
+                    className="flex items-center gap-4 flex-row"
                     href={`/product/${item.product._id}`}
                   >
                     <Image
@@ -117,8 +120,8 @@ export default function OrderDetails({ params }) {
                       <p className="text-sm text-gray-600">تعداد: {item.quantity}</p>
                     </div>
                   </Link>
-                  <span className="text-lg font-semibold text-gray-700">
-                    {(item.price * item.quantity)}
+                  <span className="text-2xl font-semibold text-gray-700">
+                    {formatToFa(item.price * item.quantity)}
                       <span className="text-sm">تومان</span>
                   </span>
                 </div>
@@ -129,13 +132,13 @@ export default function OrderDetails({ params }) {
           <div className="mt-8 border-t border-gray-200 pt-6">
             <div className="flex justify-between items-center flex-row-reverse">
               <span className="text-2xl font-bold text-gray-900">جمع کل</span>
-              <span className="text-2xl font-bold text-indigo-600">{order.total} تومان</span>
+              <span className="text-2xl font-bold text-black">{formatToFa(order.total)} تومان</span>
             </div>
           </div>
 
           <div className="mt-8 border-t border-gray-200 pt-6">
             <h2 className="text-xl font-semibold text-gray-800 mb-4">اطلاعات ارسال</h2>
-            <div className="bg-gray-50 p-4 rounded-lg">
+            <div className=" p-4 rounded-lg">
               <p className="text-gray-700">
                 <span className="font-medium">نام:</span> {order.name}
               </p>
@@ -152,12 +155,12 @@ export default function OrderDetails({ params }) {
           <div className="mt-8 border-t border-gray-200 pt-6">
             <div className="flex items-center justify-end gap-2">
               <TruckIcon className="h-6 w-6 text-indigo-500" />
-              <span className="text-lg font-medium text-gray-900">وضعیت سفارش: {order.status}</span>
+              <span className="text-lg font-medium text-gray-900">وضعیت سفارش:  {order.status === 'processing' ? 'در حال پردازش' : order.status === 'delivered' ? 'تحویل داده شد' : order.status === 'payment_failed' ? 'پرداخت ناموفق' : order.status || 'نامشخص'}</span>
             </div>
             <div className="mt-4 bg-indigo-50 p-4 rounded-lg text-right">
               <div className="flex items-center justify-end gap-2">
                 <CheckCircleIcon className="h-5 w-5 text-green-500" />
-                <span className="text-gray-700">وضعیت فعلی سفارش شما: {order.status}</span>
+                <span className="text-gray-700">وضعیت فعلی سفارش شما:  {order.status === 'processing' ? 'در حال پردازش' : order.status === 'delivered' ? 'تحویل داده شد' : order.status === 'payment_failed' ? 'پرداخت ناموفق' : order.status || 'نامشخص'}</span>
               </div>
             </div>
           </div>
