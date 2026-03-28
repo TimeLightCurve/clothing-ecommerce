@@ -114,7 +114,7 @@ const MobileCart = ({ isOpen, onClose }) => {
                       </div>
                       <div className="text-right">
                         <p className="font-bold text-sm text-gray-800">
-                          ${item.price * (item.quantity || 1)}
+                          {formatToFa(item.price * (item.quantity || 1))}
                         </p>
                         <button
                           onClick={() => removeItem(item._id)}
@@ -129,7 +129,7 @@ const MobileCart = ({ isOpen, onClose }) => {
                 <div className="border-t pt-4 mb-6">
                   <div className="flex justify-between text-sm mb-2">
                     <span>Subtotal:</span>
-                    <span className="font-semibold">${getTotalPrice()}</span>
+                    <span className="font-semibold">{formatToFa(getTotalPrice())}</span>
                   </div>
                   <div className="flex justify-between text-sm mb-2">
                     <span>Shipping:</span>
@@ -137,7 +137,7 @@ const MobileCart = ({ isOpen, onClose }) => {
                   </div>
                   <div className="flex justify-between text-lg font-bold mt-4">
                     <span>Total:</span>
-                    <span>${getTotalPrice()}</span>
+                    <span>{formatToFa(getTotalPrice())}</span>
                   </div>
                 </div>
                 <div className="space-y-3">

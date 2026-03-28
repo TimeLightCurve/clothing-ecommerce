@@ -143,20 +143,35 @@ const Navbar = () => {
   }, [])
 
   return (
-    <div className="z-40">
-      <div className="w-full bg-white h-14 z-20">
-        <div className="pl-2 pt-2 md:hidden">
-          {isOpen ? (
-            <X
-              onClick={handleMenuOpen}
-              size={40}
-            />
-          ) : (
-            <Menu
-              onClick={handleMenuOpen}
-              size={40}
-            />
-          )}
+    <div className="z-40 w-full flex">
+      <div className=" w-full bg-white h-14 fixed top-0 z-50">
+        <div className="pr-4  md:hidden flex w-full justify-between">
+         
+              <div className="flex h-full w-full items-center gap-12">
+                <Menu
+                  onClick={handleMenuOpen}
+                  size={24}
+                  className=""
+                />
+                <div className=" flex items-center gap-8 h-full">
+                  <CartIcon size={18} />
+                  <SearchIcon
+                    // className=" h-6 w-6"
+                    onClick={handleSearchClick}
+                    placeholder="Search..."
+                    size={18}
+                  />
+                  <UserSection session={session} />
+                </div>
+              </div>
+              <Image
+                alt="s"
+                onClick={() => router.push('/')}
+                src="/logo-1.png"
+                width={105}
+                height={35}
+                className="cursor-pointer p-3 bottom-1 relative  "
+              />
         </div>
         <div className="hidden md:flex flex-row-reverse justify-between">
           <SearchDrawer
@@ -229,19 +244,14 @@ const Navbar = () => {
       <MobileMenu
         isOpen={isOpen}
         setMenuClose={setMenuClose}
-        searchOpen={searchOpen}
-        setSearchOpen={setSearchOpen}
-        searchTerm={searchTerm}
-        handleChange={handleChange}
-        handleSearchClose={handleSearchClose}
-        firstTwelveItems={firstTwelveItems}
-        resultArr={resultArr}
         productModile={productModile}
         setProductModile={setProductModile}
         setAdminPanelMob={setAdminPanelMob}
         session={session}
         user={user}
         adminPanelMob={adminPanelMob}
+        category={category}
+        setCategory={setCategory}
       />
     </div>
   )

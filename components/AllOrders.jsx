@@ -1,5 +1,6 @@
 'use client'
 
+import formatToFa from '@/utils/formatNumber'
 import axios from 'axios'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle, ChevronLeft, ChevronRight, Loader2, Package } from 'lucide-react'
@@ -20,34 +21,44 @@ const Orders = () => {
   const [searchTerm, setSearchTerm] = useState('')
   const [submittedSearch, setSubmittedSearch] = useState('')
   const [confirmationState, setConfirmationState] = useState(null)
+  const [activeStatusTab, setActiveStatusTab] = useState('processing')
+  const [statusCounts, setStatusCounts] = useState({ processing: 0, shipped: 0, delivered: 0 })
   const limit = 5
 
-  useEffect(() => {
-    const fetchOrders = async () => {
-      setLoading(true)
-      try {
-        const query = new URLSearchParams({
-          page: String(page),
-          limit: String(limit),
-        })
+  const statusTabs = [
+    { key: 'processing', label: 'در حال پردازش' },
+    { key: 'shipped', label: 'ارسال شده' },
+    { key: 'delivered', label: 'تحویل داده شده' },
+  ]
 
-        if (submittedSearch.trim()) {
-          query.set('search', submittedSearch.trim())
-        }
+  const fetchOrders = async () => {
+    setLoading(true)
+    try {
+      const query = new URLSearchParams({
+        page: String(page),
+        limit: String(limit),
+        status: activeStatusTab,
+      })
 
-        const res = await axios.get(`/api/ordersAdmin?${query.toString()}`)
-        setOrders(res.data.orders || [])
-        setHasMore(res.data.hasMore)
-        setTotalOrders(res.data.totalOrders || 0)
-      } catch (error) {
-        console.log(error)
-      } finally {
-        setLoading(false)
+      if (submittedSearch.trim()) {
+        query.set('search', submittedSearch.trim())
       }
-    }
 
+      const res = await axios.get(`/api/ordersAdmin?${query.toString()}`)
+      setOrders(res.data.orders || [])
+      setHasMore(res.data.hasMore)
+      setTotalOrders(res.data.totalOrders || 0)
+      setStatusCounts(res.data.statusCounts || { processing: 0, shipped: 0, delivered: 0 })
+    } catch (error) {
+      console.log(error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
     fetchOrders()
-  }, [page, submittedSearch])
+  }, [page, submittedSearch, activeStatusTab])
 
   useEffect(() => {
     if (status !== 'authenticated' && !session?.user) {
@@ -79,14 +90,17 @@ const Orders = () => {
     setPage(1)
   }
 
+  const handleTabChange = (tabStatus) => {
+    setActiveStatusTab(tabStatus)
+    setPage(1)
+  }
+
   const handleStatusToggle = async (orderId, status) => {
     try {
       const res = await axios.put('/api/orders', { orderId, status })
 
       if (res.data.order) {
-        setOrders((currentOrders) =>
-          currentOrders.map((order) => (order._id === orderId ? { ...order, status } : order)),
-        )
+        await fetchOrders()
       }
     } catch (error) {
       console.log(error)
@@ -127,6 +141,34 @@ const Orders = () => {
           <h1 className="text-2xl font-bold text-white sm:text-3xl">سفارش‌ها</h1>
         </div>
 
+        <div className="mb-6 flex flex-wrap gap-3 rounded-none border border-gray-200 bg-white p-3 shadow-sm">
+          {statusTabs.map((tab) => {
+            const isActive = activeStatusTab === tab.key
+
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => handleTabChange(tab.key)}
+                className={`flex items-center gap-2 border px-4 py-2 text-base font-medium transition-colors duration-200 ${
+                  isActive
+                    ? 'border-black bg-black text-white'
+                    : 'border-gray-300 bg-white text-gray-700 hover:border-black hover:text-black'
+                }`}
+              >
+                <span>{tab.label}</span>
+                <span
+                  className={`rounded-full w-7 h-7 text-lg ${
+                    isActive ? 'bg-white text-black' : 'bg-gray-100 text-gray-600'
+                  }`}
+                >
+                  {statusCounts[tab.key] || 0}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
         <form
           onSubmit={handleSearchSubmit}
           className="mb-6 rounded-none border border-gray-200 bg-white p-4 shadow-sm"
@@ -162,6 +204,14 @@ const Orders = () => {
 
         <div className="mb-4 flex items-center justify-between text-sm text-gray-600">
           <span>تعداد سفارش: {totalOrders}</span>
+          <span>
+            وضعیت فعلی:{' '}
+            {activeStatusTab === 'processing'
+              ? 'در حال پردازش'
+              : activeStatusTab === 'shipped'
+                ? 'ارسال شده'
+                : 'تحویل داده شده'}
+          </span>
           {submittedSearch ? (
             <span>فیلتر فعال: {submittedSearch}</span>
           ) : (
@@ -255,17 +305,26 @@ const Orders = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4  text-gray-700 sm:grid-cols-2 border border-black w-fit p-3">
-                    <div className="space-y-1 text-base">
+                  <div className="grid grid-cols-1 gap-12  text-gray-700 sm:grid-cols-2 border border-black w-fit p-3">
+                    <div className="space-y-1 text-base ">
                       <p>
                         <strong>ایمیل:</strong> {order.email}
                       </p>
                       <p>
                         <strong>شهر:</strong> {order.city}
                       </p>
-                      <p>
+                      <p className=' flex gap-1'>
                         <strong>تاریخ ثبت:</strong>{' '}
-                        {new Date(order.createdAt).toLocaleString('fa-IR')}
+                        {new Date(order.createdAt)
+                          .toLocaleString('fa-IR')
+                          .split(',')
+                          .map((part, index) => {
+                            if (index === 0) {
+                              return <span key={index}>{part}</span>
+                            } else{
+                              return <span key={index}>ساعت: {part}</span>
+                            }
+                          })}
                       </p>
                     </div>
                     <div className="space-y-1 text-base">
@@ -273,44 +332,67 @@ const Orders = () => {
                         <strong>کد پستی:</strong> {order.postalCode}
                       </p>
                       {/* <p>
-                        <strong>کشور:</strong> {order.country}
+                        <strong>کشور:</strong> {order.co
+                        
+                        
+                        
+                        
+                        
+                        untry}
                       </p> */}
 
                       <p>
-                        <strong>مبلغ کل:</strong> {order.total} تومان
+                        <strong>مبلغ کل:</strong> {formatToFa(order.total)} تومان
                       </p>
                     </div>
                   </div>
 
-                  <p className="mt-1 text-gray-600 text-base">
+                  <p className="mt-3 mr-2 text-gray-600 text-md">
                     <strong>آدرس:</strong> {order.streetAddress}
                   </p>
 
                   <div className="mt-2">
                     <h3 className="mb-1 text-lg font-medium">محصولات:</h3>
-                    <div className="space-y-1 grid grid-cols-5 gap-2">
+                    <div className=" grid grid-cols-5 gap-2">
                       {(order.cartProducts || []).map((productItem, index) => {
                         const product = productItem?.product
 
                         return (
                           <div
                             key={`${order._id}-${index}`}
-                            className="flex flex-col gap-3 bg-gray-50 p-3  "
+                            className="flex flex-col w-full h-64 gap-3 justify-between bg-gray-50 p-3  "
                           >
                             {product ? (
-                              <Link
-                                href={`/product/${product._id}`}
-                                passHref
-                              >
-                                <Image
-                                  src={product.displayImage || product.images?.[0] || '/logo-2.png'}
-                                  alt={product.name || 'محصول'}
-                                  width={196}
-                                  height={196}
-                                  className="h-24 w-24 border border-gray-200 bg-white object-cover"
-                                  unoptimized
-                                />
-                              </Link>
+                              <div className=" flex w-full h-fit items-end gap-2">
+                                <Link
+                                  href={`/product/${product._id}`}
+                                  passHref
+                                >
+                                  <Image
+                                    src={
+                                      product.displayImage || product.images?.[0] || '/logo-2.png'
+                                    }
+                                    alt={product.name || 'محصول'}
+                                    width={196}
+                                    height={196}
+                                    className="w-full aspect-square border border-gray-200 bg-white object-cover"
+                                    unoptimized
+                                  />
+                                </Link>
+                                <div className=" flex flex-col w-fit ">
+                                  <p className="text-base text-gray-600 text-nowrap">
+                                    تعداد: {productItem.quantity}
+                                    {/* | قیمت: {productItem.price}{' '}
+                                      تومان */}
+                                  </p>
+                                  <p className="text-sm text-gray-600 text-nowrap">
+                                    رنگ: {productItem.selectedColor || 'نامشخص'}
+                                  </p>
+                                  <p className="text-sm text-gray-600 text-nowrap">
+                                    سایز: {productItem.selectedSize || 'نامشخص'}
+                                  </p>
+                                </div>
+                              </div>
                             ) : (
                               <Package className="h-6 w-6 flex-shrink-0 text-blue-500" />
                             )}
@@ -322,13 +404,8 @@ const Orders = () => {
                                   passHref
                                 >
                                   <div className="cursor-pointer  p-2 transition-colors duration-200 hover:bg-gray-100">
-                                    <p className="font-medium text-base text-blue-600 hover:underline">
+                                    <p className="font-medium text-base text-blue-600 hover:underline text-pretty">
                                       {product.name}
-                                    </p>
-                                    <p className="text-base text-gray-600">
-                                      تعداد: {productItem.quantity}
-                                      {/* | قیمت: {productItem.price}{' '}
-                                      تومان */}
                                     </p>
                                   </div>
                                 </Link>

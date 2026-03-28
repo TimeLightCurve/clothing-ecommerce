@@ -3,6 +3,28 @@ import Order from '@/utils/models/Order'
 import { Product } from '@/utils/models/Product'
 import { NextResponse } from 'next/server'
 
+function normalizeOrderSelections(order) {
+  const plainOrder = order.toObject ? order.toObject() : order
+
+  return {
+    ...plainOrder,
+    cartProducts: (plainOrder.cartProducts || []).map((item) => {
+      const product = item.product || {}
+      const selectedSize =
+        item.selectedSize ||
+        product.sizes?.find((size) => size.inStock)?.label ||
+        product.sizes?.[0]?.label ||
+        ''
+
+      return {
+        ...item,
+        selectedColor: item.selectedColor || product.colorName || '',
+        selectedSize,
+      }
+    }),
+  }
+}
+
 export async function GET(req) {
   await dbConnect()
 
@@ -33,11 +55,13 @@ export async function GET(req) {
       .skip(skip)
       .limit(limit)
 
+    const normalizedOrders = orders.map(normalizeOrderSelections)
+
     const totalOrders = await Order.countDocuments({ email })
     const hasMore = totalOrders > skip + orders.length
 
     return NextResponse.json({
-      orders,
+      orders: normalizedOrders,
       hasMore,
       totalOrders,
     })

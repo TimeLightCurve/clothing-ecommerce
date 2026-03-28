@@ -172,8 +172,7 @@ const SellerOrders = () => {
                                       {productItem.product.name}
                                     </p>
                                     <p className="text-sm text-gray-600">
-                                      Quantity: {productItem.quantity} | Price: $
-                                      {productItem.product.price}
+                                      Quantity: {productItem.quantity} | Price: {formatToFa(productItem.product.price)}
                                     </p>
                                   </div>
                                 </Link>

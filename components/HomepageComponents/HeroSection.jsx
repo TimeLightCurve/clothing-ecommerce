@@ -1,32 +1,84 @@
 import { ArrowLeft } from 'lucide-react'
 import Image from 'next/image'
+import { motion } from 'framer-motion'
+import { useState } from 'react'
 
-const HeroFeature = ({ src, alt, width, height, imageClassName, captionClassName }) => {
+const containerVariants = {
+  rest: {},
+  hover: {},
+}
+
+const overlayVariants = {
+  rest: { opacity: 0, y: 20, scale: 0.98 },
+  hover: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.4,
+      ease: 'easeOut',
+    },
+  },
+}
+
+const HeroFeature = ({
+  src,
+  alt,
+  width,
+  height,
+  imageClassName,
+  captionClassName,
+  children,
+  buttonText,
+}) => {
+
+  const [isHovered, setIsHovered] = useState(false)
+
   return (
-    <div className="group flex flex-col w-full ">
-      <div className="flex w-full">
+    <motion.div
+      className="group flex flex-col w-full h-full"
+      variants={containerVariants}
+      initial="rest"
+      animate="rest"
+      whileHover="hover"
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
+    >
+      <div className="relative flex w-full h-[94%]">
         <Image
           src={src}
           alt={alt}
-          width={width}
-          height={height}
-          className={`w-full ${imageClassName} group-hover:grayscale-[60%] transition-all`}
+          // width={width}
+          // height={height}
+          fill
+          className={`flex w-full h-full ${imageClassName}  group-hover:saturate-[0%] group-hover:contrast-[70%] transition-all duration-1000 ease-in-out`}
         />
+        {children && (
+          <motion.div
+            className="absolute left-0 top-0 flex w-full h-full items-start justify-end p-24"
+            variants={overlayVariants}
+            initial="rest"
+            animate={isHovered ? "hover" : "rest"}
+
+          >
+            {children}
+          </motion.div>
+        )}
       </div>
       <div
-        className={`relative  flex font-nian font-bold text-3xl w-full h-fit justify-between px-4 py-2 overflow-hidden transition-colors duration-700 group-hover:text-white ${captionClassName}  duration-200`}
+        className={`relative  flex font-nian font-bold text-3xl w-full h-16 md:h-[6%] justify-between overflow-hidden transition-colors duration-700 group-hover:text-white ${captionClassName}  duration-500`}
       >
         <div className="absolute inset-0 bg-black origin-right scale-x-0 transition-transform duration-700 ease-in-out pointer-events-none group-hover:scale-x-100" />
         <div className="relative z-10 flex w-full items-center justify-between">
-          <h3>فستویال زمستانه</h3>
+          <h3>{buttonText}</h3>
           <ArrowLeft size={32} />
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 }
 
-const WatchHero = () => {
+const HeroImages = () => {
   // const videoRef = useRef(null)
 
   // useEffect(() => {
@@ -51,7 +103,7 @@ const WatchHero = () => {
   // }, [])
 
   return (
-    <div className="flex flex-col  w-full cursor-pointer shrink-0 ">
+    <div className="flex w-full h-full flex-col overflow-x-hidden cursor-pointer">
       {/* <video
         ref={videoRef}
         loop
@@ -68,36 +120,46 @@ const WatchHero = () => {
         />
         Your browser does not support the video tag.
       </video> */}
-      <div className="flex flex-col w-full h-[111vh] ">
+      <div className="flex h-[100vh] w-full flex-col ">
         <HeroFeature
           src="/big/422fc9c2f6209296f61f100e53d95f95.jpg"
           alt="Hero Image"
           width={1920}
           height={1080}
-          imageClassName="flex w-full object-cover object-[20%_25%] h-[100vh] "
-        />
+          imageClassName=" object-cover md:object-[20%_25%] object-[80%_50%]"
+          captionClassName="px-2 md:px-8"
+          buttonText="فستویال زمستانه"
+        >
+          <div className="flex flex-col text-8xl font-nian font-black text-left p-12 text-[#ffffff]">
+            <span className=' flex bg-black w-fit p-6 '>کالکشن 2026</span>
+            <span className=' flex bg-black w-fit p-6 -mr-24'>اوتیس</span>
+            <span className=' flex bg-black w-fit p-6 mr-16'>در انتظار شماست</span>
+          </div>
+        </HeroFeature>
       </div>
 
-      <div className="flex flex-row w-full h-[130vh]">
-        <div className="flex flex-col w-full h-full">
+      <div className="flex w-full flex-col md:flex-row h-[130vh] ">
+        <div className="flex flex-col w-full md:w-1/2 h-full">
           <HeroFeature
             src="/big/MF05262P02-men-startpage-wk11.jpg"
             alt="Hero Image"
             width={960}
             height={1080}
-            imageClassName="object-cover object-top h-[117vh]"
-            captionClassName="px-8"
+            imageClassName="object-cover object-top"
+            captionClassName="px-2 md:px-8"
+            buttonText="فستویال زمستانه"
           />
         </div>
 
-        <div className="flex flex-col w-full h-full">
+        <div className="flex flex-col w-full md:w-1/2 h-full ">
           <HeroFeature
             src="/big/MF15262P01-Startpage-wk10.jpg"
             alt="Hero Image"
             width={960}
             height={1080}
-            imageClassName="object-cover object-top h-[117vh]"
-            captionClassName="px-8"
+            imageClassName="object-cover object-top "
+            captionClassName="px-2 md:px-8"
+            buttonText="فستویال زمستانه"
           />
         </div>
       </div>
@@ -151,4 +213,4 @@ const WatchHero = () => {
   )
 }
 
-export default WatchHero
+export default HeroImages

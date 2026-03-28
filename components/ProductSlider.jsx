@@ -17,6 +17,12 @@ export default function ProductSlider({ title, products }) {
     scrollRef.current.scrollBy({ left: amount, behavior: 'smooth' })
   }
 
+  const getPrimaryImage = (product) =>
+    product.displayImage || product.images?.[0] || '/placeholder.jpg'
+
+  const getHoverImage = (product) =>
+    product.images?.[1] || product.images?.[0] || product.displayImage || '/placeholder.jpg'
+
   return (
     <div className="w-full py-8">
       {/* Header */}
@@ -59,16 +65,23 @@ export default function ProductSlider({ title, products }) {
           >
             <div className="relative h-[420px] w-full overflow-hidden bg-gray-100">
               <Image
-                src={product.displayImage || product.images?.[0] || '/placeholder.jpg'}
+                src={getPrimaryImage(product)}
                 alt={product.name || 'محصول'}
                 fill
-                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                className="object-cover transition-opacity duration-500 ease-in-out group-hover:opacity-0"
+              />
+              <Image
+                src={getHoverImage(product)}
+                alt={`${product.name || 'محصول'} hover`}
+                fill
+                className="object-cover opacity-0 transition-all duration-500 ease-in-out group-hover:opacity-100 group-hover:scale-105"
               />
             </div>
             <div className="mt-3 font-nian">
-              <h3 className="text-sm font-medium text-gray-800 truncate">{product.name}</h3>
-              <p className="text-sm font-semibold text-gray-700 mt-1">
-                {formatToFa(product.price)} تومان
+              <h3 className="text-base font-medium text-gray-800 truncate">{product.name}</h3>
+              <p className="text-lg font-semibold text-gray-700 mt-1">
+                {formatToFa(product.price)}
+                <span className=" text-base">تومان</span>
               </p>
             </div>
           </Link>

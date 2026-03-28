@@ -1,4 +1,5 @@
 'use client'
+import formatToFa from '@/utils/formatNumber'
 import { CalendarIcon, CheckCircleIcon, CreditCardIcon, TruckIcon } from '@heroicons/react/24/solid'
 import axios from 'axios'
 import Image from 'next/image'
@@ -98,7 +99,7 @@ export default function SellerOrderDetails({ params }) {
                     </div>
                   </Link>
                   <span className="text-lg font-semibold text-gray-700">
-                    ${item.price * item.quantity}
+                    {formatToFa(item.price * item.quantity)}
                   </span>
                 </div>
               ))}

@@ -69,7 +69,7 @@ const CartIconNav = () => {
               <div className="relative">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6 text-gray-700 hover:text-gray-900 cursor-pointer"
+                  className="h-5 w-5 text-gray-700 hover:text-gray-900 cursor-pointer"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -82,7 +82,7 @@ const CartIconNav = () => {
                   />
                 </svg>
                 {itemCount > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                  <span className="absolute -top-2 -right-2 bg-black text-white text-base font-black rounded-full h-4 w-4 flex items-center justify-center font-nian">
                     {itemCount}
                   </span>
                 )}
@@ -92,7 +92,7 @@ const CartIconNav = () => {
         </div>
       </nav>
       <div
-        className=" absolute left-6 bg-slate-100 "
+        className=" absolute left-2 md:left-6 bg-slate-100 "
         onMouseEnter={openCart}
         onMouseLeave={scheduleCloseCart}
       >

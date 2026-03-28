@@ -13,7 +13,9 @@ export async function GET(req) {
   }
 
   const variants = await Product.find({ baseSlug })
-    .select('_id name colorName displayImage images')
+    .select(
+      '_id name colorName displayImage images sizes color colorName baseSlug price originalPrice',
+    )
     .sort({ createdAt: 1 })
 
   return NextResponse.json({ variants })

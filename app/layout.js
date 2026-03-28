@@ -2,7 +2,6 @@ import '@/app/globals.css'
 import AuthProvider from '@/components/AuthProvider'
 import Footer from '@/components/Footer/Footer'
 import Navbar from '@/components/Navbar/Navbar'
-import { Theme } from '@radix-ui/themes'
 import { Inter, Mulish, Playfair_Display, Poppins, Roboto } from 'next/font/google'
 import localFont from 'next/font/local'
 
@@ -64,23 +63,17 @@ export default function RootLayout({ children }) {
     <html
       lang="fa"
       dir="rtl"
+      className="w-full "
     >
       <body
-        className={`${poppins.className} ${nian.variable} leading-relaxed [word-spacing:2px] antialiased`}
-        suppressContentEditableWarning
-        suppressHydrationWarning
+        className={`${poppins.className} ${nian.variable} m-0 w-full min-h-screen  bg-white leading-relaxed [word-spacing:2px] antialiased`}
       >
         <AuthProvider>
-          <Theme
-            panelBackground="solid"
-            radius="large"
-            scaling="110%"
-          >
             <Navbar />
+          <div className="flex min-h-screen w-full flex-col py-14">
             {children}
-
+          </div>
             <Footer />
-          </Theme>
         </AuthProvider>
       </body>
     </html>

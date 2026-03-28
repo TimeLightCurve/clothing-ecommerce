@@ -98,7 +98,7 @@ export default function OrderDetails({ params }) {
             <div className="space-y-4">
               {order.cartProducts.map((item) => (
                 <div
-                  key={item.product._id}
+                  key={`${item.product._id}-${item.selectedColor || 'no-color'}-${item.selectedSize || 'no-size'}`}
                   className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 p-4 rounded-lg"
                 >
                   <Link
@@ -118,6 +118,12 @@ export default function OrderDetails({ params }) {
                         {item.product.description.slice(0, 50) + ' ...'}
                       </p> */}
                       <p className="text-sm text-gray-600">تعداد: {item.quantity}</p>
+                      <p className="text-sm text-gray-600">
+                        رنگ: {item.selectedColor || 'نامشخص'}
+                      </p>
+                      <p className="text-sm text-gray-600">
+                        سایز: {item.selectedSize || 'نامشخص'}
+                      </p>
                     </div>
                   </Link>
                   <span className="text-2xl font-semibold text-gray-700">

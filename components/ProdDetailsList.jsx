@@ -11,7 +11,7 @@ const AccordionItem = ({ title, children, defaultOpen = false }) => {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between py-5 text-right"
+        className="flex w-full items-center justify-between py-2 text-right"
       >
         <span className="text-base font-semibold uppercase tracking-widest text-stone-900">
           {title}
@@ -29,7 +29,7 @@ const AccordionItem = ({ title, children, defaultOpen = false }) => {
         )}
       </button>
 
-      {open && <div className="pb-6 text-base leading-relaxed text-stone-600">{children}</div>}
+      {open && <div className="pb-2 text-base leading-relaxed text-stone-600">{children}</div>}
     </div>
   )
 }
@@ -50,7 +50,7 @@ const ProdDetailsList = ({ product }) => {
   if (!hasDescription && !hasProperties) return null
 
   return (
-    <div className="w-full px-6 md:px-36 xl:px-64 mt-4 pb-10 border-b border-stone-200 font-nian ">
+    <div className="w-full h-full px-6 md:px-36 xl:px-64 mt-4 pb-10  font-nian ">
       {hasDescription && (
         <AccordionItem title="توضیحات و اندازه">
           <p className="whitespace-pre-line">{product.description}</p>

@@ -1,7 +1,10 @@
+'use client'
+
 import formatToFa from '@/utils/formatNumber'
+import { useMotionValueEvent, useScroll } from 'framer-motion'
 import { Heart, ShoppingCart } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
+import { useEffect, useRef, useState } from 'react'
 
 const ProdDetailsPrice = ({
   product,
@@ -13,32 +16,64 @@ const ProdDetailsPrice = ({
   toggleWishlist,
   selectedSize,
   setSelectedSize,
+  selectedColorVariant,
+  setSelectedColorVariant,
 }) => {
   const availableSizes = product.sizes || []
   const hasStructuredStock = availableSizes.length > 0
   const isSelectedSizeInStock = availableSizes.find((size) => size.label === selectedSize)?.inStock
+  const requiresColorSelection = colorVariants.length > 1
+  const { scrollY } = useScroll()
+  const mobileCtaAnchorRef = useRef(null)
+  const [showFloatingCta, setShowFloatingCta] = useState(false)
+  const canAddToCart =
+    (!requiresColorSelection || selectedColorVariant) &&
+    (!hasStructuredStock || (selectedSize && isSelectedSizeInStock))
+
+  const updateFloatingCtaState = () => {
+    const anchor = mobileCtaAnchorRef.current
+
+    if (!anchor || window.innerWidth >= 768) {
+      setShowFloatingCta(false)
+      return
+    }
+
+    const anchorRect = anchor.getBoundingClientRect()
+    setShowFloatingCta(anchorRect.top > window.innerHeight - 76)
+  }
+
+  useEffect(() => {
+    updateFloatingCtaState()
+    window.addEventListener('resize', updateFloatingCtaState)
+
+    return () => {
+      window.removeEventListener('resize', updateFloatingCtaState)
+    }
+  }, [])
+
+  useMotionValueEvent(scrollY, 'change', updateFloatingCtaState)
 
   return (
     <div className="w-full px-6 pb-8 pt-8 md:px-36 xl:px-64 md:pt-10 font-nian">
-      <div className="  pb-2">
-        <div className="mb-4 flex items-start justify-between gap-4">
+      <div className=" ">
+        <div className=" flex items-start justify-between gap-4">
           <div>
-            <h1 className="max-w-xl text-xl font-black uppercase leading-tight tracking-tight text-stone-900 md:text-[1.75rem]">
+            <h1 className="max-w-xl text-lg font-bold md:font-black  leading-tight tracking-tight text-stone-900 md:text-[1.75rem]">
               {product.name}
             </h1>
             <div className="mt-2 flex w-full items-center gap-3 text-stone-900">
               <p
                 dir="rtl"
-                className="text-4xl font-semibold font-nian"
+                className="text-2xl md:text-4xl font-bold font-nian"
               >
                 {' '}
                 {formatToFa(product.price)}
-                <span className="text-sm font-nian text-stone-500">تومان </span>
+                <span className="text-base font-nian text-stone-500">تومان </span>
               </p>
               {product.originalPrice && product.originalPrice > product.price ? (
                 <p className="text-base font-nian text-stone-400 line-through">
                   {formatToFa(product.originalPrice)}
-                  <span className="text-sm font-nian text-stone-500">تومان </span>
+                  <span className="text-base font-nian text-stone-500">تومان </span>
                 </p>
               ) : null}
             </div>
@@ -55,18 +90,17 @@ const ProdDetailsPrice = ({
 
         {colorVariants.length > 1 ? (
           <div className="mt-8">
-            <p className="text-sm tracking-wide text-stone-500">
-              رنگ: <span className="text-stone-900">{product.colorName}</span>
-            </p>
-            <div className="mt-4 flex w-fit gap-0 border border-stone-200">
+            <p className="text-sm tracking-wide text-stone-500">رنگ را انتخاب کنید</p>
+            <div className="mt-4 flex w-fit gap-0 border border-stone-200 ">
               {colorVariants.map((variant) => {
-                const isActive = variant._id === product._id
+                const isActive = selectedColorVariant?._id === variant._id
                 const previewImage = variant.displayImage || variant.images?.[0]
 
                 return (
-                  <Link
+                  <button
+                    type="button"
                     key={variant._id}
-                    href={`/product/${variant._id}`}
+                    onClick={() => setSelectedColorVariant(variant)}
                     className={`relative block h-36 w-28 border-r border-stone-200 last:border-r-0 ${
                       isActive ? 'ring-1 ring-inset ring-stone-900' : ''
                     }`}
@@ -85,13 +119,18 @@ const ProdDetailsPrice = ({
                         {variant.colorName}
                       </span>
                     )}
-                  </Link>
+                  </button>
                 )
               })}
             </div>
+            <p className="mt-3 text-sm text-stone-500">
+              {selectedColorVariant
+                ? `رنگ انتخابی: ${selectedColorVariant.colorName || 'نامشخص'}`
+                : 'لطفاً یک رنگ را برای ادامه انتخاب کنید.'}
+            </p>
           </div>
         ) : product.colorName ? (
-          <div className="mt-8">
+          <div className="mt-8 ">
             <p className="text-sm tracking-wide text-stone-500">
               رنگ: <span className="text-stone-900">{product.colorName}</span>
             </p>
@@ -110,7 +149,7 @@ const ProdDetailsPrice = ({
               </button>
             </div>
 
-            <div className="flex w-fit border border-stone-200">
+            <div className="flex w-full flex-wrap ">
               {availableSizes.map((size) => {
                 const isActive = selectedSize === size.label
 
@@ -120,7 +159,7 @@ const ProdDetailsPrice = ({
                     type="button"
                     onClick={() => setSelectedSize(size.label)}
                     disabled={!size.inStock}
-                    className={`flex h-12 min-w-[5rem] items-center justify-center border-r border-b border-stone-200 px-6 text-sm uppercase tracking-wide last:border-r-0 md:min-w-[5.5rem] ${
+                    className={`flex h-12 min-w-[5rem] items-center justify-center border border-stone-200 px-6 text-sm uppercase tracking-wide  md:min-w-[5.5rem] ${
                       !size.inStock
                         ? 'cursor-not-allowed bg-stone-50 text-stone-300 line-through'
                         : isActive
@@ -161,17 +200,45 @@ const ProdDetailsPrice = ({
           </div>
         </div>
 
-        <div className="mt-10">
+        <div
+          ref={mobileCtaAnchorRef}
+          className="mt-10 "
+        >
           <button
             onClick={handleAddToCart}
-            disabled={hasStructuredStock && !isSelectedSizeInStock}
+            disabled={!canAddToCart}
             className="flex w-full items-center justify-center gap-2 bg-black px-6 py-4 text-sm font-medium uppercase tracking-[0.18em] text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-300"
           >
             <ShoppingCart className="h-5 w-5" />
 
-            <span className=' tracking-widest text-lg'>افزودن به سبد خرید</span>
+            <span className="tracking-widest text-lg">افزودن به سبد خرید</span>
           </button>
+          <p className="mt-3 text-sm text-stone-500">
+            {requiresColorSelection && !selectedColorVariant
+              ? 'برای ادامه، رنگ را انتخاب کنید.'
+              : hasStructuredStock && !selectedSize
+                ? 'برای ادامه، سایز را انتخاب کنید.'
+                : hasStructuredStock && !isSelectedSizeInStock
+                  ? 'سایز انتخابی در حال حاضر ناموجود است.'
+                  : 'انتخاب‌های لازم انجام شده‌اند.'}
+          </p>
         </div>
+
+        {showFloatingCta ? (
+          <div className="fixed inset-x-0 bottom-0 z-50  md:hidden bg-black">
+            <div className=" border border-stone-200 bg-white px-4 py-4  ">
+              <button
+                onClick={handleAddToCart}
+                disabled={!canAddToCart}
+                className="flex w-full items-center justify-center gap-2 bg-black px-6 py-4 text-sm font-medium uppercase tracking-[0.18em] text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-300"
+              >
+                <ShoppingCart className="h-5 w-5" />
+
+                <span className="tracking-widest text-lg">افزودن به سبد خرید</span>
+              </button>
+            </div>
+          </div>
+        ) : null}
 
         {/* <div className="mt-8 border-t border-stone-200 pt-6 text-sm leading-7 text-stone-600">
           <p>{product.description}</p>

@@ -9,7 +9,19 @@ import { useEffect, useState } from 'react'
 
 const ITEMS_PER_PAGE = 12
 
-export default function CategoryPage({ params }) {
+function isPersianText(value) {
+  return /[\u0600-\u06FF\u0750-\u077F]/.test(value)
+}
+
+function safeDecodeBrand(value) {
+  try {
+    return decodeURIComponent(value)
+  } catch {
+    return value
+  }
+}
+
+export default function BrandPage({ params }) {
   const { brand } = params
   const searchParams = useSearchParams()
   const type = searchParams.get('type') || ''
@@ -20,6 +32,9 @@ export default function CategoryPage({ params }) {
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const { data: session } = useSession()
+
+  const brandTitle = safeDecodeBrand(brand)
+  const titleAlignmentClass = isPersianText(brandTitle) ? 'text-start font-nian' : 'text-end'
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -88,8 +103,12 @@ export default function CategoryPage({ params }) {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <main className="flex-grow  px-4 py-8">
-        <h1 className="text-5xl text-end font-bold text-slate-700 mb-4 ml-3 uppercase">{brand}</h1>
+      <main className="flex-grow  px-4 py-20 md:py-8">
+        <h1
+          className={` text-5xl ${titleAlignmentClass} font-black text-slate-700 mb-4 ml-3 uppercase`}
+        >
+          {brandTitle}
+        </h1>
         <ProductGrid
           products={products}
           wishlist={wishlist}

@@ -12,7 +12,7 @@ const ProfileWithLogout = () => {
 
   return (
     <div
-      className="relative flex items-center pr-8"
+      className="relative flex items-center md:pr-8"
       onMouseEnter={() => setIsHovered(true)}
     >
       {/* <div className="text-center font-semibold mr-2">Profile</div> */}

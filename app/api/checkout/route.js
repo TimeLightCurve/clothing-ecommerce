@@ -28,6 +28,24 @@ export async function POST(req) {
       user,
     } = body
 
+    const requiredFields = [
+      { key: 'name', value: name },
+      { key: 'email', value: email },
+      { key: 'city', value: city },
+      { key: 'postalCode', value: postalCode },
+      { key: 'streetAddress', value: streetAddress },
+      { key: 'country', value: country },
+    ]
+
+    const missingField = requiredFields.find((field) => !field.value?.trim())
+
+    if (missingField) {
+      return NextResponse.json(
+        { error: `Missing required field: ${missingField.key}` },
+        { status: 400 },
+      )
+    }
+
     if (!cartItems || cartItems.length === 0) {
       return NextResponse.json({ error: 'Cart is empty' }, { status: 400 })
     }
@@ -83,6 +101,8 @@ export async function POST(req) {
             quantity: quantity,
             price: productInfo.price,
             seller: productInfo.seller,
+            selectedColor: cartItem.selectedColor || productInfo.colorName || '',
+            selectedSize: cartItem.selectedSize || '',
           })
         }
       } else {
@@ -139,6 +159,8 @@ export async function POST(req) {
             product: cartItem.product,
             quantity: cartItem.quantity,
             price: cartItem.price,
+            selectedColor: cartItem.selectedColor || '',
+            selectedSize: cartItem.selectedSize || '',
           },
           seller: productInfo.seller,
           user,

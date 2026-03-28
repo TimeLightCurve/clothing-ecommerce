@@ -53,15 +53,15 @@ const SliderProductPicker = ({ label, selected, setSelected, allProducts, curren
 
   return (
     <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1">
-        {label} <span className="text-xs text-gray-400">(اختیاری)</span>
+      <label className="block text-md font-medium text-gray-700 mb-1">
+        {label} <span className="text-md text-gray-400">(اختیاری)</span>
       </label>
       {selected.length > 0 && (
         <div className="flex flex-wrap gap-2 mb-2">
           {selected.map((p) => (
             <span
               key={p._id}
-              className="bg-gray-100 text-gray-800 text-sm px-3 py-1 rounded-full flex items-center gap-2"
+              className="bg-gray-100 text-gray-800 text-md px-3 py-1 rounded-full flex items-center gap-2"
             >
               {p.displayImage && (
                 <Image
@@ -103,7 +103,7 @@ const SliderProductPicker = ({ label, selected, setSelected, allProducts, curren
               <button
                 key={p._id}
                 type="button"
-                className="flex items-center gap-3 w-full px-3 py-2 text-sm text-right hover:bg-gray-50 transition"
+                className="flex items-center gap-3 w-full px-3 py-2 text-base text-right hover:bg-gray-50 transition"
                 onClick={() => {
                   setSelected((prev) => [...prev, p])
                   setQuery('')
@@ -318,11 +318,11 @@ const EditProduct = ({ params }) => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-100 to-white py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-white py-12 px-4 sm:px-6 lg:px-8 font-nian">
       <Toaster position="top-right" />
-      <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden">
-        <div className="bg-blue-600 py-6">
-          <h1 className="text-center text-white text-3xl font-extrabold">ویرایش محصول</h1>
+      <div className="max-w-4xl mx-auto bg-white  overflow-hidden">
+        <div className="bg-black py-6 px-4">
+          <h1 className="text-right text-white text-3xl font-extrabold">ویرایش محصول</h1>
         </div>
 
         <form
@@ -332,7 +332,7 @@ const EditProduct = ({ params }) => {
           {/* Name + Slug */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">نام محصول</label>
+              <label className="block text-base font-medium text-gray-700 mb-1">نام محصول</label>
               <Input
                 type="text"
                 name="name"
@@ -343,8 +343,8 @@ const EditProduct = ({ params }) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                اسلاگ پایه <span className="text-xs text-gray-400">(اتصال تنوع رنگ‌ها)</span>
+              <label className="block text-base font-medium text-gray-700 mb-1">
+                اسلاگ پایه <span className="text-base text-gray-400">(اتصال تنوع رنگ‌ها)</span>
               </label>
               <Input
                 type="text"
@@ -360,7 +360,7 @@ const EditProduct = ({ params }) => {
           {/* Brand + Category */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">برند</label>
+              <label className="block text-base font-medium text-gray-700 mb-1">برند</label>
               <Input
                 type="text"
                 name="brand"
@@ -371,13 +371,13 @@ const EditProduct = ({ params }) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">دسته‌بندی‌ها</label>
+              <label className="block text-base font-medium text-gray-700 mb-1">دسته‌بندی‌ها</label>
               {categories.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-2">
                   {categories.map((cat, idx) => (
                     <span
                       key={idx}
-                      className="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full flex items-center gap-1"
+                      className="bg-blue-100 text-blue-800 text-base px-3 py-1 rounded-full flex items-center gap-1"
                     >
                       {cat}
                       <button
@@ -402,7 +402,7 @@ const EditProduct = ({ params }) => {
                     }
                     e.target.value = ''
                   }}
-                  className="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="">افزودن دسته‌بندی</option>
                   {CATEGORIES.filter((c) => !categories.includes(c)).map((c) => (
@@ -445,12 +445,12 @@ const EditProduct = ({ params }) => {
           {/* Type + Prices */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">نوع</label>
+              <label className="block text-base font-medium text-gray-700 mb-1">نوع</label>
               <select
                 name="type"
                 value={product.type}
                 onChange={handleChange}
-                className="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                className="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-blue-500 focus:border-blue-500"
               >
                 <option value="men">مردانه</option>
                 <option value="women">زنانه</option>
@@ -458,7 +458,7 @@ const EditProduct = ({ params }) => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">قیمت اصلی</label>
+              <label className="block text-base font-medium text-gray-700 mb-1">قیمت اصلی</label>
               <Input
                 type="number"
                 name="originalPrice"
@@ -470,7 +470,7 @@ const EditProduct = ({ params }) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">قیمت فروش</label>
+              <label className="block text-base font-medium text-gray-700 mb-1">قیمت فروش</label>
               <Input
                 type="number"
                 name="price"
@@ -486,7 +486,7 @@ const EditProduct = ({ params }) => {
           {/* Color */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">نام رنگ</label>
+              <label className="block text-base font-medium text-gray-700 mb-1">نام رنگ</label>
               <Input
                 type="text"
                 name="colorName"
@@ -496,8 +496,8 @@ const EditProduct = ({ params }) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                کد رنگ <span className="text-xs text-gray-400">(اختیاری)</span>
+              <label className="block text-base font-medium text-gray-700 mb-1">
+                کد رنگ <span className="text-base text-gray-400">(اختیاری)</span>
               </label>
               <div className="flex gap-2 items-center">
                 <input
@@ -521,12 +521,12 @@ const EditProduct = ({ params }) => {
 
           {/* Display Image */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">تصویر نمایشی</label>
+            <label className="block text-base font-medium text-gray-700 mb-1">تصویر نمایشی</label>
             <input
               type="file"
               accept="image/*"
               onChange={handleDisplayUpload}
-              className="text-sm"
+              className="text-base"
             />
             {product.displayImage && (
               <div className="mt-3 relative w-32 h-32">
@@ -549,13 +549,13 @@ const EditProduct = ({ params }) => {
 
           {/* Gallery Images */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">تصاویر گالری</label>
+            <label className="block text-base font-medium text-gray-700 mb-1">تصاویر گالری</label>
             <input
               type="file"
               accept="image/*"
               multiple
               onChange={handleImagesUpload}
-              className="text-sm"
+              className="text-base"
             />
             <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
               {product.images.map((url, i) => (
@@ -585,11 +585,11 @@ const EditProduct = ({ params }) => {
           {/* Sizes */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-sm font-medium text-gray-700">سایزها</label>
+              <label className="block text-base font-medium text-gray-700">سایزها</label>
               <button
                 type="button"
                 onClick={addSize}
-                className="flex items-center gap-1 text-blue-600 text-sm hover:underline"
+                className="flex items-center gap-1 text-blue-600 text-base hover:underline"
               >
                 <CirclePlus size={16} /> افزودن سایز
               </button>
@@ -607,7 +607,7 @@ const EditProduct = ({ params }) => {
                     onChange={(e) => updateSize(s.id, 'label', e.target.value)}
                     className="flex-1"
                   />
-                  <label className="flex items-center gap-1 text-sm text-gray-600 whitespace-nowrap">
+                  <label className="flex items-center gap-1 text-base text-gray-600 whitespace-nowrap">
                     <input
                       type="checkbox"
                       checked={s.inStock}
@@ -625,14 +625,14 @@ const EditProduct = ({ params }) => {
                 </div>
               ))}
               {sizes.length === 0 && (
-                <p className="text-sm text-gray-400">هنوز سایزی اضافه نشده.</p>
+                <p className="text-base text-gray-400">هنوز سایزی اضافه نشده.</p>
               )}
             </div>
           </div>
 
           {/* Description */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">توضیحات</label>
+            <label className="block text-base font-medium text-gray-700 mb-1">توضیحات</label>
             <Textarea
               name="description"
               value={product.description}
@@ -645,14 +645,14 @@ const EditProduct = ({ params }) => {
           {/* Custom Properties */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-base font-medium text-gray-700">
                 ویژگی‌های سفارشی{' '}
-                <span className="text-xs text-gray-400">(مثلاً وزن، جنس، سایز‌بندی)</span>
+                <span className="text-base text-gray-400">(مثلاً وزن، جنس، سایز‌بندی)</span>
               </label>
               <button
                 type="button"
                 onClick={addProp}
-                className="flex items-center gap-1 text-blue-600 text-sm hover:underline"
+                className="flex items-center gap-1 text-blue-600 text-base hover:underline"
               >
                 <CirclePlus size={16} /> افزودن ویژگی
               </button>
@@ -687,14 +687,14 @@ const EditProduct = ({ params }) => {
                 </div>
               ))}
               {properties.length === 0 && (
-                <p className="text-sm text-gray-400">هنوز ویژگی سفارشی اضافه نشده.</p>
+                <p className="text-base text-gray-400">هنوز ویژگی سفارشی اضافه نشده.</p>
               )}
             </div>
           </div>
 
           {/* New Product Toggle */}
           <div className="flex items-center gap-3">
-            <label className="flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer">
+            <label className="flex items-center gap-2 text-base font-medium text-gray-700 cursor-pointer">
               <input
                 type="checkbox"
                 checked={isNew}
@@ -702,7 +702,7 @@ const EditProduct = ({ params }) => {
                 className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
               />
               محصول جدید
-              <span className="text-xs text-gray-400">(نمایش در بخش جدیدترین‌ها)</span>
+              <span className="text-base text-gray-400">(نمایش در بخش جدیدترین‌ها)</span>
             </label>
           </div>
 

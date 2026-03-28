@@ -4,16 +4,7 @@
 @tailwind utilities;
 
 @layer utilities {
-  .shadow-neon {
-    --tw-shadow-color: #1b1a55;
-    /* Neon green */
-    box-shadow:
-      0 0 0.5rem var(--tw-shadow-color),
-      0 0 2rem var(--tw-shadow-color),
-      0 0 2rem var(--tw-shadow-color),
-      0 0 2rem var(--tw-shadow-color),
-      0 0 2rem var(--tw-shadow-color);
-  }
+  
 }
 
 @layer base {
@@ -85,18 +76,21 @@
     @apply border-border;
   }
 
+  html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
   body {
     background-color: #f5f5f5;
-    /* Assuming you want a pure black background */
-    background-image:
-      radial-gradient(circle, #9f9f9f 0px, transparent 1px),
-      radial-gradient(circle, #707070 0.5px, transparent 0px);
-    background-size: 20px 20px;
-    /* This determines the spacing of the dots */
-    background-position:
-      10 10,
-      10px 10px;
-    /* This offsets every other row */
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    margin: 0;
+    padding: 0;
   }
 }
 

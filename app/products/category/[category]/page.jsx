@@ -9,8 +9,22 @@ import { useEffect, useState } from 'react'
 
 const ITEMS_PER_PAGE = 12
 
+function safeDecodeCategory(value) {
+  try {
+    return decodeURIComponent(value)
+  } catch {
+    return value
+  }
+}
+
+function isPersianText(value) {
+  return /[\u0600-\u06FF\u0750-\u077F]/.test(value)
+}
+
 export default function CategoryPage({ params }) {
   const { category } = params
+  const categoryTitle = safeDecodeCategory(category)
+  const titleAlignmentClass = isPersianText(categoryTitle) ? 'text-start' : 'text-end'
   const searchParams = useSearchParams()
   const type = searchParams.get('type') || ''
   const [products, setProducts] = useState([])
@@ -90,9 +104,11 @@ export default function CategoryPage({ params }) {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <main className="flex-grow px-4 py-8">
-        <h1 className="text-5xl text-end font-bold text-slate-700 mb-4 ml-3 uppercase">
-          {category}
+      <main className="flex-grow px-4 py-20 md:py-8">
+        <h1
+          className={`text-5xl ${titleAlignmentClass} font-black text-slate-700 mb-4 mx-4 uppercase font-nian`}
+        >
+          {categoryTitle}
         </h1>
         <ProductGrid
           products={products}

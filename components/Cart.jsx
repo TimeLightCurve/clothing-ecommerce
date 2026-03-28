@@ -1,9 +1,9 @@
+import formatToFa from '@/utils/formatNumber'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ShoppingCart, Trash2 } from 'lucide-react'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import useCartStore from '../store/cartStore'
-import formatToFa from '@/utils/formatNumber'
 
 const Cart = () => {
   const [isLoading, setIsLoading] = useState(true)
@@ -35,6 +35,10 @@ const Cart = () => {
     window.location.href = '/checkout'
   }
 
+  const getItemColor = (item) => item.selectedColor || item.color || item.colorName || '—'
+
+  const getItemSize = (item) => item.selectedSize || item.size || item.sizes?.[0]?.label || '—'
+
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-64">
@@ -44,12 +48,12 @@ const Cart = () => {
   }
 
   return (
-    <div className="w-[24rem] mx-auto p-4 bg-white shadow-lg font-nian ">
+    <div className="w-[95vw] md:w-[24rem] md:mx-auto p-4 bg-white border border-black shadow-lg font-nian ">
       {/* <h2 className="text-2xl font-bold text-center py-4 text-gray-800">Your Cart</h2> */}
       {items.length === 0 ? (
         <div className="text-center py-6 mt-12 pb-32">
-          <ShoppingCart className="mx-auto h-12 w-12 text-gray-400" />
-          <p className="mt-4 text-lg text-gray-500">Your cart is empty</p>
+          <ShoppingCart className="mx-auto h-12 w-12 text-black" />
+          <p className="mt-4 text-2xl font-bold text-black">سبد شما خالی است.</p>
         </div>
       ) : (
         <>
@@ -62,7 +66,7 @@ const Cart = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
-                  className="flex  h-full gap-2"
+                  className="flex h-full gap-2"
                 >
                   <Image
                     src={item?.displayImage || item?.images?.[0]}
@@ -77,18 +81,18 @@ const Cart = () => {
                       <p className="text-xs text-gray-500">{item?.brand}</p>
                       <h3 className="font-semibold text-lg text-gray-800 pr-2">{item.name}</h3>
                       <p className="font-bold text-lg text-gray-800">
-                        {item.price * item.quantity}
+                        {formatToFa(item.price * item.quantity)}
                         <span className=" text-sm">تومان</span>
                       </p>
 
                       <div className="flex items-center mt-6">
                         <span className="text-sm">رنگ:</span>
-                        <span className="mx-2 text-sm ">{item.color}</span>
+                        <span className="mx-2 text-sm ">{getItemColor(item)}</span>
                       </div>
 
                       <div className="flex items-center mt-1">
                         <span className="text-sm">سایز:</span>
-                        <span className="mx-2 text-sm ">{item.size}</span>
+                        <span className="mx-2 text-sm ">{getItemSize(item)}</span>
                       </div>
 
                       <div className="flex items-center mt-1">
@@ -110,7 +114,7 @@ const Cart = () => {
 
                       {/* <div className="flex items-center mt-1">
                         <span className="text-sm">قیمت:</span>
-                        <span className="mx-2 text-sm ">{item.price}</span>
+                        <span className="mx-2 text-sm ">{formatToFa(item.price)}</span>
                       </div> */}
                     </div>
                     <div className="text-right">
@@ -129,7 +133,8 @@ const Cart = () => {
           <div className="border-t pt-4 mb-6">
             <div className="flex justify-between text-sm mb-2">
               <span>قیمت کل محصولات:</span>
-              <span className="font-semibold text-lg">{formatToFa(getTotalPrice())}
+              <span className="font-semibold text-lg">
+                {formatToFa(getTotalPrice())}
                 <span className="text-sm">تومان</span>
               </span>
             </div>
@@ -139,8 +144,8 @@ const Cart = () => {
             </div>
             <div className="flex justify-between text-lg font-bold mt-4">
               <span>جمع کل:</span>
-              <span className=' text-3xl'>
-                {getTotalPrice()}
+              <span className=" text-3xl">
+                {formatToFa(getTotalPrice())}
                 <span className="text-sm">تومان</span>
               </span>
             </div>

@@ -7,6 +7,28 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
+function normalizeOrderSelections(order) {
+  const plainOrder = order.toObject ? order.toObject() : order
+
+  return {
+    ...plainOrder,
+    cartProducts: (plainOrder.cartProducts || []).map((item) => {
+      const product = item.product || {}
+      const defaultSize =
+        item.selectedSize ||
+        product.sizes?.find((size) => size.inStock)?.label ||
+        product.sizes?.[0]?.label ||
+        ''
+
+      return {
+        ...item,
+        selectedColor: item.selectedColor || product.colorName || '',
+        selectedSize: defaultSize,
+      }
+    }),
+  }
+}
+
 export async function GET(req) {
   await connect()
 
@@ -14,17 +36,18 @@ export async function GET(req) {
   const page = parseInt(searchParams.get('page')) || 1
   const limit = parseInt(searchParams.get('limit')) || 5
   const search = (searchParams.get('search') || '').trim()
+  const status = (searchParams.get('status') || '').trim()
 
   const skip = (page - 1) * limit
 
   try {
-    const query = {}
+    const baseQuery = {}
 
     if (search) {
       const searchPattern = new RegExp(escapeRegExp(search), 'i')
       const matchingProductIds = await Product.find({ name: searchPattern }).distinct('_id')
 
-      query.$or = [
+      baseQuery.$or = [
         { name: searchPattern },
         { email: searchPattern },
         { city: searchPattern },
@@ -38,6 +61,14 @@ export async function GET(req) {
       ]
     }
 
+    const query = {
+      ...baseQuery,
+    }
+
+    if (status) {
+      query.status = status
+    }
+
     const orders = await Order.find(query)
       .populate({
         path: 'cartProducts.product',
@@ -47,14 +78,29 @@ export async function GET(req) {
       .skip(skip)
       .limit(limit)
 
+    const normalizedOrders = orders.map(normalizeOrderSelections)
+
     const totalOrders = await Order.countDocuments(query)
+    const statusCounts = await Promise.all(
+      ['processing', 'shipped', 'delivered'].map(async (statusValue) => ({
+        status: statusValue,
+        count: await Order.countDocuments({
+          ...baseQuery,
+          status: statusValue,
+        }),
+      })),
+    )
 
     const hasMore = totalOrders > skip + orders.length
 
     return NextResponse.json({
-      orders,
+      orders: normalizedOrders,
       hasMore,
       totalOrders,
+      statusCounts: statusCounts.reduce((accumulator, item) => {
+        accumulator[item.status] = item.count
+        return accumulator
+      }, {}),
     })
   } catch (error) {
     return NextResponse.json({ error: 'Failed to fetch orders' }, { status: 500 })

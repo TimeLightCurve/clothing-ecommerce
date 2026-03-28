@@ -246,6 +246,8 @@ async function createSellerOrders(order, stripeSessionId, stripePaymentIntentId)
         product: productDoc._id,
         quantity: cartItem.quantity,
         price: cartItem.price,
+        selectedColor: cartItem.selectedColor || '',
+        selectedSize: cartItem.selectedSize || '',
       },
       seller: productDoc.seller,
       user: order.user,

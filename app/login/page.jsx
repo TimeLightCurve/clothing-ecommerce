@@ -65,7 +65,7 @@ const Login = () => {
 
   return (
     <div
-      className="flex justify-center items-center min-h-screen overflow-hidden bg-white relative text-right text-lg font-nian"
+      className="flex justify-center items-center min-h-screen overflow-hidden bg-white relative text-right text-lg font-nian px-2 md:px-0"
       dir="rtl"
     >
       <motion.div

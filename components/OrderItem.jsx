@@ -46,6 +46,15 @@ const OrderItem = ({ order }) => {
           </div>
         </div>
 
+                <div className="mt-2 space-y-1 text-sm text-gray-600">
+                  {(order?.cartProducts || []).map((item, index) => (
+                    <p key={`${order._id}-selection-${index}`}>
+                      {item.selectedColor ? `رنگ: ${item.selectedColor}` : 'رنگ: نامشخص'}
+                      {'  '}|{'  '}
+                      {item.selectedSize ? `سایز: ${item.selectedSize}` : 'سایز: نامشخص'}
+                    </p>
+                  ))}
+                </div>
         <div>
           <p className="font-semibold text-lg text-gray-800">
             سفارش #{order._id ? order._id.slice(-6) : 'نامشخص'}

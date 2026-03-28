@@ -87,24 +87,17 @@ const Signup = () => {
 
   return (
     <div
-      className="flex justify-center items-center min-h-screen overflow-hidden bg-white relative text-right font-nian"
+      className="flex justify-center items-center min-h-screen overflow-hidden bg-white relative text-right font-nian px-2 py-4 md:p-0"
       dir="rtl"
     >
       <motion.div
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="bg-white border border-black p-8 w-full max-w-md relative z-10"
+        className="flex flex-col h-full bg-white border border-black  p-4 py-8 md:p-8 w-full max-w-md relative z-10"
       >
-        <div className="text-center mb-8">
-          <Image
-            src="/logo.png"
-            alt="Logo"
-            width={80}
-            height={80}
-            className="mx-auto mb-4"
-          />
-          <h2 className="text-3xl font-bold text-gray-800">ایجاد حساب کاربری</h2>
+        <div className="text-right mb-4">
+          <h2 className="text-2xl font-bold text-gray-800">ایجاد حساب کاربری</h2>
           <p className="text-gray-600">برای شروع ثبت نام کنید</p>
         </div>
 
@@ -124,7 +117,7 @@ const Signup = () => {
                 type="text"
                 name="name"
                 id="name"
-                placeholder="مثلاً علی رضایی"
+                placeholder=" نام و نام خانوادگی"
                 value={user.name}
                 onChange={handleInputChange}
                 className="pr-10 w-full text-md rounded-none border-black text-right"

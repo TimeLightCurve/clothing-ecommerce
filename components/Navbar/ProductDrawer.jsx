@@ -1,5 +1,5 @@
 import useNavigationStore from '@/store/navigationStore'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, delay, motion } from 'framer-motion'
 import Link from 'next/link'
 import { useEffect, useMemo } from 'react'
 
@@ -52,20 +52,20 @@ const ProductDrawer = ({
     <AnimatePresence>
       {productOpen && (
         <motion.div
-          className="h-[50vh] w-[100%] bg-white absolute mt-[56px] font-nian z-10"
+          className="h-[50vh] w-[100%] bg-white absolute mt-[56px] font-nian z-10 overflow-hidden"
           onMouseLeave={scheduleCloseProductDrawer}
           onMouseEnter={keepProductDrawerOpen}
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: '50vh' }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.3, ease: 'easeInOut' }}
+          initial={{ height: 0 }}
+          animate={{ height: '50vh' }}
+          exit={{ height: 0 }}
+          transition={{ duration: 0.3, type: 'spring' , stiffness: 120, damping: 30, mass: 1 }}
         >
           <motion.div
             className="flex justify-start w-full h-full"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, delay: 0.2, ease: 'easeInOut' }}
+            transition={{ duration: 0.5, delay: 0.2, ease: 'easeInOut', exit: { duration: 0.1 , delay : 0}  }}
           >
             <div className="w-fit h-full flex p-4 px-24 gap-12">
               <div className="flex h-fit">
@@ -79,7 +79,7 @@ const ProductDrawer = ({
                     <li
                       key={brandOption.key}
                       onMouseEnter={() => setCategory(brandOption.key)}
-                      className={`text-xl w-[80%] cursor-pointer ${
+                      className={`text-xl text-nowrap cursor-pointer ${
                         category === brandOption.key ? ' text-black/70  ' : null
                       }`}
                     >
@@ -111,7 +111,7 @@ const ProductDrawer = ({
                     <li
                       key={categoryOption.key}
                       onMouseEnter={() => setCategory(categoryOption.key)}
-                      className={`text-lg w-[80%] cursor-pointer ${
+                      className={`text-lg text-nowrap cursor-pointer ${
                         category === categoryOption.key ? ' text-black/70  ' : null
                       }`}
                     >

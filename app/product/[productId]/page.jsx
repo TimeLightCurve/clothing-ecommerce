@@ -1,12 +1,12 @@
 "use client";
 
-import ProductDetailsSinglePage from "@/components/ProductDetailsSinglePage.jsx";
-import useCartStore from "@/store/cartStore";
-import axios from "axios";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
-import toast from "react-hot-toast";
+import ProductDetailsSinglePage from "@/components/ProductDetailsSinglePage.jsx"
+import useCartStore from "@/store/cartStore"
+import axios from "axios"
+import { useSession } from "next-auth/react"
+import { useRouter } from "next/navigation"
+import { useCallback, useEffect, useState } from "react"
+import toast from "react-hot-toast"
 
 export default function ProductPage({ params }) {
   const [product, setProduct] = useState(null);
@@ -85,9 +85,10 @@ export default function ProductPage({ params }) {
   };
 
   const handleAddToCart = (variant = {}) => {
+    const selectedProduct = variant.selectedProduct || product
     addItem({
-      ...product,
-      selectedColor: variant.selectedColor || product.colorName || null,
+      ...selectedProduct,
+      selectedColor: variant.selectedColor || selectedProduct.colorName || null,
       selectedSize: variant.selectedSize || null,
     });
     toast.success("Added item to cart");
@@ -137,6 +138,8 @@ export default function ProductPage({ params }) {
   }
 
   return (
+    <div className=" flex flex-col w-full h-full ">
+      {/* <div className=" flex w-full h-24 shrink-0"/> */}
     <ProductDetailsSinglePage
       product={product}
       colorVariants={colorVariants}
@@ -145,6 +148,7 @@ export default function ProductPage({ params }) {
       isInWishlist={isInWishlist}
       handleAddToCart={handleAddToCart}
       toggleWishlist={toggleWishlist}
-    />
+      />
+    </div>
   );
 }

@@ -8,36 +8,35 @@ const sellerSchema = new mongoose.Schema(
     },
     name: {
       type: String,
-      required: [true, "Please provide the billing's full name"],
+      required: [true, "Please provide the seller's full name"],
     },
     email: {
       type: String,
-      required: [true, "Please provide the billing's email"],
+      required: [true, "Please provide the seller's email"],
     },
     city: {
       type: String,
-      required: [true, 'Please provide the city'],
+      default: '',
     },
     postalCode: {
       type: String,
-      required: [true, 'Please provide the postal code'],
+      default: '',
     },
     streetAddress: {
-      // Changed from streetAdress to streetAddress
       type: String,
-      required: [true, "Please provide the billing's address"],
+      default: '',
     },
     country: {
       type: String,
-      required: [true, 'Please provide the country'],
+      default: '',
     },
     storeName: {
       type: String,
-      required: [true, 'Please provide a name for your store'],
+      default: '',
     },
     ibanNumber: {
       type: String,
-      required: [true, 'Please provide your IBAN number'],
+      default: '',
     },
     products: [
       {

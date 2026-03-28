@@ -5,13 +5,11 @@ import axios from 'axios'
 import { motion } from 'framer-motion'
 import {
   AlertCircle,
-  CreditCard,
   LandPlot,
   Mail,
   MapPin,
   MapPinHouse,
   Milestone,
-  Store,
   User,
 } from 'lucide-react'
 import { useSession } from 'next-auth/react'
@@ -91,8 +89,6 @@ const RegisterSeller = () => {
     postalCode: '',
     streetAddress: '',
     country: '',
-    storeName: '',
-    ibanNumber: '',
   })
 
   //handle the input changes aka when a user is typing something
@@ -134,8 +130,6 @@ const RegisterSeller = () => {
         postalCode: seller.postalCode,
         streetAddress: seller.streetAddress,
         country: seller.country,
-        storeName: seller.storeName,
-        ibanNumber: seller.ibanNumber,
       })
 
       if (
@@ -331,54 +325,6 @@ const RegisterSeller = () => {
                   required
                 />
                 <LandPlot
-                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-                  size={18}
-                />
-              </div>
-            </div>
-            <div className=" col-span-1">
-              <label
-                htmlFor="storeName"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
-                Store Name
-              </label>
-              <div className="relative">
-                <Input
-                  type="text"
-                  name="storeName"
-                  id="storeName"
-                  placeholder=""
-                  value={seller.storeName}
-                  onChange={handleInputChange}
-                  className="pl-10 pr-10 w-full"
-                  required
-                />
-                <Store
-                  className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
-                  size={18}
-                />
-              </div>
-            </div>
-            <div className=" col-span-1">
-              <label
-                htmlFor="ibanNumber"
-                className="block text-sm font-medium text-gray-700 mb-1"
-              >
-                IBAN number
-              </label>
-              <div className="relative">
-                <Input
-                  type="text"
-                  name="ibanNumber"
-                  id="ibanNumber"
-                  placeholder=""
-                  value={seller.ibanNumber}
-                  onChange={handleInputChange}
-                  className="pl-10 pr-10 w-full"
-                  required
-                />
-                <CreditCard
                   className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
                   size={18}
                 />

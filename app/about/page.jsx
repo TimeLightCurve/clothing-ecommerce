@@ -72,7 +72,7 @@ const AboutPage = () => {
                   height={1080}
                   src={AboutHero}
                   alt="Otisstorefront"
-                  className="w-screen h-[90vh] object-cover border border-black"
+                  className="w-full max-w-full h-[90vh] object-cover border border-black"
                 />
               </div>
               <div className=" flex flex-col w-1/2 pt-20">

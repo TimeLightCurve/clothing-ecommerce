@@ -16,12 +16,13 @@ import {
   ShoppingBag,
   User as UserIcon,
 } from 'lucide-react'
-import { useSession, signOut } from 'next-auth/react'
+import { signOut, useSession } from 'next-auth/react'
+import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import toast, { Toaster } from 'react-hot-toast'
 
-
 const ProfilePage = () => {
+  const router = useRouter()
   const { data: session, update } = useSession()
   const [isEditing, setIsEditing] = useState(false)
   const [profile, setProfile] = useState({
@@ -42,6 +43,8 @@ const ProfilePage = () => {
         seller: session.user.seller || false,
         image: session.user.profileImage || '',
       })
+    } else {
+      router.push('/')
     }
   }, [session])
 
@@ -98,7 +101,7 @@ const ProfilePage = () => {
               />
             ) : (
               <span className="flex-grow text-lg font-medium text-gray-700">{profile.name}</span>
-             )} 
+            )}
           </div>
           <div className="flex items-center space-x-4 space-x-reverse p-2 bg-white transition-all duration-300 ">
             <Mail className="text-[#535C91] w-6 h-6" />
@@ -110,11 +113,10 @@ const ProfilePage = () => {
                 className="flex-grow bg-white  px-4 py-2 transition-all duration-300"
               />
             ) : ( */}
-              <span className="flex-grow text-lg font-medium text-gray-700">{profile.email}</span>
+            <span className="flex-grow text-lg font-medium text-gray-700">{profile.email}</span>
             {/* )} */}
           </div>
           {(profile.admin || profile.seller) && (
-            
             <div className="flex items-center space-x-4 space-x-reverse p-2 bg-white transition-all duration-300 ">
               <ShieldCheck className="text-[#535C91] w-6 h-6" />
               <span className="flex-grow text-lg font-medium text-gray-700">
@@ -156,7 +158,7 @@ const ProfilePage = () => {
   if (!session) {
     return (
       <div
-        className="flex justify-center items-center h-screen text-4xl font-black text-gray-600 font-nian"
+        className="flex justify-center items-center h-screen text-4xl font-black text-gray-600 font-nian "
         dir="rtl"
       >
         در حال بارگذاری...
@@ -167,7 +169,7 @@ const ProfilePage = () => {
 
   return (
     <div
-      className="p-4 sm:p-8 min-h-screen font-nian text-right"
+      className="p-4 sm:p-8 min-h-screen font-nian text-right "
       dir="rtl"
     >
       <Toaster position="top-right" />
@@ -201,13 +203,23 @@ const ProfilePage = () => {
               { id: 'orders', label: 'سفارش‌ها', icon: ShoppingBag },
               { id: 'wishlist', label: 'علاقه‌مندی‌ها', icon: Heart },
               { id: 'settings', label: 'تنظیمات', icon: Settings },
-              { id: 'logout', label: 'خروج از حساب', icon: UserIcon, onClick: () => signOut() },
+              {
+                id: 'logout',
+                label: 'خروج از حساب',
+                icon: UserIcon,
+                onClick: () => {
+                  router.push('/')
+                  signOut()
+                },
+              },
             ].map((item) => (
               <Button
                 key={item.id}
                 variant={activeTab === item.id ? 'secondary' : 'ghost'}
                 className={`w-full justify-start py-2 sm:py-8 px-3 sm:px-4 bg-white hover:bg-white text-black transition-all duration-300 ${
-                  activeTab === item.id ? 'text-5xl font-black' : 'text-2xl hover:text-gray-700 font-bold '
+                  activeTab === item.id
+                    ? 'text-5xl font-black'
+                    : 'text-2xl hover:text-gray-700 font-bold '
                 }`}
                 onClick={() => {
                   if (item.onClick) {

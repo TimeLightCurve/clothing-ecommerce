@@ -40,7 +40,7 @@ const UserSection = ({ session }) => {
             // src={user?.image || "/profile.jpg"}
             // width={40}
             // height={40}
-            className="size-6 rounded-full hover:border-2 border-emerald-500 transition-all duration-100"
+            className="size-5 md:size-6 rounded-full hover:border-2 border-emerald-500 transition-all duration-100"
             // alt="Profile Picture"
             // unoptimized
           />

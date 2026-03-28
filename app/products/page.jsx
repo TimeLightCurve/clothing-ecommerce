@@ -2,6 +2,7 @@
 import LoadingErrorComponent from '@/components/Loader/LoadingErrorComponent'
 import { Button } from '@/components/ui/button'
 import useCartStore from '@/store/cartStore'
+import formatToFa from '@/utils/formatNumber'
 import axios from 'axios'
 import { ChevronLeft, ChevronRight, Edit, Heart, ShoppingCart, Star } from 'lucide-react'
 import { useSession } from 'next-auth/react'
@@ -160,8 +161,8 @@ const Products = () => {
                 className="transition duration-300 hover:drop-shadow relative"
               >
                 <Image
-                  width={200}
-                  height={300}
+                  width={560}
+                  height={804}
                   src={product.displayImage || product.images?.[0] || ''}
                   alt={product.name}
                   className="w-full h-96 object-cover"
@@ -180,8 +181,9 @@ const Products = () => {
                   <div className=" flex flex-col">
                     <h3 className="text-xl font-semibold text-gray-800 mb-2">{product.name}</h3>
                     {/* <p className="text-gray-600 mb-4 text-base line-clamp-1">{product.description}</p> */}
-                    <p className="text-2xl font-nian font-bold text-neutral-950 mb-1">
-                      {product.price}
+                    <p className=" gap-2 text-2xl font-nian font-bold text-neutral-950 mb-1">
+                      {formatToFa(product.price)}
+                      <span className="text-sm mr-1">تومان</span>
                     </p>
                   </div>
                   <div className=' flex justify-end'>
@@ -214,7 +216,7 @@ const Products = () => {
           </div>
         )}
         {products.length > 0 && (
-          <div className="mt-8 flex justify-center items-center space-x-4">
+          <div className="mt-8 flex flex-row-reverse justify-center items-center space-x-4">
             <Button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}

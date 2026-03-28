@@ -8,6 +8,7 @@ import { Lock, Minus, Plus, ShoppingCart, Trash2 } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
+import toast from 'react-hot-toast'
 import useCartStore from '../../store/cartStore.js'
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
@@ -47,6 +48,27 @@ const Cart = ({ ids }) => {
       return
     }
 
+    const requiredFields = [
+      { label: 'نام', value: name },
+      { label: 'ایمیل', value: email },
+      { label: 'شهر', value: city },
+      { label: 'کد پستی', value: postalCode },
+      { label: 'آدرس', value: streetAddress },
+      { label: 'کشور', value: country },
+    ]
+
+    const missingField = requiredFields.find((field) => !field.value?.trim())
+
+    if (missingField) {
+      toast.error(`لطفاً ${missingField.label} را وارد کنید`)
+      return
+    }
+
+    if (!items.length) {
+      toast.error('سبد خرید شما خالی است')
+      return
+    }
+
     try {
       setIsSubmitting(true)
 
@@ -61,6 +83,8 @@ const Cart = ({ ids }) => {
           id: item._id,
           quantity: item.quantity,
           price: item.price,
+          selectedSize: item.selectedSize || null,
+          selectedColor: item.selectedColor || item.colorName || null,
         })),
         user: userId,
       })
@@ -76,6 +100,8 @@ const Cart = ({ ids }) => {
           id: item._id,
           quantity: item.quantity,
           price: item.price,
+          selectedSize: item.selectedSize || null,
+          selectedColor: item.selectedColor || item.colorName || null,
         })),
         user: userId,
       })
@@ -87,6 +113,8 @@ const Cart = ({ ids }) => {
       }
     } catch (error) {
       console.error('Checkout error:', error)
+      const errorMessage = error?.response?.data?.error || 'ثبت سفارش ناموفق بود'
+      toast.error(errorMessage)
       // Handle the error (e.g., show an error message to the user)
     } finally {
       setIsSubmitting(false)
@@ -184,6 +212,14 @@ const Cart = ({ ids }) => {
                           <p className="text-sm font-bold text-gray-500">
                             <span className="font-normal">جنس: </span>
                             {item?.material}
+                          </p>
+                          <p className="text-sm font-bold text-gray-500">
+                            <span className="font-normal">رنگ انتخابی: </span>
+                            {item.selectedColor || 'نامشخص'}
+                          </p>
+                          <p className="text-sm font-bold text-gray-500">
+                            <span className="font-normal">سایز انتخابی: </span>
+                            {item.selectedSize || 'نامشخص'}
                           </p>
                           {/* <p className="text-sm font-bold text-gray-500">
                             <span className="font-normal">وضعیت: </span>
@@ -329,6 +365,14 @@ const Cart = ({ ids }) => {
                         <p className="text-sm font-bold text-gray-500">
                           <span className="font-normal">جنس: </span>
                           {item?.material}
+                        </p>
+                        <p className="text-sm font-bold text-gray-500">
+                          <span className="font-normal">رنگ انتخابی: </span>
+                          {item.selectedColor || 'نامشخص'}
+                        </p>
+                        <p className="text-sm font-bold text-gray-500">
+                          <span className="font-normal">سایز انتخابی: </span>
+                          {item.selectedSize || 'نامشخص'}
                         </p>
 
                         <div className="flex items-center mt-2 space-x-2 space-x-reverse">

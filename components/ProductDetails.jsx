@@ -56,7 +56,7 @@ const ProductDetails = ({ product }) => {
           {product.name || 'Product Name Unavailable'}
         </h1>
         <p className="text-2xl font-semibold text-gray-700">
-          ${product.price ? product.price : 'Price Unavailable'}
+          {product.price ? formatToFa(product.price) : 'Price Unavailable'}
         </p>
         <p className="text-gray-600">{product.description || 'No description available'}</p>
         <div className="space-y-2">

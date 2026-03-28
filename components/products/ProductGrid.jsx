@@ -121,7 +121,7 @@ export default function ProductGrid({
   }
 
   return (
-    <div className=" mx-auto px-[1px] py-2  ">
+    <div className=" mx-auto px-[1px] py-2 font-nian ">
       <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-12">
         <aside className="hidden lg:block">
           <div className="sticky top-24 space-y-6 pr-6">
@@ -207,7 +207,7 @@ export default function ProductGrid({
             </button>
           </div> */}
 
-          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4">
             {currentProducts.map((product) => (
               <ProductCard
                 key={product._id}
@@ -217,8 +217,9 @@ export default function ProductGrid({
           </div>
 
           {filteredProducts.length === 0 && (
-            <p className="py-20 text-center text-sm uppercase tracking-widest text-stone-400">
-              No products match your filters
+            <p className="py-20 text-center text-3xl uppercase tracking-widest text-stone-400">
+              {/* No products match your filters */}
+              هیچ محصولی با فیلترهای شما مطابقت ندارد
             </p>
           )}
 

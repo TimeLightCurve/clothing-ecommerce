@@ -6,8 +6,10 @@ const LoadingErrorComponent = ({ loading, error }) => {
     return (
       <div className="flex items-center justify-center h-screen bg-gray-100">
         <div className="text-center">
-          <Loader2 className="h-12 w-12 animate-spin text-blue-500 mx-auto" />
-          <p className="mt-4 text-gray-700 font-semibold">Loading...</p>
+          <Loader2 className="h-12 w-12 animate-spin text-black mx-auto" />
+          <p className="mt-4 text-gray-700 font-black font-nian text-4xl">
+            در حال بارگذاری...
+          </p>
         </div>
       </div>
     );
