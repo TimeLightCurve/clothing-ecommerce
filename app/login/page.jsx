@@ -189,7 +189,7 @@ const Login = () => {
           حساب کاربری ندارید؟{' '}
           <a
             href="/signup"
-            className="font-medium text-black hover:text-gray-800"
+            className=" font-black hover:text-gray-800 text-black mr-1"
           >
             ثبت نام
           </a>

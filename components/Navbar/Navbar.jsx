@@ -1,6 +1,6 @@
 'use client'
 import axios from 'axios'
-import { Menu, SearchIcon, X } from 'lucide-react'
+import { Menu, SearchIcon } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
@@ -85,7 +85,6 @@ const Navbar = () => {
       productDrawerCloseTimeoutRef.current = null
     }, 500)
   }
-  
 
   function debounce(func, timeout = 1000) {
     let timer
@@ -144,44 +143,43 @@ const Navbar = () => {
 
   return (
     <div className="z-40 w-full flex">
+      <SearchDrawer
+        searchOpen={searchOpen}
+        searchTerm={searchTerm}
+        handleChange={handleChange}
+        handleSearchClose={handleSearchClose}
+        firstTwelveItems={firstTwelveItems}
+        resultArr={resultArr}
+      />
       <div className=" w-full bg-white h-14 fixed top-0 z-50">
         <div className="pr-4  md:hidden flex w-full justify-between">
-         
-              <div className="flex h-full w-full items-center gap-12">
-                <Menu
-                  onClick={handleMenuOpen}
-                  size={24}
-                  className=""
-                />
-                <div className=" flex items-center gap-8 h-full">
-                  <CartIcon size={18} />
-                  <SearchIcon
-                    // className=" h-6 w-6"
-                    onClick={handleSearchClick}
-                    placeholder="Search..."
-                    size={18}
-                  />
-                  <UserSection session={session} />
-                </div>
-              </div>
-              <Image
-                alt="s"
-                onClick={() => router.push('/')}
-                src="/logo-1.png"
-                width={105}
-                height={35}
-                className="cursor-pointer p-3 bottom-1 relative  "
+          <div className="flex h-full w-full items-center gap-12">
+            <Menu
+              onClick={handleMenuOpen}
+              size={24}
+              className=""
+            />
+            <div className=" flex items-center gap-8 h-full">
+              <CartIcon size={18} />
+              <SearchIcon
+                // className=" h-6 w-6"
+                onClick={handleSearchClick}
+                placeholder="Search..."
+                size={18}
               />
+              <UserSection session={session} />
+            </div>
+          </div>
+          <Image
+            alt="s"
+            onClick={() => router.push('/')}
+            src="/logo-1.png"
+            width={105}
+            height={35}
+            className="cursor-pointer p-3 bottom-1 relative  "
+          />
         </div>
         <div className="hidden md:flex flex-row-reverse justify-between">
-          <SearchDrawer
-            searchOpen={searchOpen}
-            searchTerm={searchTerm}
-            handleChange={handleChange}
-            handleSearchClose={handleSearchClose}
-            firstTwelveItems={firstTwelveItems}
-            resultArr={resultArr}
-          />
           <ProductDrawer
             productOpen={productOpen}
             category={category}

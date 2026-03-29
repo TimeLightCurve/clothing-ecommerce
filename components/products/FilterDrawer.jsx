@@ -1,5 +1,6 @@
 'use client'
 
+import formatToFa from '@/utils/formatNumber'
 import { X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
@@ -121,7 +122,7 @@ export default function FilterDrawer({ isOpen, onClose, onApply, products, curre
         <div className="flex-1 overflow-y-auto px-8 pb-32">
           {/* |01| SORT BY */}
           <div className="flex flex-row-reverse border-b border-stone-200 py-8">
-            <p className="flex flex-row-reverse items-center h-fit w-1/2  font-bold mb-5 text-lg tracking-[0.2em] text-black/70">
+            <p className="ios-persian-title mb-5 flex h-fit w-1/2 flex-row-reverse items-center text-lg font-bold text-black/70">
               |<span className="mx-1 text-xl">01</span>|
               <span className=" px-1 text-base">مرتب سازی بر اساس</span>
             </p>
@@ -130,7 +131,7 @@ export default function FilterDrawer({ isOpen, onClose, onApply, products, curre
                 <button
                   key={option.value}
                   onClick={() => setSortOrder(sortOrder === option.value ? '' : option.value)}
-                  className={`block text-xl font-medium uppercase tracking-wider transition ${
+                  className={`ios-persian-title block text-xl font-medium transition ${
                     sortOrder === option.value
                       ? 'text-stone-900 underline underline-offset-4'
                       : 'text-stone-500 hover:text-stone-900'
@@ -144,7 +145,7 @@ export default function FilterDrawer({ isOpen, onClose, onApply, products, curre
 
           {/* |02| SIZE */}
           <div className="flex flex-row-reverse  border-b border-stone-200 py-8">
-            <p className="flex flex-row-reverse items-center h-fit w-1/2  font-bold mb-5 text-lg tracking-[0.2em] text-black/70">
+            <p className="ios-persian-title mb-5 flex h-fit w-1/2 flex-row-reverse items-center text-lg font-bold text-black/70">
               |<span className="mx-1 text-xl">02</span>|
               <span className=" px-1 text-base">سایز</span>
             </p>
@@ -167,20 +168,22 @@ export default function FilterDrawer({ isOpen, onClose, onApply, products, curre
 
           {/* |03| PRICE */}
           <div className="flex flex-row-reverse border-b border-stone-200 py-8">
-            <p className="flex flex-row-reverse w-1/2 h-fit items-center  font-bold mb-5 text-xs tracking-[0.2em] text-black/70">
+            <p className="ios-persian-title mb-5 flex h-fit w-1/2 flex-row-reverse items-center text-xs font-bold text-black/70">
               |<span className="mx-1 text-xl">03</span>|
               <span className=" px-1 text-base">قیمت</span>
             </p>
-            <div className="flex  w-1/2 relative mb-3 h-[2px] bg-stone-200 mt-2">
+            <div className="w-1/2 pr-4">
               <div
-                className="absolute top-0 h-[1px] bg-stone-900"
-                style={{
-                  left: `${((minPrice - priceRange.min) / (priceRange.max - priceRange.min || 1)) * 100}%`,
-                  right: `${100 - ((maxPrice - priceRange.min) / (priceRange.max - priceRange.min || 1)) * 100}%`,
-                }}
-              />
-              {/* Min handle */}
-              <>
+                dir="ltr"
+                className="relative mb-3 mt-2 h-[2px] bg-stone-200"
+              >
+                <div
+                  className="absolute top-0 h-[1px] bg-stone-900"
+                  style={{
+                    left: `${((minPrice - priceRange.min) / (priceRange.max - priceRange.min || 1)) * 100}%`,
+                    right: `${100 - ((maxPrice - priceRange.min) / (priceRange.max - priceRange.min || 1)) * 100}%`,
+                  }}
+                />
                 <input
                   type="range"
                   min={priceRange.min}
@@ -192,7 +195,6 @@ export default function FilterDrawer({ isOpen, onClose, onApply, products, curre
                   }}
                   className="price-range-slider absolute inset-0 w-full appearance-none bg-transparent"
                 />
-                {/* Max handle */}
                 <input
                   type="range"
                   min={priceRange.min}
@@ -204,16 +206,19 @@ export default function FilterDrawer({ isOpen, onClose, onApply, products, curre
                   }}
                   className="price-range-slider absolute inset-0 w-full appearance-none bg-transparent"
                 />
-              </>
-              <p className="mt-4 text-base tracking-wide text-stone-600">
-                {minPrice} – {maxPrice}
+              </div>
+              <p
+                dir="ltr"
+                className="mt-4 text-base tracking-wide text-stone-600"
+              >
+                {formatToFa(minPrice)} - {formatToFa(maxPrice)}
               </p>
             </div>
           </div>
 
           {/* |04| COLOR */}
           <div className="flex flex-row-reverse  py-8 w-full font-nian">
-            <p className="flex flex-row-reverse   mb-5 text-xl font-bold tracking-[0.2em] text-black/70 w-1/2">
+            <p className="ios-persian-title mb-5 flex w-1/2 flex-row-reverse text-xl font-bold text-black/70">
               |<span className="mx-1 text-xl">04</span>|<span className=" px-1 text-lg">رنگ</span>
             </p>
             <div className="space-y-3 flex flex-col w-1/2 gap-2">
@@ -221,7 +226,7 @@ export default function FilterDrawer({ isOpen, onClose, onApply, products, curre
                 <button
                   key={color.name}
                   onClick={() => toggleColor(color.name)}
-                  className={`flex items-center gap-8 text-lg font-light font-nian uppercase tracking-wider transition ${
+                  className={`ios-persian-title flex items-center gap-8 text-lg font-light font-nian transition ${
                     selectedColors.includes(color.name)
                       ? 'text-stone-900'
                       : 'text-stone-500 hover:text-stone-900'
@@ -246,13 +251,13 @@ export default function FilterDrawer({ isOpen, onClose, onApply, products, curre
         <div className="absolute bottom-0 left-0 right-0 border-t border-stone-200 bg-white px-8 py-6 space-y-3 font-nian ">
           <button
             onClick={handleApply}
-            className="w-full border border-stone-900 bg-white py-3.5 text-xl font-medium uppercase tracking-[0.18em] text-stone-900 transition hover:bg-stone-900 hover:text-white"
+            className="ios-persian-title w-full border border-stone-900 bg-white py-3.5 text-xl font-medium text-stone-900 transition hover:bg-stone-900 hover:text-white"
           >
             تایید
           </button>
           <button
             onClick={handleReset}
-            className="w-full py-2 text-xl uppercase tracking-[0.18em] text-stone-400 transition hover:text-stone-900"
+            className="ios-persian-title w-full py-2 text-xl text-stone-400 transition hover:text-stone-900"
           >
             ریست فیلتر ها
           </button>

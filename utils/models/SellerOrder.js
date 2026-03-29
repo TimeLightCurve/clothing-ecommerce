@@ -23,10 +23,10 @@ const sellerOrderSchema = new mongoose.Schema(
       type: String,
       required: [true, "Please provide the customer's address"],
     },
-    country: {
-      type: String,
-      required: [true, 'Please provide the country'],
-    },
+    // country: {
+    //   type: String,
+    //   required: [true, 'Please provide the country'],
+    // },
     paid: {
       type: Boolean,
       default: false,
