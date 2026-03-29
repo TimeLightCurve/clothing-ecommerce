@@ -5,4 +5,5 @@ export const adminLinks = [
   { key: 'sellers', label: 'فروشندگان', href: '/sellers' },
   { key: 'inbox', label: 'صندوق پیام', href: '/inbox' },
   { key: 'hero-sections', label: 'تصاویر هیرو', href: '/hero-sections' },
+  { key: 'blog-posts', label: 'پست های بلاگ', href: '/blog-posts' },
 ]

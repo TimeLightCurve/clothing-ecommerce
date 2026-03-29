@@ -15,7 +15,7 @@ const AdminDrawer = ({ admin, category, setCategory }) => {
           transition={{ duration: 0.3, ease: 'easeInOut' }}
         >
           <motion.div
-            className="flex min-h-[50vh] justify-start px-4 py-16"
+            className="flex min-h-[50vh] justify-start px-4 py-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
