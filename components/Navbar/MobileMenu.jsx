@@ -7,6 +7,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
+import { adminLinks } from './adminLinks'
+
+function isPersianText(value) {
+  return /[\u0600-\u06FF\u0750-\u077F]/.test(value)
+}
 
 const MobileMenu = ({
   isOpen,
@@ -134,23 +139,28 @@ const MobileMenu = ({
             >
               <h2 className="text-xl font-black text-black text-nowrap w-1/3">برند ها</h2>
               <ul className="flex w-2/3 flex-col gap-5 ">
-                {brandOptions.map((brandOption) => (
-                  <li
-                    key={brandOption.key}
-                    onMouseEnter={() => setCategory(brandOption.key)}
-                    onClick={setMenuClose}
-                    className={` cursor-pointer text-xl ${
-                      category === brandOption.key ? ' text-black/70  ' : null
-                    }`}
-                  >
-                    <Link
-                      href={`/products/brand/${createItemSlug(brandOption.label)}?type=${currentType}`}
-                      className="pl-2 text-xl"
+                {brandOptions.map((brandOption) => {
+                  const titleAlignmentClass = isPersianText(brandOption.label)
+                    ? 'text-start font-nian text-lg '
+                    : 'text-end font-poppins font-light text-xl pl-10'
+                  return (
+                    <li
+                      key={brandOption.key}
+                      onMouseEnter={() => setCategory(brandOption.key)}
+                      onClick={setMenuClose}
+                      className={` cursor-pointer ${titleAlignmentClass} ${
+                        category === brandOption.key ? ' text-black/70  ' : null
+                      }`}
                     >
-                      {brandOption.label}
-                    </Link>
-                  </li>
-                ))}
+                      <Link
+                        href={`/products/brand/${createItemSlug(brandOption.label)}?type=${currentType}`}
+                        className="pl-2 "
+                      >
+                        {brandOption.label}
+                      </Link>
+                    </li>
+                  )
+                })}
                 {!loading && brandOptions.length === 0 && (
                   <li className="text-lg text-slate-500">موردی برای این بخش وجود ندارد.</li>
                 )}
@@ -160,27 +170,32 @@ const MobileMenu = ({
 
             <div
               key={'categories'}
-              className=" flex w-full px-8 gap-4 mt-12"
+              className=" flex w-full px-8 gap-4 mt-16"
             >
               <h2 className="text-xl font-black text-black text-nowrap w-1/3 ">دسته بندی</h2>
               <ul className="flex w-2/3 flex-col gap-6  ">
-                {categoryOptions.map((categoryOption) => (
-                  <li
-                    key={categoryOption.key}
-                    onMouseEnter={() => setCategory(categoryOption.key)}
-                    onClick={setMenuClose}
-                    className={` cursor-pointer text-lg font-bold ${
-                      category === categoryOption.key ? ' text-black/70  ' : null
-                    }`}
-                  >
-                    <Link
-                      href={`/products/category/${createItemSlug(categoryOption.label)}?type=${currentType}`}
-                      className="pl-2 text-xl"
+                {categoryOptions.map((categoryOption) => {
+                  const titleAlignmentClass = isPersianText(categoryOption.label)
+                    ? 'text-start font-nian text-lg'
+                    : 'text-end font-poppins font-light text-xl pl-10'
+                  return (
+                    <li
+                      key={categoryOption.key}
+                      onMouseEnter={() => setCategory(categoryOption.key)}
+                      onClick={setMenuClose}
+                      className={` cursor-pointer ${titleAlignmentClass} font-bold ${
+                        category === categoryOption.key ? ' text-black/70  ' : null
+                      }`}
                     >
-                      {categoryOption.label}
-                    </Link>
-                  </li>
-                ))}
+                      <Link
+                        href={`/products/category/${createItemSlug(categoryOption.label)}?type=${currentType}`}
+                        className="pl-2 text-xl"
+                      >
+                        {categoryOption.label}
+                      </Link>
+                    </li>
+                  )
+                })}
                 {!loading && categoryOptions.length === 0 && (
                   <li className="text-lg text-slate-500">موردی برای این بخش وجود ندارد.</li>
                 )}
@@ -207,24 +222,14 @@ const MobileMenu = ({
                     </Button>
                   </li>
                   {adminPanelMob && (
-                    <div className="ml-4">
-                      {['Create Product', 'Orders', 'All Products'].map((cat) => (
-                        <li key={cat}>
+                    <div className="mr-4 space-y-2">
+                      {adminLinks.map((item) => (
+                        <li key={item.key}>
                           <Button
                             onClick={setMenuClose}
                             variant="buttonMenuMobile"
                           >
-                            <Link
-                              href={
-                                cat === 'Create Product'
-                                  ? '/create'
-                                  : cat === 'All Products'
-                                    ? '/products'
-                                    : `/${cat.toLowerCase().replace(' ', '')}`
-                              }
-                            >
-                              {cat}
-                            </Link>
+                            <Link href={item.href} className=' text-lg font-semibold'>{item.label}</Link>
                           </Button>
                         </li>
                       ))}

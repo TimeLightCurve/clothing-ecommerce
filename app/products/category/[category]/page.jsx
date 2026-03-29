@@ -24,7 +24,9 @@ function isPersianText(value) {
 export default function CategoryPage({ params }) {
   const { category } = params
   const categoryTitle = safeDecodeCategory(category)
-  const titleAlignmentClass = isPersianText(categoryTitle) ? 'text-start' : 'text-end'
+  const titleAlignmentClass = isPersianText(categoryTitle)
+    ? 'text-start font-nian ios-persian-title'
+    : 'text-end font-poppins uppercase'
   const searchParams = useSearchParams()
   const type = searchParams.get('type') || ''
   const [products, setProducts] = useState([])
@@ -34,6 +36,21 @@ export default function CategoryPage({ params }) {
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const { data: session } = useSession()
+
+  const brandOptions = [
+    ...new Set(
+      products.flatMap((product) =>
+        Array.isArray(product.brand) ? product.brand : [product.brand],
+      ),
+    ),
+  ]
+    .map((item) => item?.trim())
+    .filter(Boolean)
+    .sort((firstItem, secondItem) => firstItem.localeCompare(secondItem, 'fa'))
+    .map((item) => ({
+      label: item,
+      value: item.toLowerCase(),
+    }))
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -105,9 +122,7 @@ export default function CategoryPage({ params }) {
   return (
     <div className="flex flex-col min-h-screen">
       <main className="flex-grow px-4 py-20 md:py-8">
-        <h1
-          className={`text-5xl ${titleAlignmentClass} font-black text-slate-700 mb-4 mx-4 uppercase font-nian`}
-        >
+        <h1 className={`text-5xl ${titleAlignmentClass} font-black text-slate-700 mb-4 mx-4`}>
           {categoryTitle}
         </h1>
         <ProductGrid
@@ -117,6 +132,9 @@ export default function CategoryPage({ params }) {
           serverPage={currentPage}
           serverTotalPages={totalPages}
           onPageChange={setCurrentPage}
+          mobileCollectionOptions={brandOptions}
+          mobileCollectionField="brand"
+          mobileCollectionAllLabel="همه برندها"
         />
       </main>
     </div>

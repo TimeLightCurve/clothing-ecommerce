@@ -169,18 +169,18 @@ export default function Sellers() {
           className="h-fit w-full rounded-none text-right"
           dir="rtl"
         >
-          <Table.Header className="bg-black text-lg">
+          <Table.Header className="bg-black text-base md:text-lg">
             <Table.Row>
-              <Table.ColumnHeaderCell className="text-right text-white">
+              <Table.ColumnHeaderCell className="text-right text-white w-8 md:w-auto md:min-w-16">
                 عملیات
               </Table.ColumnHeaderCell>
-              <Table.ColumnHeaderCell className="text-right text-white">
+              <Table.ColumnHeaderCell className="text-right text-white w-8 md:w-auto text-wrap text-sm md:text-lg md:min-w-16">
                 تعداد محصولات
               </Table.ColumnHeaderCell>
-              <Table.ColumnHeaderCell className="text-right text-white">
+              <Table.ColumnHeaderCell className="text-right text-white min-w-16 md:min-w-16">
                 ایمیل
               </Table.ColumnHeaderCell>
-              <Table.ColumnHeaderCell className="text-right text-white">نام</Table.ColumnHeaderCell>
+              <Table.ColumnHeaderCell className="text-right text-white min-w-16 md:min-w-16">نام</Table.ColumnHeaderCell>
             </Table.Row>
           </Table.Header>
           <Table.Body className="rounded-none bg-white">
@@ -188,25 +188,25 @@ export default function Sellers() {
               sellerList.map((seller) => (
                 <Table.Row
                   key={seller._id}
-                  className="border-b border-black/10 transition-colors text-lg odd:bg-white even:bg-gray-50 hover:bg-black/5"
+                  className="border-b border-black/10 transition-colors text-lg odd:bg-white even:bg-gray-50 hover:bg-black/5 min-w-10 md:min-w-16"
                 >
-                  <Table.Cell className="text-right text-black/80">
+                  <Table.Cell className="text-right text-black/80 w-8  md:min-w-16">
                     <Button
                       type="button"
                       onClick={() => handleRemoveSeller(seller)}
-                      className="inline-flex items-center gap-2 rounded-none bg-black px-4 py-2 text-white hover:bg-black/80"
+                      className="inline-flex items-center gap-2 rounded-none bg-black px-2 md:px-4 py-2 text-white hover:bg-black/80"
                     >
-                      <UserRoundX className="h-4 w-4" />
+                      <UserRoundX className="hidden md:flex h-4 w-4" />
                       حذف فروشنده
                     </Button>
                   </Table.Cell>
-                  <Table.Cell className="text-right text-black/80 text-xl font-bold">
+                  <Table.Cell className="text-right text-black/80 text-lg md:text-xl font-bold w-8 md:w-auto md:min-w-16">
                     {seller.products?.length || 0}
                   </Table.Cell>
-                  <Table.Cell className="text-right text-black/80">
+                  <Table.Cell className="text-right text-black/80 min-w-16 md:min-w-16">
                     {seller.email || seller.user?.email || '-'}
                   </Table.Cell>
-                  <Table.RowHeaderCell className="text-right text-black">
+                  <Table.RowHeaderCell className="text-right text-black min-w-10 md:min-w-16">
                     {seller.name}
                   </Table.RowHeaderCell>
                 </Table.Row>

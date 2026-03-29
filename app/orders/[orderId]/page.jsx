@@ -110,7 +110,7 @@ export default function OrderDetails({ params }) {
                       width={500}
                       src={item?.product?.displayImage || item?.product?.images?.[0]}
                       alt={item?.product?.name}
-                      className="w-16 h-16 object-cover rounded"
+                      className="w-20  md:w-16  object-cover rounded"
                     />
                     <div className="text-right">
                       <h3 className="text-lg font-medium text-gray-900">{item.product.name}</h3>
@@ -136,7 +136,7 @@ export default function OrderDetails({ params }) {
           </div>
 
           <div className="mt-8 border-t border-gray-200 pt-6">
-            <div className="flex justify-between items-center flex-row-reverse">
+            <div className="flex justify-between items-center ">
               <span className="text-2xl font-bold text-gray-900">جمع کل</span>
               <span className="text-2xl font-bold text-black">{formatToFa(order.total)} تومان</span>
             </div>

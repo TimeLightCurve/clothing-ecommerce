@@ -24,7 +24,7 @@ const Cart = ({ ids }) => {
   const [city, setCity] = useState('')
   const [postalCode, setPostalCode] = useState('')
   const [streetAddress, setStreetAddress] = useState('')
-  const [country, setCountry] = useState('')
+  // const [country, setCountry] = useState('')
   const [isSuccess, setIsSuccess] = useState(false)
 
   const userId = session?.user?._id
@@ -54,7 +54,7 @@ const Cart = ({ ids }) => {
       { label: 'شهر', value: city },
       { label: 'کد پستی', value: postalCode },
       { label: 'آدرس', value: streetAddress },
-      { label: 'کشور', value: country },
+      // { label: 'کشور', value: country },
     ]
 
     const missingField = requiredFields.find((field) => !field.value?.trim())
@@ -78,7 +78,7 @@ const Cart = ({ ids }) => {
         city,
         postalCode,
         streetAddress,
-        country,
+        // country,
         cartItems: items.map((item) => ({
           id: item._id,
           quantity: item.quantity,
@@ -95,7 +95,6 @@ const Cart = ({ ids }) => {
         city,
         postalCode,
         streetAddress,
-        country,
         cartItems: items.map((item) => ({
           id: item._id,
           quantity: item.quantity,
@@ -305,13 +304,13 @@ const Cart = ({ ids }) => {
                       onChange={(e) => setStreetAddress(e.target.value)}
                       className="w-full p-2 border border-gray-300 rounded focus:ring focus:ring-blue-200 text-right"
                     />
-                    <input
+                    {/* <input
                       type="text"
                       placeholder="کشور"
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
                       className="w-full p-2 border border-gray-300 rounded focus:ring focus:ring-blue-200 text-right"
-                    />
+                    /> */}
                   </div>
                   <div className="flex justify-center mt-6">
                     <button
@@ -331,8 +330,8 @@ const Cart = ({ ids }) => {
       </div>
 
       {/* Mobile view */}
-      <div className="min-h-screen mb-20 sm:mb-0 flex flex-col sm:hidden">
-        <div className="max-w-4xl sm:mt-20 mt-4 sm:pt-16 sm:pb-20 mx-auto p-6 bg-slate-50 shadow-xl rounded-lg flex-grow">
+      <div className="mb-20 flex min-h-screen flex-col bg-slate-50 px-4 font-nian sm:mb-0 sm:hidden">
+        <div className="mx-auto mt-4 w-full p-6 sm:mt-20 sm:pb-20 sm:pt-16">
           <h2 className="text-3xl font-bold text-center py-6 text-gray-800">سبد خرید شما</h2>
           {items.length === 0 ? (
             <div className="text-center py-10">
@@ -341,22 +340,22 @@ const Cart = ({ ids }) => {
             </div>
           ) : (
             <>
-              <div className="max-h-[calc(100vh-200px)] overflow-y-auto">
+              <div>
                 {items.map((item) => (
                   <div
-                    className="flex flex-col md:flex-row-reverse items-center justify-between p-4 border-b border-gray-200 hover:bg-gray-100 rounded-lg transition-colors duration-150 ease-in-out"
+                    className="flex flex-col items-center justify-between rounded-lg border-b border-gray-200 p-4 transition-colors duration-150 ease-in-out hover:bg-gray-100"
                     key={item._id}
                   >
-                    <div className="flex items-center space-x-4 space-x-reverse w-full md:w-auto">
+                    <div className="flex w-full items-center space-x-4 space-x-reverse">
                       <Image
                         src={item?.displayImage || item?.images?.[0]}
-                        width={280}
-                        height={380}
+                        width={200}
+                        height={250}
                         className="object-cover"
                         alt={item.name}
                         unoptimized
                       />
-                      <div className="flex flex-col w-full md:w-auto text-right">
+                      <div className="flex w-full flex-col text-right">
                         <h3 className="font-semibold text-lg text-gray-800">{item.name}</h3>
                         <p className="text-sm font-bold text-gray-500">
                           <span className="font-normal">برند: </span>
@@ -378,22 +377,22 @@ const Cart = ({ ids }) => {
                         <div className="flex items-center mt-2 space-x-2 space-x-reverse">
                           <button
                             onClick={() => handleQuantityChange(item._id, (item.quantity || 1) - 1)}
-                            className="p-1 bg-gray-200 rounded-full hover:bg-gray-300 transition-colors duration-150 ease-in-out"
+                            className="p-1 rounded-full hover:bg-gray-300 transition-colors duration-150 ease-in-out"
                           >
-                            <Minus className="h-4 w-4 text-gray-700" />
+                            <Minus className="h-5 w-5 text-gray-700" />
                           </button>
-                          <span className="mx-2 text-sm">{item.quantity || 1}</span>
+                          <span className="mx-2 text-xl">{item.quantity || 1}</span>
                           <button
                             onClick={() => handleQuantityChange(item._id, (item.quantity || 1) + 1)}
-                            className="p-1 bg-gray-200 rounded-full hover:bg-gray-300 transition-colors duration-150 ease-in-out"
+                            className="p-1 rounded-full hover:bg-gray-300 transition-colors duration-150 ease-in-out"
                           >
-                            <Plus className="h-4 w-4 text-gray-700" />
+                            <Plus className="h-5 w-5 text-gray-700" />
                           </button>
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center space-x-4 space-x-reverse mt-4 md:mt-0">
-                      <span className="font-bold text-lg text-gray-800">
+                    <div className="mt-4 flex items-center space-x-4 space-x-reverse">
+                      <span className="font-bold text-2xl text-gray-800">
                         {formatToFa(item.price * (item.quantity || 1))}
                         <span className="text-sm">تومان</span>
                       </span>
@@ -407,19 +406,20 @@ const Cart = ({ ids }) => {
                   </div>
                 ))}
               </div>
-              <div className="mt-6 space-y-2 bg-slate-50/20 p-4 rounded-lg shadow-lg">
-                <div className="flex justify-between text-lg flex-row-reverse">
+              <div className="mt-6 space-y-2 bg-slate-50/20 p-4">
+                <div className="flex justify-between text-2xl flex-row">
                   <span>تعداد کالا:</span>
                   <span className="font-semibold">{formatToFa(getTotalItems())}</span>
                 </div>
-                <div className="flex justify-between text-xl flex-row-reverse">
+                <div className="flex justify-between text-2xl flex-row">
                   <span>مبلغ کل:</span>
                   <span className="font-bold">
-                    {formatToFa(getTotalPrice())} <span className="text-sm">تومان</span>
+                    {formatToFa(getTotalPrice())}
+                    <span className="text-sm">تومان</span>
                   </span>
                 </div>
               </div>
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
                 <input
                   type="text"
                   placeholder="نام"
@@ -449,25 +449,25 @@ const Cart = ({ ids }) => {
                   onChange={(e) => setStreetAddress(e.target.value)}
                   className="w-full p-2 border border-gray-300 rounded focus:ring focus:ring-blue-200 text-right"
                 />
-                <input
+                {/* <input
                   type="text"
                   placeholder="کشور"
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
                   className="w-full p-2 border border-gray-300 rounded focus:ring focus:ring-blue-200 text-right"
-                />
+                /> */}
               </div>
               <div className="flex justify-center mt-6">
                 <button
                   onClick={handleCheckout}
                   disabled={isSubmitting}
-                  className="bg-gradient-to-b sm:w-[50%] w-full from-blue-400 to-blue-500 text-white py-2 px-4 rounded-md hover:from-blue-500 hover:to-blue-600 transition-colors duration-150 ease-in-out shadow-lg flex items-center justify-center space-x-2 space-x-reverse"
+                  className="flex w-full items-center justify-center space-x-2 space-x-reverse bg-black px-4 py-4 text-white transition-colors duration-150 ease-in-out hover:bg-gray-900 disabled:cursor-not-allowed disabled:opacity-60 sm:w-[50%]"
                 >
                   <Lock className="h-5 w-5 text-white" />
                   <span>{isSubmitting ? 'در حال ثبت سفارش...' : 'ادامه فرایند پرداخت'}</span>
                 </button>
               </div>
-              <div className="mt-8 flex justify-center items-center space-x-4 space-x-reverse">
+              {/* <div className="mt-8 flex justify-center items-center space-x-4 space-x-reverse">
                 <Image
                   src={secureCheckout}
                   alt="پرداخت امن"
@@ -480,7 +480,7 @@ const Cart = ({ ids }) => {
                   width={105}
                   height={105}
                 />
-              </div>
+              </div> */}
             </>
           )}
         </div>

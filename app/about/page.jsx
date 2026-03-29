@@ -63,7 +63,7 @@ const AboutPage = () => {
         <div className="flex flex-col items-end py-16">
           <div className=" gap-10 items-end ">
             <div className="flex flex-col items-end">
-              <p className="uppercase tracking-[0.3em] font-black text-black text-7xl mb-4 pr-8 text-right w-full ">
+              <p className="ios-persian-title font-black text-black text-7xl mb-4 pr-8 text-right w-full ">
                 درباره ما
               </p>
               <div className="">
@@ -75,7 +75,7 @@ const AboutPage = () => {
                   className="w-full max-w-full h-[90vh] object-cover border border-black"
                 />
               </div>
-              <div className=" flex flex-col w-1/2 pt-20">
+              <div className=" flex flex-col w-full md:w-1/2 px-4 md:px-0 pt-20">
                 <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight text-black ">
                   درباره Otis
                 </h1>
@@ -101,13 +101,13 @@ const AboutPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-2  mt-12 w-1/2">
+          <div className="grid grid-cols-3 lg:grid-cols-2  mt-12 w-full md:w-1/2 px-4 md:px-0">
             {metrics.map((metric) => (
               <div
                 key={metric.label}
                 className="bg-white text-black p-5 flex w-96 flex-col "
               >
-                <p className="text-9xl font-black mb-2">{metric.value}</p>
+                <p className="text-4xl md:text-9xl font-black mb-2">{metric.value}</p>
                 <p className="text-lg text-black/70">{metric.label}</p>
               </div>
             ))}
@@ -115,10 +115,10 @@ const AboutPage = () => {
         </div>
       </header>
 
-      <section className="bg-white py-16 ">
+      <section className="bg-white pt-16 pb-0 md:py-16 ">
         <div className="flex flex-col ">
           <div className="flex flex-col gap-10 items-end">
-            <p className="uppercase tracking-[0.3em] font-black text-black text-7xl mb-4 pr-8 text-right w-full ">
+            <p className="ios-persian-title font-black text-black text-7xl mb-4 pr-8 text-right w-full ">
               رویکرد ما
             </p>
             <div className="flex w-full ">
@@ -130,7 +130,7 @@ const AboutPage = () => {
                 className="w-full h-[100vh] object-cover border border-black"
               />
             </div>
-            <div className="space-y-6 flex flex-col h-full w-1/2 pt-8">
+            <div className="space-y-6 flex flex-col h-full w-full md:w-1/2 pt-8 px-4 md:px-0 justify-end">
               {/* <h2 className="text-3xl md:text-6xl font-black">رویکرد ما</h2> */}
               <p className="text-xl leading-8 text-gray-800">
                 ما در تمام بازارهایی که در آن فعالیت می‌کنیم، به اصول، مسئولیت‌پذیری و انتخاب‌های
@@ -166,7 +166,7 @@ const AboutPage = () => {
                 className="w-full object-cover border border-black "
               />
             </div>
-            <div className="space-y-5 px-8 flex w-3/4 h-full flex-col py-4 justify-end ">
+            <div className="space-y-5 px-8 flex w-full md:w-3/4 h-full flex-col py-4 justify-end ">
               <p className="text-2xl leading-8 text-gray-800">
                 Otisدر سال ۲۰۱۰ با یک هدف روشن شروع شد: دسترسی آسان‌تر به محصولاتی با کیفیت، طراحی
                 دقیق و تجربه خرید قابل اعتماد برای علاقه‌مندان در سراسر جهان.

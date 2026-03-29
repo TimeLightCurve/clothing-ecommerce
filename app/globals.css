@@ -4,7 +4,16 @@
 @tailwind utilities;
 
 @layer utilities {
-  
+  .ios-persian-title {
+    letter-spacing: 0 !important;
+    word-spacing: 0 !important;
+    text-transform: none !important;
+    font-kerning: normal;
+    font-feature-settings:
+      'kern' 1,
+      'liga' 1,
+      'calt' 1;
+  }
 }
 
 @layer base {

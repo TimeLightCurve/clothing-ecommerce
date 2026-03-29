@@ -1,6 +1,14 @@
+import { ChevronDown, SlidersHorizontal } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import FilterDrawer from './FilterDrawer'
 import ProductCard from './ProductCard'
+
+const SORT_OPTIONS = [
+  { label: 'پیشنهادی', value: '' },
+  { label: 'ارزان ترین', value: 'lowToHigh' },
+  { label: 'گران ترین', value: 'highToLow' },
+  { label: 'جدیدترین', value: 'newest' },
+]
 
 export default function ProductGrid({
   products: initialProducts,
@@ -8,11 +16,16 @@ export default function ProductGrid({
   serverPage,
   serverTotalPages,
   onPageChange,
+  mobileCollectionOptions = [],
+  mobileCollectionField,
+  mobileCollectionAllLabel = 'همه',
 }) {
   const isServerPaginated = typeof onPageChange === 'function' && serverTotalPages > 0
   const [currentPage, setCurrentPage] = useState(1)
   const [isFilterOpen, setIsFilterOpen] = useState(false)
+  const [isSortOpen, setIsSortOpen] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState('all')
+  const [selectedMobileCollection, setSelectedMobileCollection] = useState('all')
   const [filters, setFilters] = useState({
     sortOrder: '',
     selectedSizes: [],
@@ -27,6 +40,14 @@ export default function ProductGrid({
 
   useEffect(() => {
     setSelectedCategory('all')
+  }, [initialProducts])
+
+  useEffect(() => {
+    setSelectedMobileCollection('all')
+  }, [initialProducts, mobileCollectionField])
+
+  useEffect(() => {
+    setIsSortOpen(false)
   }, [initialProducts])
 
   const categoryOptions = useMemo(() => {
@@ -68,6 +89,15 @@ export default function ProductGrid({
       })
     }
 
+    if (mobileCollectionField && selectedMobileCollection !== 'all') {
+      result = result.filter((product) => {
+        const fieldValue = product[mobileCollectionField]
+        const values = Array.isArray(fieldValue) ? fieldValue : [fieldValue]
+
+        return values.some((value) => value?.trim().toLowerCase() === selectedMobileCollection)
+      })
+    }
+
     // Filter by size
     if (filters.selectedSizes.length > 0) {
       result = result.filter((product) =>
@@ -98,7 +128,7 @@ export default function ProductGrid({
     }
 
     return result
-  }, [initialProducts, filters, selectedCategory])
+  }, [initialProducts, filters, mobileCollectionField, selectedCategory, selectedMobileCollection])
 
   const totalPages = isServerPaginated
     ? serverTotalPages
@@ -115,13 +145,118 @@ export default function ProductGrid({
     filters.selectedColors.length +
     (filters.minPrice > 0 || filters.maxPrice < Infinity ? 1 : 0)
 
+  const activeSortLabel =
+    SORT_OPTIONS.find((option) => option.value === filters.sortOrder)?.label ||
+    SORT_OPTIONS[0].label
+
   const handleApplyFilters = (newFilters) => {
     setFilters(newFilters)
     setCurrentPage(1)
   }
 
+  const handleSortChange = (sortOrder) => {
+    setFilters((currentFilters) => ({
+      ...currentFilters,
+      sortOrder,
+    }))
+    setCurrentPage(1)
+    setIsSortOpen(false)
+  }
+
   return (
     <div className=" mx-auto px-[1px] py-2 font-nian ">
+      <div className="lg:hidden">
+        {mobileCollectionOptions.length > 0 ? (
+          <div className="hide-scrollbar -mx-4 overflow-x-auto px-4 mb-4">
+            <div className="flex w-max min-w-full gap-2">
+              <button
+                type="button"
+                onClick={() => setSelectedMobileCollection('all')}
+                className={`whitespace-nowrap border px-3 py-2 text-sm uppercase tracking-wide transition ${
+                  selectedMobileCollection === 'all'
+                    ? 'border-black bg-black text-white'
+                    : 'border-stone-400 bg-white text-stone-700'
+                }`}
+              >
+                {mobileCollectionAllLabel}
+              </button>
+
+              {mobileCollectionOptions.map((option, index) => (
+                <button
+                  key={option.value || `${option.label}-${index}`}
+                  type="button"
+                  onClick={() => {
+                    setSelectedMobileCollection(option.value)
+                    setCurrentPage(1)
+                  }}
+                  className={`whitespace-nowrap border px-3 py-2 text-sm uppercase tracking-wide transition ${
+                    selectedMobileCollection === option.value
+                      ? 'border-black bg-black text-white'
+                      : 'border-stone-400 bg-white text-stone-700'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </div>
+
+      <div className="sticky top-12 z-30 -mx-[1px] mb-5 border-b border-stone-200 bg-white px-[1px] pb-4 pt-3 shadow-sm lg:hidden">
+        <div className="relative flex items-center justify-between text-sm uppercase tracking-wide text-stone-800">
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setIsSortOpen((current) => !current)}
+              className="flex items-center gap-2"
+            >
+              <span className=" font-black">مرتب سازی</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform ${isSortOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {isSortOpen ? (
+              <div className="absolute right-0 top-full z-20 mt-3 min-w-[11rem] border border-stone-200 bg-white shadow-lg">
+                {SORT_OPTIONS.map((option) => (
+                  <button
+                    key={option.label}
+                    type="button"
+                    onClick={() => handleSortChange(option.value)}
+                    className={`block w-full px-4 py-2 text-right font-bold text-lg transition ${
+                      filters.sortOrder === option.value
+                        ? 'bg-black text-white'
+                        : 'text-stone-900 hover:bg-stone-100'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+
+            <p className="mt-2 text-[14px] uppercase tracking-[0.11em] text-stone-700 font-bold">
+              {activeSortLabel}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsFilterOpen(true)}
+            className="flex flex-row-reverse items-center gap-2"
+          >
+            <span className=" text-xl font-black">فیلتر</span>
+            <SlidersHorizontal className="h-4 w-4" />
+            {activeFilterCount > 0 ? (
+              <span className="flex h-5 min-w-[1.25rem] items-center justify-center bg-black px-1 text-[10px] text-white">
+                {activeFilterCount}
+              </span>
+            ) : null}
+          </button>
+        </div>
+      </div>
+
       <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-12">
         <aside className="hidden lg:block">
           <div className="sticky top-24 space-y-6 pr-6">
@@ -207,7 +342,7 @@ export default function ProductGrid({
             </button>
           </div> */}
 
-          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-1 md:gap-6 grid-cols-2 md:grid-cols-2 lg:grid-cols-4">
             {currentProducts.map((product) => (
               <ProductCard
                 key={product._id}

@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 
+
 const NavbarLinks = ({
   session,
   openProductDrawer,
@@ -9,6 +10,7 @@ const NavbarLinks = ({
   setAdmin,
   setSeller,
 }) => {
+  
   return (
     <ul className="flex h-full items-center">
       <li className="">

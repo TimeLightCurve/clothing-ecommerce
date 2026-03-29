@@ -1,33 +1,27 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import Link from 'next/link'
-
-const adminLinks = [
-  { key: 'create', label: 'ایجاد محصول', href: '/create' },
-  { key: 'orders', label: 'سفارش ها', href: '/orders' },
-  { key: 'products', label: 'محصولات', href: '/products' },
-  { key: 'sellers', label: 'فروشندگان', href: '/sellers' },
-]
+import { adminLinks } from './adminLinks'
 
 const AdminDrawer = ({ admin, category, setCategory }) => {
   return (
     <AnimatePresence>
       {admin && (
         <motion.div
-          className="h-[50vh] w-full bg-white absolute font-nian z-10"
+          className="fixed inset-x-0 top-14 z-40 max-h-[calc(100vh-3.5rem)] overflow-y-auto border-b border-black/10 bg-white font-nian"
           dir="rtl"
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: '50vh' }}
-          exit={{ opacity: 0, height: 0 }}
+          initial={{ opacity: 0, y: -16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -16 }}
           transition={{ duration: 0.3, ease: 'easeInOut' }}
         >
           <motion.div
-            className="flex justify-start w-full h-full"
+            className="flex min-h-[50vh] justify-start px-4 py-16"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, delay: 0.2, ease: 'easeInOut' }}
           >
-            <div className="w-fit h-full flex p-4 px-24 gap-12">
+            <div className="flex h-full w-fit gap-12 px-24 py-4">
               <div className="flex h-fit">
                 <div className="h-fit w-full flex justify-start">
                   <p className="text-lg pt-10 text-black/50 font-bold text-nowrap">مدیریت</p>

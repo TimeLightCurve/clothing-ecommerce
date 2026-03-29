@@ -16,7 +16,7 @@ const OrderItem = ({ order }) => {
   return (
     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 p-4 bg-gray-50 transition-all duration-300 hover:bg-gray-100 animate-fadeIn text-right">
       <div className="flex items-center gap-4 flex-row">
-        <div className="shrink-0 w-48">
+        <div className="shrink-0  md:w-48">
           <div className="grid grid-cols-2 gap-2">
             {(order?.cartProducts?.length ? order.cartProducts : [order?.product])
               .filter(Boolean)
@@ -46,7 +46,7 @@ const OrderItem = ({ order }) => {
           </div>
         </div>
 
-                <div className="mt-2 space-y-1 text-sm text-gray-600">
+                {/* <div className="mt-2 space-y-1 text-sm text-gray-600">
                   {(order?.cartProducts || []).map((item, index) => (
                     <p key={`${order._id}-selection-${index}`}>
                       {item.selectedColor ? `رنگ: ${item.selectedColor}` : 'رنگ: نامشخص'}
@@ -54,7 +54,7 @@ const OrderItem = ({ order }) => {
                       {item.selectedSize ? `سایز: ${item.selectedSize}` : 'سایز: نامشخص'}
                     </p>
                   ))}
-                </div>
+                </div> */}
         <div>
           <p className="font-semibold text-lg text-gray-800">
             سفارش #{order._id ? order._id.slice(-6) : 'نامشخص'}

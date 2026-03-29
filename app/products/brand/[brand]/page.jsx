@@ -34,7 +34,24 @@ export default function BrandPage({ params }) {
   const { data: session } = useSession()
 
   const brandTitle = safeDecodeBrand(brand)
-  const titleAlignmentClass = isPersianText(brandTitle) ? 'text-start font-nian' : 'text-end'
+  const titleAlignmentClass = isPersianText(brandTitle)
+    ? 'text-start font-nian ios-persian-title'
+    : 'text-end font-poppins uppercase'
+
+  const categoryOptions = [
+    ...new Set(
+      products.flatMap((product) =>
+        Array.isArray(product.category) ? product.category : [product.category],
+      ),
+    ),
+  ]
+    .map((item) => item?.trim())
+    .filter(Boolean)
+    .sort((firstItem, secondItem) => firstItem.localeCompare(secondItem, 'fa'))
+    .map((item) => ({
+      label: item,
+      value: item.toLowerCase(),
+    }))
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -104,9 +121,7 @@ export default function BrandPage({ params }) {
   return (
     <div className="flex flex-col min-h-screen">
       <main className="flex-grow  px-4 py-20 md:py-8">
-        <h1
-          className={` text-5xl ${titleAlignmentClass} font-black text-slate-700 mb-4 ml-3 uppercase`}
-        >
+        <h1 className={`text-2xl md:text-5xl ${titleAlignmentClass} font-black text-slate-700 mb-4 ml-3`}>
           {brandTitle}
         </h1>
         <ProductGrid
@@ -116,6 +131,9 @@ export default function BrandPage({ params }) {
           serverPage={currentPage}
           serverTotalPages={totalPages}
           onPageChange={setCurrentPage}
+          mobileCollectionOptions={categoryOptions}
+          mobileCollectionField="category"
+          mobileCollectionAllLabel="همه دسته‌ها"
         />
       </main>
     </div>

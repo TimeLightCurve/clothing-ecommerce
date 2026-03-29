@@ -123,6 +123,7 @@ const ProfilePage = () => {
                 {profile.admin && 'ادمین'}
                 <br />
                 {profile.seller && !profile.admin && 'فروشنده'}
+
                 {/* {!profile.admin && !profile.seller && 'کاربر'} */}
               </span>
             </div>
@@ -174,7 +175,7 @@ const ProfilePage = () => {
     >
       <Toaster position="top-right" />
       <div className="flex flex-col lg:flex-row h-full gap-4 sm:gap-8">
-        <div className="w-full sm:h-[50rem] lg:w-[25%] bg-white p-4 sm:p-6 mb-4 lg:mb-0">
+        <div className="w-full sm:h-[52rem] lg:w-[25%] bg-white  py-4 sm:p-6 mb-4 lg:mb-0">
           <div className="mb-6 sm:mb-8 text-right">
             {/* <Avatar className="w-24 h-24 sm:w-24 sm:h-24 mx-auto mt-2 mb-4 rounded-full border-4 shadow-lg">
               <AvatarImage
@@ -191,13 +192,23 @@ const ProfilePage = () => {
             </Avatar> */}
             <h1 className="text-2xl sm:text-3xl font-black text-gray-800 mb-2">{profile.name}</h1>
             <p className="text-gray-500 mb-2">{profile.email}</p>
+
             {profile.admin && (
               <span className="inline-block bg-black text-white text-sm font-semibold px-3 py-1 ">
                 ادمین
               </span>
             )}
+            <button
+              className=" flex md:hidden w-fit h-fit px-4 py-2 bg-black text-white mt-2"
+              onClick={() => {
+                router.push('/')
+                signOut()
+              }}
+            >
+              خروج از حساب
+            </button>
           </div>
-          <nav className="space-y-2">
+          <nav className="md:space-y-2 flex flex-row md:flex-col">
             {[
               { id: 'profile', label: 'پروفایل', icon: UserIcon },
               { id: 'orders', label: 'سفارش‌ها', icon: ShoppingBag },
@@ -216,11 +227,12 @@ const ProfilePage = () => {
               <Button
                 key={item.id}
                 variant={activeTab === item.id ? 'secondary' : 'ghost'}
-                className={`w-full justify-start py-2 sm:py-8 px-3 sm:px-4 bg-white hover:bg-white text-black transition-all duration-300 ${
+                className={`w-full justify-start py-2 sm:py-8 px-2 bg-white hover:bg-white text-black transition-all duration-300 ${
                   activeTab === item.id
-                    ? 'text-5xl font-black'
-                    : 'text-2xl hover:text-gray-700 font-bold '
-                }`}
+                    ? 'text-xl md:text-5xl font-black'
+                    : ' text-lg md:text-2xl hover:text-gray-700 font-bold '
+                }
+                ${item.id === 'logout' ? 'hidden md:flex' : ''}`}
                 onClick={() => {
                   if (item.onClick) {
                     item.onClick()

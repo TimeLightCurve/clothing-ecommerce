@@ -130,7 +130,7 @@ const HeroImages = () => {
           captionClassName="px-2 md:px-8"
           buttonText="فستویال زمستانه"
         >
-          <div className="flex flex-col text-8xl font-nian font-black text-left p-12 text-[#ffffff]">
+          <div className="hidden md:flex flex-col text-8xl font-nian font-black text-left p-12 text-[#ffffff]">
             <span className=' flex bg-black w-fit p-6 '>کالکشن 2026</span>
             <span className=' flex bg-black w-fit p-6 -mr-24'>اوتیس</span>
             <span className=' flex bg-black w-fit p-6 mr-16'>در انتظار شماست</span>

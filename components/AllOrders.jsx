@@ -305,7 +305,7 @@ const Orders = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-12  text-gray-700 sm:grid-cols-2 border border-black w-fit p-3">
+                  <div className="grid md:gap-12 text-gray-700 grid-cols-1 md:grid-cols-2 border border-black w-full md:w-fit p-3">
                     <div className="space-y-1 text-base ">
                       <p>
                         <strong>ایمیل:</strong> {order.email}
@@ -353,17 +353,17 @@ const Orders = () => {
 
                   <div className="mt-2">
                     <h3 className="mb-1 text-lg font-medium">محصولات:</h3>
-                    <div className=" grid grid-cols-5 gap-2">
+                    <div className=" grid grid-cols-3 md:grid-cols-5 gap-2">
                       {(order.cartProducts || []).map((productItem, index) => {
                         const product = productItem?.product
 
                         return (
                           <div
                             key={`${order._id}-${index}`}
-                            className="flex flex-col w-full h-64 gap-3 justify-between bg-gray-50 p-3  "
+                            className="flex flex-col w-full h-52 md:h-64  md:gap-3 justify-between bg-gray-50 p-3  "
                           >
                             {product ? (
-                              <div className=" flex w-full h-fit items-end gap-2">
+                              <div className=" flex flex-col md:flex-row w-full h-fit  md:items-end gap-2">
                                 <Link
                                   href={`/product/${product._id}`}
                                   passHref
@@ -380,15 +380,18 @@ const Orders = () => {
                                   />
                                 </Link>
                                 <div className=" flex flex-col w-fit ">
-                                  <p className="text-base text-gray-600 text-nowrap">
-                                    تعداد: {productItem.quantity}
+                                  <p className="text-xs md:text-base text-gray-600 text-nowrap">
+                                    تعداد: 
+                                    <span className='text-sm font-bold'>
+                                      {productItem.quantity}
+                                    </span>
                                     {/* | قیمت: {productItem.price}{' '}
                                       تومان */}
                                   </p>
-                                  <p className="text-sm text-gray-600 text-nowrap">
+                                  <p className="text-xs md:text-sm text-gray-600 text-nowrap">
                                     رنگ: {productItem.selectedColor || 'نامشخص'}
                                   </p>
-                                  <p className="text-sm text-gray-600 text-nowrap">
+                                  <p className="text-xs md:text-sm text-gray-600 text-nowrap">
                                     سایز: {productItem.selectedSize || 'نامشخص'}
                                   </p>
                                 </div>
@@ -403,8 +406,8 @@ const Orders = () => {
                                   href={`/product/${product._id}`}
                                   passHref
                                 >
-                                  <div className="cursor-pointer  p-2 transition-colors duration-200 hover:bg-gray-100">
-                                    <p className="font-medium text-base text-blue-600 hover:underline text-pretty">
+                                  <div className="cursor-pointer md:p-2 transition-colors duration-200 hover:bg-gray-100">
+                                    <p className="font-medium text-sm md:text-base text-blue-600 hover:underline text-pretty truncate">
                                       {product.name}
                                     </p>
                                   </div>

@@ -66,14 +66,12 @@ export default function RootLayout({ children }) {
       className="w-full "
     >
       <body
-        className={`${poppins.className} ${nian.variable} m-0 w-full min-h-screen  bg-white leading-relaxed [word-spacing:2px] antialiased`}
+        className={`${poppins.className} ${nian.variable} m-0 w-full min-h-screen bg-white leading-relaxed antialiased`}
       >
         <AuthProvider>
-            <Navbar />
-          <div className="flex min-h-screen w-full flex-col py-14">
-            {children}
-          </div>
-            <Footer />
+          <Navbar />
+          <div className="flex min-h-screen w-full flex-col py-14">{children}</div>
+          <Footer />
         </AuthProvider>
       </body>
     </html>

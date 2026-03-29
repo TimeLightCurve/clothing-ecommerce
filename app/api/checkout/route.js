@@ -23,7 +23,7 @@ export async function POST(req) {
       city,
       postalCode,
       streetAddress, // Ensure this matches the field name in the frontend
-      country,
+      // country,
       cartItems,
       user,
     } = body
@@ -34,7 +34,7 @@ export async function POST(req) {
       { key: 'city', value: city },
       { key: 'postalCode', value: postalCode },
       { key: 'streetAddress', value: streetAddress },
-      { key: 'country', value: country },
+      // { key: 'country', value: country },
     ]
 
     const missingField = requiredFields.find((field) => !field.value?.trim())
@@ -119,7 +119,7 @@ export async function POST(req) {
       city,
       postalCode,
       streetAddress,
-      country,
+      // country,
       user,
       cartProducts: orderCartProducts,
       total,
@@ -152,7 +152,7 @@ export async function POST(req) {
           city,
           postalCode,
           streetAddress,
-          country,
+          // country,
           paid: true,
           status: 'processing',
           cartProduct: {

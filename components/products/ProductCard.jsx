@@ -201,7 +201,7 @@ export default function ProductCard({ product, onWishlistUpdate }) {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        <div className="relative sm:h-[22rem] lg:h-[32rem] h-[26rem] w-full">
+        <div className="relative  lg:h-[32rem] h-[18rem] w-full">
           <Link
             href={`/product/${product._id}`}
             className="block h-full w-full"
@@ -251,10 +251,10 @@ export default function ProductCard({ product, onWishlistUpdate }) {
             href={`/product/${product._id}`}
             className="block"
           >
-            <h2 className="truncate text-lg md:text-base font-medium text-gray-800/80">{product.name}</h2>
+            <h2 className="truncate text-base font-medium text-gray-800/80">{product.name}</h2>
             <div className="mt-0 flex items-center justify-between font-nian">
               <p className="flex items-end gap-2 text-lg md:text-base font-semibold text-gray-900/70">
-                <span className="font-nian text-2xl md:text-xl">{formatToFa(product.price)}</span>
+                <span className="font-nian text-xl md:text-xl">{formatToFa(product.price)}</span>
                 تومان
               </p>
             </div>

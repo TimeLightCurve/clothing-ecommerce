@@ -83,7 +83,7 @@ const Wishlist = () => {
          لیست علاقه‌مندی‌ها 
         </h2>
       </CardHeader>
-      <div className="grid grid-cols-2 p-4 sm:p-6 space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 p-4 sm:p-6 space-y-4">
         {wishlistItems.length === 0 && !loading ? (
           <p className="text-center text-gray-500 py-8">هیچی اینجا نیست</p>
         ) : (

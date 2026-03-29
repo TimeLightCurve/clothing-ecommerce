@@ -1,7 +1,11 @@
 import useNavigationStore from '@/store/navigationStore'
-import { AnimatePresence, delay, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import Link from 'next/link'
 import { useEffect, useMemo } from 'react'
+
+function isPersianText(value) {
+  return /[\u0600-\u06FF\u0750-\u077F]/.test(value)
+}
 
 const ProductDrawer = ({
   productOpen,
@@ -58,39 +62,49 @@ const ProductDrawer = ({
           initial={{ height: 0 }}
           animate={{ height: '50vh' }}
           exit={{ height: 0 }}
-          transition={{ duration: 0.3, type: 'spring' , stiffness: 120, damping: 30, mass: 1 }}
+          transition={{ duration: 0.3, type: 'spring', stiffness: 120, damping: 30, mass: 1 }}
         >
           <motion.div
-            className="flex justify-start w-full h-full"
+            className="flex justify-start w-full h-full "
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, delay: 0.2, ease: 'easeInOut', exit: { duration: 0.1 , delay : 0}  }}
+            transition={{
+              duration: 0.5,
+              delay: 0.2,
+              ease: 'easeInOut',
+              exit: { duration: 0.1, delay: 0 },
+            }}
           >
-            <div className="w-fit h-full flex p-4 px-24 gap-12">
+            <div className="w-1/3 h-full flex p-4 pr-24 gap-12">
               <div className="flex h-fit">
                 <div className="h-fit w-full flex justify-start">
                   <p className="text-lg pt-10 text-black/50 font-bold text-nowrap">برند ها</p>
                 </div>
               </div>
-              <div className="flex justify-start items-start min-w-28 pt-10">
-                <ul className="flex flex-col w-full gap-3">
-                  {brandOptions.map((brandOption) => (
-                    <li
-                      key={brandOption.key}
-                      onMouseEnter={() => setCategory(brandOption.key)}
-                      className={`text-xl text-nowrap cursor-pointer ${
-                        category === brandOption.key ? ' text-black/70  ' : null
-                      }`}
-                    >
-                      <Link
-                        href={`/products/brand/${createItemSlug(brandOption.label)}?type=${section}`}
-                        className="pl-2 text-xl"
+              <div className="flex justify-end items-start min-w-64 pt-10 ">
+                <ul className="flex flex-col w-full gap-3  ">
+                  {brandOptions.map((brandOption) => {
+                    const titleAlignmentClass = isPersianText(brandOption.label)
+                      ? 'text-start font-nian text-xl'
+                      : 'text-end font-poppins font-light text-2xl'
+                    return (
+                      <li
+                        key={brandOption.key}
+                        onMouseEnter={() => setCategory(brandOption.key)}
+                        className={` text-nowrap cursor-pointer ${titleAlignmentClass} ${
+                          category === brandOption.key ? ' text-black/70  ' : null
+                        }`}
                       >
-                        {brandOption.label}
-                      </Link>
-                    </li>
-                  ))}
+                        <Link
+                          href={`/products/brand/${createItemSlug(brandOption.label)}?type=${section}`}
+                          className="pl-2 text-xl"
+                        >
+                          {brandOption.label}
+                        </Link>
+                      </li>
+                    )
+                  })}
                   {!loading && brandOptions.length === 0 && (
                     <li className="text-lg text-slate-500">موردی برای این بخش وجود ندارد.</li>
                   )}
@@ -99,30 +113,35 @@ const ProductDrawer = ({
               </div>
             </div>
 
-            <div className="w-fit h-full flex p-4 px-24 gap-12">
+            <div className="w-1/3 h-full flex p-4 pr-24 gap-12">
               <div className="flex h-fit">
                 <div className="h-fit w-full flex justify-start">
                   <p className="text-lg pt-10 text-black/50 font-bold text-nowrap">دسته بندی</p>
                 </div>
               </div>
-              <div className="flex justify-start items-start min-w-28 mr-6 pt-10">
+              <div className="flex justify-end items-start min-w-64 pt-10">
                 <ul className="flex flex-col w-full gap-3">
-                  {categoryOptions.map((categoryOption) => (
-                    <li
-                      key={categoryOption.key}
-                      onMouseEnter={() => setCategory(categoryOption.key)}
-                      className={`text-lg text-nowrap cursor-pointer ${
-                        category === categoryOption.key ? ' text-black/70  ' : null
-                      }`}
-                    >
-                      <Link
-                        href={`/products/category/${createItemSlug(categoryOption.label)}?type=${section}`}
-                        className="pl-2 text-xl"
+                  {categoryOptions.map((categoryOption) => {
+                    const titleAlignmentClass = isPersianText(categoryOption.label)
+                      ? 'text-start font-nian text-xl'
+                      : 'text-end font-semibold text-2xl'
+                    return (
+                      <li
+                        key={categoryOption.key}
+                        onMouseEnter={() => setCategory(categoryOption.key)}
+                        className={` text-nowrap cursor-pointer ${titleAlignmentClass} ${
+                          category === categoryOption.key ? ' text-black/70  ' : null
+                        }`}
                       >
-                        {categoryOption.label}
-                      </Link>
-                    </li>
-                  ))}
+                        <Link
+                          href={`/products/category/${createItemSlug(categoryOption.label)}?type=${section}`}
+                          className="pl-2 text-xl"
+                        >
+                          {categoryOption.label}
+                        </Link>
+                      </li>
+                    )
+                  })}
                   {!loading && categoryOptions.length === 0 && (
                     <li className="text-lg text-slate-500">موردی برای این بخش وجود ندارد.</li>
                   )}

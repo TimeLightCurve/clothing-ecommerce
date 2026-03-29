@@ -1,41 +1,59 @@
-import connect from "@/utils/config/dbConnection";
-import { Product } from "@/utils/models/Product";
-import { NextResponse } from "next/server";
+import connect from '@/utils/config/dbConnection'
+import { Product } from '@/utils/models/Product'
+import { NextResponse } from 'next/server'
+
+const SORT_MAP = {
+  newest: { createdAt: -1 },
+  oldest: { createdAt: 1 },
+  priceLowToHigh: { price: 1, createdAt: -1 },
+  priceHighToLow: { price: -1, createdAt: -1 },
+  nameAsc: { name: 1 },
+  nameDesc: { name: -1 },
+}
 
 export async function GET(req) {
-  await connect();
+  await connect()
 
-  const { searchParams } = new URL(req.url);
-  const page = parseInt(searchParams.get("page") || 1);
-  const limit = parseInt(searchParams.get("limit") || 12);
+  const { searchParams } = new URL(req.url)
+  const page = parseInt(searchParams.get('page') || '1', 10)
+  const limit = parseInt(searchParams.get('limit') || '12', 10)
+  const search = searchParams.get('q')?.trim()
+  const type = searchParams.get('type')?.trim()
+  const sort = searchParams.get('sort') || 'newest'
 
-  const skip = (page - 1) * limit;
+  const skip = (page - 1) * limit
+  const query = {}
+
+  if (type && ['men', 'women', 'kid'].includes(type)) {
+    query.type = type
+  }
+
+  if (search) {
+    const searchRegex = { $regex: search, $options: 'i' }
+    query.$or = [
+      { name: searchRegex },
+      { brand: searchRegex },
+      { category: { $elemMatch: searchRegex } },
+      { colorName: searchRegex },
+      { color: searchRegex },
+    ]
+  }
 
   try {
-    const totalProducts = await Product.countDocuments({});
-    const foundProducts = await Product.find({})
-      .populate("user")
-      .sort({ createdAt: -1 })
+    const totalProducts = await Product.countDocuments(query)
+    const foundProducts = await Product.find(query)
+      .populate('user')
+      .sort(SORT_MAP[sort] || SORT_MAP.newest)
       .skip(skip)
-      .limit(limit);
+      .limit(limit)
 
-    if (foundProducts) {
-      return NextResponse.json({
-        products: foundProducts,
-        total: totalProducts,
-        page: page,
-        totalPages: Math.ceil(totalProducts / limit),
-      });
-    } else {
-      return new NextResponse.json(
-        { error: "Products not found" },
-        { status: 404 }
-      );
-    }
+    return NextResponse.json({
+      products: foundProducts,
+      total: totalProducts,
+      page,
+      totalPages: Math.max(1, Math.ceil(totalProducts / limit)),
+    })
   } catch (error) {
-    return new NextResponse.json(
-      { error: "error fetching products" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'error fetching products' }, { status: 500 })
   }
 }
