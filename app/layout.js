@@ -1,5 +1,6 @@
 import '@/app/globals.css'
 import AuthProvider from '@/components/AuthProvider'
+import CustomerServiceChat from '@/components/CustomerServiceChat'
 import Footer from '@/components/Footer/Footer'
 import Navbar from '@/components/Navbar/Navbar'
 import { Inter, Mulish, Playfair_Display, Poppins, Roboto } from 'next/font/google'
@@ -72,6 +73,7 @@ export default function RootLayout({ children }) {
           <Navbar />
           <div className="flex min-h-screen w-full flex-col py-14">{children}</div>
           <Footer />
+          <CustomerServiceChat />
         </AuthProvider>
       </body>
     </html>

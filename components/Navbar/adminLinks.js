@@ -3,4 +3,5 @@ export const adminLinks = [
   { key: 'orders', label: 'سفارش ها', href: '/orders' },
   { key: 'products', label: 'محصولات', href: '/products' },
   { key: 'sellers', label: 'فروشندگان', href: '/sellers' },
+  { key: 'inbox', label: 'صندوق پیام', href: '/inbox' },
 ]
