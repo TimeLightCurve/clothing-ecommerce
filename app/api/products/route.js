@@ -50,6 +50,7 @@ export async function POST(req, res) {
     name,
     description,
     category,
+    events,
     originalPrice,
     price,
     user,
@@ -101,6 +102,10 @@ export async function POST(req, res) {
   const defaultSize =
     normalizedSizes.find((item) => item.inStock)?.label || normalizedSizes[0]?.label
 
+  const normalizedEvents = Array.isArray(events)
+    ? events.map((item) => item?.trim()).filter(Boolean)
+    : []
+
   const baseSlug = slugName
     ? slugName
         .trim()
@@ -129,6 +134,7 @@ export async function POST(req, res) {
       description,
       images: allImages,
       category,
+      events: normalizedEvents,
       originalPrice,
       price,
       user,

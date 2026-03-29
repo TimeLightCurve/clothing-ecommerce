@@ -53,6 +53,10 @@ const productSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    events: {
+      type: [String],
+      default: [],
+    },
     brand: {
       type: String,
     },

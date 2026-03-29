@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { useState } from 'react'
+import Link from 'next/link'
 
 const containerVariants = {
   rest: {},
@@ -30,6 +31,7 @@ const HeroFeature = ({
   captionClassName,
   children,
   buttonText,
+  href
 }) => {
 
   const [isHovered, setIsHovered] = useState(false)
@@ -43,37 +45,40 @@ const HeroFeature = ({
       whileHover="hover"
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
-    >
-      <div className="relative flex w-full h-[94%]">
-        <Image
-          src={src}
-          alt={alt}
-          // width={width}
-          // height={height}
-          fill
-          className={`flex w-full h-full ${imageClassName}  group-hover:saturate-[0%] group-hover:contrast-[70%] transition-all duration-1000 ease-in-out`}
-        />
-        {children && (
-          <motion.div
-            className="absolute left-0 top-0 flex w-full h-full items-start justify-end p-24"
-            variants={overlayVariants}
-            initial="rest"
-            animate={isHovered ? "hover" : "rest"}
 
-          >
-            {children}
-          </motion.div>
-        )}
-      </div>
-      <div
-        className={`relative  flex font-nian font-bold text-3xl w-full h-16 md:h-[6%] justify-between overflow-hidden transition-colors duration-700 group-hover:text-white ${captionClassName}  duration-500`}
-      >
-        <div className="absolute inset-0 bg-black origin-right scale-x-0 transition-transform duration-700 ease-in-out pointer-events-none group-hover:scale-x-100" />
-        <div className="relative z-10 flex w-full items-center justify-between">
-          <h3>{buttonText}</h3>
-          <ArrowLeft size={32} />
+    >
+      <Link href={href || '/products'} className='flex flex-col w-full h-full'>
+        <div className="relative flex w-full h-[94%]">
+          <Image
+            src={src}
+            alt={alt}
+            // width={width}
+            // height={height}
+            fill
+            className={`flex w-full h-full ${imageClassName}  group-hover:saturate-[0%] group-hover:contrast-[70%] transition-all duration-1000 ease-in-out`}
+          />
+          {children && (
+            <motion.div
+              className="absolute left-0 top-0 flex w-full h-full items-start justify-end p-24"
+              variants={overlayVariants}
+              initial="rest"
+              animate={isHovered ? "hover" : "rest"}
+
+            >
+              {children}
+            </motion.div>
+          )}
         </div>
-      </div>
+        <div
+          className={`relative  flex font-nian font-bold text-3xl w-full h-16 md:h-[6%] justify-between overflow-hidden transition-colors duration-700 group-hover:text-white ${captionClassName}  duration-500`}
+        >
+          <div className="absolute inset-0 bg-black origin-right scale-x-0 transition-transform duration-700 ease-in-out pointer-events-none group-hover:scale-x-100" />
+          <div className="relative z-10 flex w-full items-center justify-between">
+            <h3>{buttonText}</h3>
+            <ArrowLeft size={32} />
+          </div>
+        </div>
+      </Link>
     </motion.div>
   )
 }
@@ -129,6 +134,7 @@ const HeroImages = () => {
           imageClassName=" object-cover md:object-[20%_25%] object-[80%_50%]"
           captionClassName="px-2 md:px-8"
           buttonText="فستویال زمستانه"
+          href="/products/events/فستویالزمستانه"
         >
           <div className="hidden md:flex flex-col text-8xl font-nian font-black text-left p-12 text-[#ffffff]">
             <span className=' flex bg-black w-fit p-6 '>کالکشن 2026</span>
@@ -148,6 +154,7 @@ const HeroImages = () => {
             imageClassName="object-cover object-top"
             captionClassName="px-2 md:px-8"
             buttonText="فستویال زمستانه"
+            href="/products/events/فستویالزمستانه"
           />
         </div>
 
@@ -160,6 +167,7 @@ const HeroImages = () => {
             imageClassName="object-cover object-top "
             captionClassName="px-2 md:px-8"
             buttonText="فستویال زمستانه"
+            href="/products/events/فستویالزمستانه"
           />
         </div>
       </div>

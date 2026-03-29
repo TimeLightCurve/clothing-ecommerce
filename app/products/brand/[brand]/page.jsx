@@ -21,6 +21,12 @@ function safeDecodeBrand(value) {
   }
 }
 
+function normalizeTaxonomyValue(value) {
+  return String(value || '')
+    .replace(/\s+/g, '')
+    .toLowerCase()
+}
+
 export default function BrandPage({ params }) {
   const { brand } = params
   const searchParams = useSearchParams()
@@ -33,7 +39,11 @@ export default function BrandPage({ params }) {
   const [totalPages, setTotalPages] = useState(1)
   const { data: session } = useSession()
 
-  const brandTitle = safeDecodeBrand(brand)
+  const requestedBrand = safeDecodeBrand(brand)
+  const brandTitle =
+    products.find(
+      (product) => normalizeTaxonomyValue(product.brand) === normalizeTaxonomyValue(requestedBrand),
+    )?.brand || requestedBrand
   const titleAlignmentClass = isPersianText(brandTitle)
     ? 'text-start font-nian ios-persian-title'
     : 'text-end font-poppins uppercase'
@@ -121,7 +131,9 @@ export default function BrandPage({ params }) {
   return (
     <div className="flex flex-col min-h-screen">
       <main className="flex-grow  px-4 py-20 md:py-8">
-        <h1 className={`text-2xl md:text-5xl ${titleAlignmentClass} font-black text-slate-700 mb-4 ml-3`}>
+        <h1
+          className={`text-2xl md:text-5xl ${titleAlignmentClass} font-black text-slate-700 mb-4 ml-3`}
+        >
           {brandTitle}
         </h1>
         <ProductGrid

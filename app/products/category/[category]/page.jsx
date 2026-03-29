@@ -17,16 +17,18 @@ function safeDecodeCategory(value) {
   }
 }
 
+function normalizeTaxonomyValue(value) {
+  return String(value || '')
+    .replace(/\s+/g, '')
+    .toLowerCase()
+}
+
 function isPersianText(value) {
   return /[\u0600-\u06FF\u0750-\u077F]/.test(value)
 }
 
 export default function CategoryPage({ params }) {
   const { category } = params
-  const categoryTitle = safeDecodeCategory(category)
-  const titleAlignmentClass = isPersianText(categoryTitle)
-    ? 'text-start font-nian ios-persian-title'
-    : 'text-end font-poppins uppercase'
   const searchParams = useSearchParams()
   const type = searchParams.get('type') || ''
   const [products, setProducts] = useState([])
@@ -36,6 +38,17 @@ export default function CategoryPage({ params }) {
   const [currentPage, setCurrentPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const { data: session } = useSession()
+  const requestedCategory = safeDecodeCategory(category)
+  const categoryTitle =
+    products
+      .flatMap((product) =>
+        Array.isArray(product.category) ? product.category : [product.category],
+      )
+      .find((item) => normalizeTaxonomyValue(item) === normalizeTaxonomyValue(requestedCategory)) ||
+    requestedCategory
+  const titleAlignmentClass = isPersianText(categoryTitle)
+    ? 'text-start font-nian ios-persian-title'
+    : 'text-end font-poppins uppercase'
 
   const brandOptions = [
     ...new Set(

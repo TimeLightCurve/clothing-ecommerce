@@ -17,6 +17,10 @@ const productNavigationSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    events: {
+      type: [String],
+      default: [],
+    },
   },
   { timestamps: true },
 )

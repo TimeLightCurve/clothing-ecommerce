@@ -10,18 +10,6 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import toast, { Toaster } from 'react-hot-toast'
 
-const CATEGORIES = [
-  'Tops',
-  'Bottoms',
-  'Outerwear',
-  'Dresses',
-  'Activewear',
-  'Footwear',
-  'Accessories',
-  'Underwear',
-  'Swimwear',
-]
-
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
 const createSize = (label = '', inStock = true) => ({ id: uid(), label, inStock })
 const createProp = (key = '', value = '') => ({ id: uid(), key, value })
@@ -148,6 +136,7 @@ const EditProduct = ({ params }) => {
     images: [],
   })
   const [categories, setCategories] = useState([])
+  const [events, setEvents] = useState([])
   const [sizes, setSizes] = useState([])
   const [properties, setProperties] = useState([])
   const [styleWith, setStyleWith] = useState([])
@@ -158,6 +147,10 @@ const EditProduct = ({ params }) => {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [customCategory, setCustomCategory] = useState('')
   const [showCustomCat, setShowCustomCat] = useState(false)
+  const [customEvent, setCustomEvent] = useState('')
+  const [showCustomEvent, setShowCustomEvent] = useState(false)
+  const [availableCategories, setAvailableCategories] = useState([])
+  const [availableEvents, setAvailableEvents] = useState([])
 
   useEffect(() => {
     if (!productId) return
@@ -179,7 +172,9 @@ const EditProduct = ({ params }) => {
           images: p.images || [],
         })
         const cats = Array.isArray(p.category) ? p.category : p.category ? [p.category] : []
+        const eventItems = Array.isArray(p.events) ? p.events : p.events ? [p.events] : []
         setCategories(cats)
+        setEvents(eventItems)
         setIsNew(!!p.new)
         setStyleWith(p.styleWith || [])
         setSimilarProducts(p.similarProducts || [])
@@ -209,6 +204,65 @@ const EditProduct = ({ params }) => {
     }
     fetchAllProducts()
   }, [])
+
+  useEffect(() => {
+    if (!product.type) {
+      setAvailableCategories([])
+      setAvailableEvents([])
+      return
+    }
+
+    const fetchNavigationOptions = async () => {
+      try {
+        const res = await axios.get('/api/navigation', {
+          params: { type: product.type },
+        })
+
+        setAvailableCategories(Array.isArray(res.data?.categories) ? res.data.categories : [])
+        setAvailableEvents(Array.isArray(res.data?.events) ? res.data.events : [])
+      } catch (err) {
+        console.error('Failed to load navigation options:', err)
+        setAvailableCategories([])
+        setAvailableEvents([])
+      }
+    }
+
+    fetchNavigationOptions()
+  }, [product.type])
+
+  const productsForCurrentType = allProducts.filter((item) => item?.type === product.type)
+
+  const categoriesFromProducts = [
+    ...new Set(
+      productsForCurrentType.flatMap((item) =>
+        Array.isArray(item.category) ? item.category : [item.category],
+      ),
+    ),
+  ]
+    .map((item) => item?.trim())
+    .filter(Boolean)
+
+  const eventsFromProducts = [
+    ...new Set(
+      productsForCurrentType.flatMap((item) =>
+        Array.isArray(item.events) ? item.events : [item.events],
+      ),
+    ),
+  ]
+    .map((item) => item?.trim())
+    .filter(Boolean)
+
+  const categoryOptions = [
+    ...new Set([...availableCategories, ...categoriesFromProducts, ...categories]),
+  ]
+    .map((item) => item?.trim())
+    .filter(Boolean)
+    .sort((firstItem, secondItem) => firstItem.localeCompare(secondItem, 'fa'))
+
+  const eventOptions = [...new Set([...availableEvents, ...eventsFromProducts, ...events])]
+    .map((item) => item?.trim())
+    .filter(Boolean)
+    .sort((firstItem, secondItem) => firstItem.localeCompare(secondItem, 'fa'))
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -276,6 +330,7 @@ const EditProduct = ({ params }) => {
         .replace(/^_|_$/g, ''),
       brand: product.brand,
       category: categories,
+      events,
       type: product.type,
       price: Number(product.price),
       originalPrice: Number(product.originalPrice),
@@ -357,8 +412,8 @@ const EditProduct = ({ params }) => {
             </div>
           </div>
 
-          {/* Brand + Category */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Brand + Category + Events */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
               <label className="block text-base font-medium text-gray-700 mb-1">برند</label>
               <Input
@@ -405,14 +460,16 @@ const EditProduct = ({ params }) => {
                   className="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="">افزودن دسته‌بندی</option>
-                  {CATEGORIES.filter((c) => !categories.includes(c)).map((c) => (
-                    <option
-                      key={c}
-                      value={c}
-                    >
-                      {c}
-                    </option>
-                  ))}
+                  {categoryOptions
+                    .filter((item) => !categories.includes(item))
+                    .map((item) => (
+                      <option
+                        key={item}
+                        value={item}
+                      >
+                        {item}
+                      </option>
+                    ))}
                   <option value="__custom__">سایر (سفارشی)</option>
                 </select>
               </div>
@@ -433,6 +490,79 @@ const EditProduct = ({ params }) => {
                       }
                       setCustomCategory('')
                       setShowCustomCat(false)
+                    }}
+                  >
+                    افزودن
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            <div>
+              <label className="block text-base font-medium text-gray-700 mb-1">ایونت‌ها</label>
+              {events.length > 0 && (
+                <div className="flex flex-wrap gap-2 mb-2">
+                  {events.map((eventItem, idx) => (
+                    <span
+                      key={idx}
+                      className="bg-amber-100 text-amber-800 text-base px-3 py-1 rounded-full flex items-center gap-1"
+                    >
+                      {eventItem}
+                      <button
+                        type="button"
+                        onClick={() => setEvents((prev) => prev.filter((_, i) => i !== idx))}
+                      >
+                        <X size={12} />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
+              <div className="flex gap-2">
+                <select
+                  value=""
+                  onChange={(e) => {
+                    const val = e.target.value
+                    if (val === '__custom__') {
+                      setShowCustomEvent(true)
+                    } else if (val && !events.includes(val)) {
+                      setEvents((prev) => [...prev, val])
+                    }
+                    e.target.value = ''
+                  }}
+                  className="block w-full pl-3 pr-10 py-2 border border-gray-300 rounded-md text-base focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                >
+                  <option value="">افزودن ایونت</option>
+                  {eventOptions
+                    .filter((item) => !events.includes(item))
+                    .map((item) => (
+                      <option
+                        key={item}
+                        value={item}
+                      >
+                        {item}
+                      </option>
+                    ))}
+                  <option value="__custom__">سایر (سفارشی)</option>
+                </select>
+              </div>
+              {showCustomEvent && (
+                <div className="flex gap-2 mt-2">
+                  <Input
+                    type="text"
+                    placeholder="نام ایونت سفارشی"
+                    value={customEvent}
+                    onChange={(e) => setCustomEvent(e.target.value)}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                      if (customEvent.trim() && !events.includes(customEvent.trim())) {
+                        setEvents((prev) => [...prev, customEvent.trim()])
+                      }
+                      setCustomEvent('')
+                      setShowCustomEvent(false)
                     }}
                   >
                     افزودن

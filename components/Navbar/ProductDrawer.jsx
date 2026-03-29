@@ -31,26 +31,54 @@ const ProductDrawer = ({
     setCategory('')
   }, [section, setCategory])
 
-  const navigation = navigationByType[section] || { brands: [], categories: [] }
+  const navigation = navigationByType[section] || { brands: [], categories: [], events: [] }
   const loading = Boolean(loadingByType[section])
 
-  const brandOptions = useMemo(() => {
-    return (navigation.brands || [])
-      .map((brand) => [brand.toLowerCase(), brand])
+  const buildOptions = (items) =>
+    (items || [])
+      .map((item) => [item.toLowerCase(), item])
       .map(([key, label]) => ({ key, label }))
-      .sort((firstBrand, secondBrand) => firstBrand.label.localeCompare(secondBrand.label))
-  }, [navigation.brands])
+      .sort((firstItem, secondItem) => firstItem.label.localeCompare(secondItem.label))
 
-  const categoryOptions = useMemo(() => {
-    return (navigation.categories || [])
-      .map((categoryName) => [categoryName.toLowerCase(), categoryName])
-      .map(([key, label]) => ({ key, label }))
-      .sort((firstCategory, secondCategory) =>
-        firstCategory.label.localeCompare(secondCategory.label),
-      )
-  }, [navigation.categories])
+  const brandOptions = useMemo(() => buildOptions(navigation.brands), [navigation.brands])
 
-  const createItemSlug = (value) => value.toLowerCase().replace(/\s+/g, '')
+  const categoryOptions = useMemo(
+    () => buildOptions(navigation.categories),
+    [navigation.categories],
+  )
+
+  const eventOptions = useMemo(() => buildOptions(navigation.events), [navigation.events])
+
+  const createItemSlug = (value) => encodeURIComponent(value.trim().toLowerCase())
+
+  const renderOptions = (items, emptyLabel, hrefPrefix) => (
+    <ul className="flex flex-col w-full gap-3">
+      {items.map((item) => {
+        const titleAlignmentClass = isPersianText(item.label)
+          ? 'text-start font-nian text-xl'
+          : 'text-end font-poppins font-light text-2xl'
+
+        return (
+          <li
+            key={item.key}
+            onMouseEnter={() => setCategory(item.key)}
+            className={`text-nowrap cursor-pointer ${titleAlignmentClass} ${
+              category === item.key ? ' text-black/70  ' : ''
+            }`}
+          >
+            <Link
+              href={`${hrefPrefix}/${createItemSlug(item.label)}?type=${section}`}
+              className="pl-2 text-xl"
+            >
+              {item.label}
+            </Link>
+          </li>
+        )
+      })}
+      {!loading && items.length === 0 && <li className="text-lg text-slate-500">{emptyLabel}</li>}
+      {loading && <li className="text-lg text-slate-500">در حال بارگذاری...</li>}
+    </ul>
+  )
 
   return (
     <AnimatePresence>
@@ -83,70 +111,33 @@ const ProductDrawer = ({
                 </div>
               </div>
               <div className="flex justify-end items-start min-w-64 pt-10 ">
-                <ul className="flex flex-col w-full gap-3  ">
-                  {brandOptions.map((brandOption) => {
-                    const titleAlignmentClass = isPersianText(brandOption.label)
-                      ? 'text-start font-nian text-xl'
-                      : 'text-end font-poppins font-light text-2xl'
-                    return (
-                      <li
-                        key={brandOption.key}
-                        onMouseEnter={() => setCategory(brandOption.key)}
-                        className={` text-nowrap cursor-pointer ${titleAlignmentClass} ${
-                          category === brandOption.key ? ' text-black/70  ' : null
-                        }`}
-                      >
-                        <Link
-                          href={`/products/brand/${createItemSlug(brandOption.label)}?type=${section}`}
-                          className="pl-2 text-xl"
-                        >
-                          {brandOption.label}
-                        </Link>
-                      </li>
-                    )
-                  })}
-                  {!loading && brandOptions.length === 0 && (
-                    <li className="text-lg text-slate-500">موردی برای این بخش وجود ندارد.</li>
-                  )}
-                  {loading && <li className="text-lg text-slate-500">در حال بارگذاری...</li>}
-                </ul>
+                {renderOptions(brandOptions, 'موردی برای این بخش وجود ندارد.', '/products/brand')}
               </div>
             </div>
 
-            <div className="w-1/3 h-full flex p-4 pr-24 gap-12">
+            <div className="w-1/4 h-full flex p-4 pr-12 gap-12">
               <div className="flex h-fit">
                 <div className="h-fit w-full flex justify-start">
                   <p className="text-lg pt-10 text-black/50 font-bold text-nowrap">دسته بندی</p>
                 </div>
               </div>
               <div className="flex justify-end items-start min-w-64 pt-10">
-                <ul className="flex flex-col w-full gap-3">
-                  {categoryOptions.map((categoryOption) => {
-                    const titleAlignmentClass = isPersianText(categoryOption.label)
-                      ? 'text-start font-nian text-xl'
-                      : 'text-end font-semibold text-2xl'
-                    return (
-                      <li
-                        key={categoryOption.key}
-                        onMouseEnter={() => setCategory(categoryOption.key)}
-                        className={` text-nowrap cursor-pointer ${titleAlignmentClass} ${
-                          category === categoryOption.key ? ' text-black/70  ' : null
-                        }`}
-                      >
-                        <Link
-                          href={`/products/category/${createItemSlug(categoryOption.label)}?type=${section}`}
-                          className="pl-2 text-xl"
-                        >
-                          {categoryOption.label}
-                        </Link>
-                      </li>
-                    )
-                  })}
-                  {!loading && categoryOptions.length === 0 && (
-                    <li className="text-lg text-slate-500">موردی برای این بخش وجود ندارد.</li>
-                  )}
-                  {loading && <li className="text-lg text-slate-500">در حال بارگذاری...</li>}
-                </ul>
+                {renderOptions(
+                  categoryOptions,
+                  'موردی برای این بخش وجود ندارد.',
+                  '/products/category',
+                )}
+              </div>
+            </div>
+
+            <div className="w-full h-full flex p-4 pr-12 gap-12">
+              <div className="flex h-fit">
+                <div className="h-fit w-full flex justify-start">
+                  <p className="text-lg pt-10 text-black/50 font-bold text-nowrap">ایونت ها</p>
+                </div>
+              </div>
+              <div className="flex justify-end items-start min-w-64 pt-10">
+                {renderOptions(eventOptions, 'ایونتی برای این بخش وجود ندارد.', '/products/events')}
               </div>
             </div>
           </motion.div>

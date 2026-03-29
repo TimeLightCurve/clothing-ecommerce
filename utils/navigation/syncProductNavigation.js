@@ -16,9 +16,10 @@ export async function rebuildProductNavigation(type) {
     return null
   }
 
-  const [brands, categories] = await Promise.all([
+  const [brands, categories, events] = await Promise.all([
     Product.distinct('brand', { type }),
     Product.distinct('category', { type }),
+    Product.distinct('events', { type }),
   ])
 
   return ProductNavigation.findOneAndUpdate(
@@ -27,6 +28,7 @@ export async function rebuildProductNavigation(type) {
       type,
       brands: normalizeList(brands),
       categories: normalizeList(categories),
+      events: normalizeList(events),
     },
     {
       upsert: true,

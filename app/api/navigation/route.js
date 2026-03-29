@@ -20,6 +20,7 @@ export async function GET(req) {
         type,
         brands: [],
         categories: [],
+        events: [],
       },
       { status: 200 },
     )
@@ -29,5 +30,6 @@ export async function GET(req) {
     type: navigation.type,
     brands: Array.isArray(navigation.brands) ? navigation.brands : [],
     categories: Array.isArray(navigation.categories) ? navigation.categories : [],
+    events: Array.isArray(navigation.events) ? navigation.events : [],
   })
 }

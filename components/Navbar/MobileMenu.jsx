@@ -38,7 +38,7 @@ const MobileMenu = ({
   const tabTitles = ['men', 'women', 'kid']
   const currentType = openTab
 
-  const navigation = navigationByType[currentType] || { brands: [], categories: [] }
+  const navigation = navigationByType[currentType] || { brands: [], categories: [], events: [] }
   const loading = Boolean(loadingByType[currentType])
 
   const brandOptions = useMemo(() => {
@@ -57,7 +57,14 @@ const MobileMenu = ({
       )
   }, [navigation.categories])
 
-  const createItemSlug = (value) => value.toLowerCase().replace(/\s+/g, '')
+  const eventOptions = useMemo(() => {
+    return (navigation.events || [])
+      .map((eventName) => [eventName.toLowerCase(), eventName])
+      .map(([key, label]) => ({ key, label }))
+      .sort((firstEvent, secondEvent) => firstEvent.label.localeCompare(secondEvent.label))
+  }, [navigation.events])
+
+  const createItemSlug = (value) => encodeURIComponent(value.trim().toLowerCase())
 
   useEffect(() => {
     if (!isOpen) {
@@ -66,7 +73,9 @@ const MobileMenu = ({
 
     const cachedNavigation = navigationByType[currentType]
     const hasCachedNavigation =
-      Boolean(cachedNavigation?.brands?.length) || Boolean(cachedNavigation?.categories?.length)
+      Boolean(cachedNavigation?.brands?.length) ||
+      Boolean(cachedNavigation?.categories?.length) ||
+      Boolean(cachedNavigation?.events?.length)
 
     if (!hasCachedNavigation && !loadingByType[currentType]) {
       fetchNavigation(currentType)
@@ -203,6 +212,41 @@ const MobileMenu = ({
               </ul>
             </div>
 
+            <div
+              key={'events'}
+              className=" flex w-full px-8 gap-4 mt-16"
+            >
+              <h2 className="text-xl font-black text-black text-nowrap w-1/3 ">ایونت ها</h2>
+              <ul className="flex w-2/3 flex-col gap-6">
+                {eventOptions.map((eventOption) => {
+                  const titleAlignmentClass = isPersianText(eventOption.label)
+                    ? 'text-start font-nian text-lg'
+                    : 'text-end font-poppins font-light text-xl pl-10'
+                  return (
+                    <li
+                      key={eventOption.key}
+                      onMouseEnter={() => setCategory(eventOption.key)}
+                      onClick={setMenuClose}
+                      className={` cursor-pointer ${titleAlignmentClass} font-bold ${
+                        category === eventOption.key ? ' text-black/70  ' : null
+                      }`}
+                    >
+                      <Link
+                        href={`/products/events/${createItemSlug(eventOption.label)}?type=${currentType}`}
+                        className="pl-2 text-xl"
+                      >
+                        {eventOption.label}
+                      </Link>
+                    </li>
+                  )
+                })}
+                {!loading && eventOptions.length === 0 && (
+                  <li className="text-lg text-slate-500">ایونتی برای این بخش وجود ندارد.</li>
+                )}
+                {loading && <li className="text-lg text-slate-500">در حال بارگذاری...</li>}
+              </ul>
+            </div>
+
             <ul
               key={'menu'}
               className="space-y-4 p-4 mt-8 "
@@ -229,7 +273,12 @@ const MobileMenu = ({
                             onClick={setMenuClose}
                             variant="buttonMenuMobile"
                           >
-                            <Link href={item.href} className=' text-lg font-semibold'>{item.label}</Link>
+                            <Link
+                              href={item.href}
+                              className=" text-lg font-semibold"
+                            >
+                              {item.label}
+                            </Link>
                           </Button>
                         </li>
                       ))}

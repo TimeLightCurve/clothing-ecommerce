@@ -4,6 +4,7 @@ import { create } from 'zustand'
 const createEmptyNavigation = () => ({
   brands: [],
   categories: [],
+  events: [],
 })
 
 const useNavigationStore = create((set, get) => ({
@@ -45,6 +46,7 @@ const useNavigationStore = create((set, get) => ({
       const navigation = {
         brands: Array.isArray(response.data?.brands) ? response.data.brands : [],
         categories: Array.isArray(response.data?.categories) ? response.data.categories : [],
+        events: Array.isArray(response.data?.events) ? response.data.events : [],
       }
 
       set((state) => ({
